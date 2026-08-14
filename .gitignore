@@ -1,0 +1,50 @@
+# oriz-networth — Astro on Cloudflare Pages.
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro
+.astro/
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Test coverage
+coverage/
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# TypeScript caches
+*.tsbuildinfo
+
+# env (synced via sops + age)
+.sops-age-key.txt
+
+# Private ledger + sensitive CAS inputs — NEVER commit these
+data/holdings.json
+data/networth.json
+*.pdf
+cas*.json
+casparser-out.json
+
+# Python (CAS importer)
+__pycache__/
+*.pyc
+.venv/
+venv/

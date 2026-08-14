@@ -1,0 +1,56 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE } from '~/lib/site'
+---
+
+<BaseLayout title={`About — ${SITE.name}`}>
+  <section class="wrap prose">
+    <h1>About {SITE.name}</h1>
+    <p>
+      A free, India-first net-worth and portfolio tracker. You enter what you own and what you owe;
+      it computes net worth, per-asset P&amp;L, allocation by category / asset class / sector / market
+      cap, XIRR where purchase dates exist, idle-cash share, and single-holding concentration flags.
+    </p>
+
+    <h2>Asset classes supported</h2>
+    <p>
+      Indian equity, mutual funds, US equity, gold, silver, fixed deposits, recurring deposits, EPF,
+      PPF, NPS, savings, cash, crypto, real estate, bonds, and an “other” catch-all — plus liabilities:
+      home / personal / car / education loans, credit cards, and other loans.
+    </p>
+
+    <h2>Where your data lives</h2>
+    <p>
+      In your browser (localStorage) and in the JSON files you export. There is no server, no account,
+      and no database we control. You can also keep your ledger as <code>data/holdings.json</code> in a
+      private git repo and edit it with the bundled CRUD module (<code>src/lib/crud.ts</code>) or the CLI
+      (<code>scripts/crud-cli.mjs</code>) — the same code the UI runs.
+    </p>
+
+    <h2>Prices</h2>
+    <p>
+      Mutual-fund NAVs come from the free <a href="https://www.amfiindia.com/" rel="noopener">AMFI</a>
+      daily feed (by scheme code or ISIN). Indian equity prices are a best-effort refresh; if a source
+      is unreachable, the tracker simply keeps the price you entered. Everything works with manual
+      prices alone.
+    </p>
+
+    <h2>Cost</h2>
+    <p>
+      ₹0 to run. Static site on the Cloudflare Pages free tier; the only moving part is an optional
+      GitHub Actions cron that refreshes NAVs for a git-stored ledger.
+    </p>
+
+    <p class="muted">
+      General information, not investment advice. Verify every number before you act on it.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 68ch; padding-block: 2.5rem 1rem; }
+  .prose h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 600; margin-bottom: 1rem; }
+  .prose h2 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+  .prose p { color: var(--ink); margin: 0 0 1rem; }
+  .prose code { font-family: var(--font-mono); font-size: 0.85em; background: var(--rule); padding: 0.1em 0.35em; border-radius: 4px; }
+</style>

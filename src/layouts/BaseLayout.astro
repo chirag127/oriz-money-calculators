@@ -1,0 +1,84 @@
+---
+import '~/styles/global.css'
+import { SITE } from '~/lib/site'
+
+interface Props {
+  title?: string
+  description?: string
+}
+const { title = `${SITE.name} — ${SITE.tagline}`, description = SITE.description } = Astro.props
+const canonical = new URL(Astro.url.pathname, SITE.origin).href
+const base = import.meta.env.BASE_URL
+
+const softwareApp = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.name,
+  url: SITE.origin,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web',
+  description: SITE.description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  isAccessibleForFree: true,
+  author: { '@type': 'Person', name: 'Chirag Singhal', url: 'https://me.oriz.in' },
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@chirag127" />
+    <meta name="theme-color" content="#0f9d8c" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApp)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a href={base} class="brand" aria-label={`${SITE.name} home`}>
+          <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="var(--teal)" stroke-width="1.6"></rect>
+            <path d="M6 15.5 L10 9.5 L14 13 L18 6.5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>{SITE.name}</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href={base}>Dashboard</a>
+          <a href={`${base}about/`}>About</a>
+          <a href={`${base}privacy/`}>Privacy</a>
+          <a href="https://github.com/chirag127/oriz-networth" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>
+          Part of the <a href="https://blog.oriz.in">oriz family</a> · $0 on Cloudflare free tier
+        </span>
+        <span class="muted">Your data stays in your browser. Not investment advice.</span>
+      </div>
+    </footer>
+  </body>
+</html>

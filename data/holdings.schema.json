@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://networth.oriz.in/holdings.schema.json",
+  "title": "oriz-networth portfolio",
+  "description": "Git-as-DB store for a personal net-worth ledger. Lives in a PRIVATE repo as data/holdings.json, or in the browser's localStorage. Never on a server.",
+  "type": "object",
+  "required": ["version", "holdings", "liabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "holdings": { "type": "array", "items": { "$ref": "#/definitions/holding" } },
+    "liabilities": { "type": "array", "items": { "$ref": "#/definitions/liability" } }
+  },
+  "definitions": {
+    "holding": {
+      "type": "object",
+      "required": ["id", "name", "assetClass", "quantity", "avgCost"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "assetClass": {
+          "enum": [
+            "indian-equity", "mutual-fund", "us-equity", "gold", "silver",
+            "fd", "rd", "epf", "ppf", "nps", "savings", "cash", "crypto",
+            "real-estate", "bond", "other"
+          ]
+        },
+        "quantity": { "type": "number" },
+        "avgCost": { "type": "number", "description": "cost per unit (INR)" },
+        "currentPrice": { "type": "number", "description": "latest price per unit (INR); optional" },
+        "amfiCode": { "type": "string", "description": "AMFI scheme code for NAV auto-refresh" },
+        "isin": { "type": "string" },
+        "ticker": { "type": "string" },
+        "sector": { "type": "string" },
+        "marketCap": { "enum": ["large", "mid", "small", "na"] },
+        "purchaseDate": { "type": "string", "description": "YYYY-MM-DD, enables XIRR" },
+        "note": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "liability": {
+      "type": "object",
+      "required": ["id", "name", "kind", "outstanding"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": {
+          "enum": ["home-loan", "personal-loan", "car-loan", "education-loan", "credit-card", "other-loan"]
+        },
+        "outstanding": { "type": "number", "description": "current principal owed (INR)" },
+        "rate": { "type": "number", "description": "annual rate, decimal" },
+        "emi": { "type": "number" },
+        "note": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  }
+}

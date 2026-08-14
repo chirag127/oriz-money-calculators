@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light dark;
+
+  /* This site's own identity: a calm "ledger" — teal ink on warm paper.
+     Distinct from portfolio-lab's indigo optics bench. */
+  --paper: #f7f6f2;
+  --card: #ffffff;
+  --ink: #14201d;
+  --ink-mute: #556158;
+  --rule: #e3e1d9;
+  --teal: #0f9d8c;
+  --teal-deep: #0a7a6d;
+  --gain: #12805c;
+  --loss: #c0392b;
+  --flag: #d97706;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --maxw: 1120px;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20, 32, 29, 0.06), 0 4px 16px rgba(20, 32, 29, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1513;
+    --card: #16201d;
+    --ink: #eef2ef;
+    --ink-mute: #9db0a7;
+    --rule: #26332e;
+    --teal: #2fc7b3;
+    --teal-deep: #22a897;
+    --gain: #34d399;
+    --loss: #f87171;
+    --flag: #fbbf24;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+a { color: var(--teal-deep); }
+@media (prefers-color-scheme: dark) { a { color: var(--teal); } }
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+
+.mono { font-family: var(--font-mono); font-feature-settings: 'tnum' 1, 'zero' 1; }
+.num { font-family: var(--font-mono); font-feature-settings: 'tnum' 1, 'zero' 1; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--teal);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+  border-radius: 0 0 var(--radius) 0;
+}
+.skip-link:focus { left: 0; }
+
+/* Site header */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--paper) 85%, transparent);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.site-header .wrap { display: flex; align-items: center; gap: 1.5rem; height: 60px; }
+.brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.brand .mark { width: 26px; height: 26px; }
+.nav { margin-left: auto; display: flex; gap: 1.25rem; align-items: center; }
+.nav a { color: var(--ink-mute); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--rule); margin-top: 4rem; padding-block: 2rem; color: var(--ink-mute); font-size: 0.86rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+.site-footer a { color: var(--ink-mute); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 42px;
+  padding-inline: 1.15rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.12s, background 0.12s, transform 0.06s;
+}
+.btn:hover { border-color: var(--teal); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-deep); border-color: var(--teal-deep); }
+.btn-danger:hover { border-color: var(--loss); color: var(--loss); }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* Utility */
+.gain { color: var(--gain); }
+.loss { color: var(--loss); }
+.muted { color: var(--ink-mute); }
+
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
