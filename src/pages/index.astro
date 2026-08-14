@@ -4,158 +4,154 @@ import { SITE } from '~/lib/site'
 ---
 
 <BaseLayout>
-  <section class="wrap intro">
-    <div class="intro-copy">
-      <p class="eyebrow mono">India · net worth · browser-only</p>
-      <h1>Every rupee you own and owe, in one private ledger.</h1>
-      <p class="lede">
-        Track Indian equity, mutual funds, gold, FDs, EPF/PPF/NPS, US stocks, crypto, cash and
-        your loans — then see net worth, allocation, XIRR and concentration risk. Nothing leaves
-        your browser. No sign-up, no backend, no analytics.
-      </p>
-      <div class="intro-actions">
-        <button id="sample-btn" class="btn" type="button">Load sample data</button>
-        <label class="btn" for="import-input">Import JSON</label>
-        <input id="import-input" type="file" accept="application/json,.json" hidden />
-        <button id="export-btn" class="btn" type="button">Export JSON</button>
-        <button id="clear-btn" class="btn btn-danger" type="button">Clear all</button>
-      </div>
-    </div>
-  </section>
-
-  <noscript>
-    <section class="wrap">
+  <div class="wrap dash">
+    <noscript>
       <div class="card pad">
         <p><strong>JavaScript is off.</strong> The tracker runs entirely in your browser, so it
-        needs JS. Your data would be stored only on this device (localStorage). The
+        needs JS. Your data is stored only on this device (localStorage). The
         <a href={`${import.meta.env.BASE_URL}about/`}>About</a> and
         <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a> pages read fine without it.</p>
       </div>
+    </noscript>
+
+    <!-- HERO — static empty state renders without JS; the island swaps to the data state -->
+    <section class="hero" id="hero" aria-live="polite">
+      <div class="hero-empty" id="hero-empty">
+        <div>
+          <p class="eyebrow">INDIA · PRIVATE · BROWSER-ONLY</p>
+          <h1 class="display-l">See your entire net worth in under a minute.</h1>
+          <p class="lede">
+            Indian equity, mutual funds, gold, FD/RD, EPF/PPF/NPS, US stocks, crypto and loans —
+            one private ledger. Nothing leaves your browser. No sign-up, no backend, no analytics.
+          </p>
+          <div class="choice-cards">
+            <button class="choice choice-primary" id="cta-cas" type="button">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></span>
+              <span>
+                <span class="choice-t">Import from CAS statement</span>
+                <span class="choice-d">One PDF from CAMS/KFintech or NSDL/CDSL → all your MFs &amp; stocks.</span>
+                <span class="choice-badge">Parsed on your machine. PDF never uploaded.</span>
+              </span>
+            </button>
+            <button class="choice" id="cta-indmoney" type="button">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span>
+              <span>
+                <span class="choice-t">Seed from INDmoney</span>
+                <span class="choice-d">Paste an INDmoney-shaped holdings JSON export.</span>
+              </span>
+            </button>
+            <button class="choice" id="cta-sample" type="button">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></span>
+              <span>
+                <span class="choice-t">Load sample</span>
+                <span class="choice-d">Explore with demo data.</span>
+              </span>
+            </button>
+          </div>
+          <a href="#" class="manual-link" id="cta-manual">or add holdings manually →</a>
+        </div>
+        <div class="hero-preview" aria-hidden="true" id="hero-preview"></div>
+      </div>
+      <div class="hero-data" id="hero-data" hidden></div>
     </section>
-  </noscript>
 
-  <section class="wrap">
-    <div id="summary" class="summary-grid" aria-live="polite"></div>
-    <p id="flags" class="flag-banner" hidden></p>
-  </section>
+    <!-- Insight cards -->
+    <section id="insights-sec" hidden>
+      <div class="insights" id="insights"></div>
+    </section>
 
-  <section class="wrap alloc-section">
-    <h2>Allocation</h2>
-    <div class="alloc-grid">
-      <div class="card pad"><h3>By category</h3><div id="alloc-category" data-label="category"></div></div>
-      <div class="card pad"><h3>By asset class</h3><div id="alloc-class" data-label="asset class"></div></div>
-      <div class="card pad"><h3>By sector</h3><div id="alloc-sector" data-label="sector"></div></div>
-      <div class="card pad"><h3>By market cap</h3><div id="alloc-cap" data-label="market cap"></div></div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2>Holdings</h2>
-    <div class="card table-card">
-      <table class="ledger">
-        <thead>
-          <tr><th>Asset</th><th class="num">Qty</th><th class="num">Invested</th><th class="num">Current</th><th class="num">P&amp;L</th><th class="num">P&amp;L %</th><th></th></tr>
-        </thead>
-        <tbody id="holdings-body"></tbody>
-      </table>
-    </div>
-
-    <form id="holding-form" class="card pad add-form" aria-label="Add holding">
-      <h3>Add a holding</h3>
-      <div class="fields">
-        <label>Name<input id="h-name" required placeholder="HDFC Bank" /></label>
-        <label>Asset class<select id="h-assetClass"></select></label>
-        <label>Quantity / units<input id="h-quantity" type="number" step="any" placeholder="10" /></label>
-        <label>Avg cost / unit (₹)<input id="h-avgCost" type="number" step="any" placeholder="1500" /></label>
-        <label>Current price / unit (₹)<input id="h-currentPrice" type="number" step="any" placeholder="optional" /></label>
-        <label>Sector<input id="h-sector" placeholder="optional" /></label>
-        <label>AMFI scheme code<input id="h-amfiCode" placeholder="MF only — enables NAV refresh" /></label>
-        <label>Market cap<select id="h-marketCap"><option value="na">—</option><option value="large">Large</option><option value="mid">Mid</option><option value="small">Small</option></select></label>
-        <label>Purchase date<input id="h-purchaseDate" type="date" /></label>
+    <!-- Allocation + trend -->
+    <section id="alloc-sec" hidden>
+      <div class="alloc-row">
+        <div class="card pad">
+          <div class="sec-head">
+            <h2>Allocation</h2>
+            <div class="seg-toggle" id="alloc-toggle" role="group" aria-label="Allocation dimension">
+              <button type="button" data-dim="category" aria-pressed="true">Category</button>
+              <button type="button" data-dim="assetClass" aria-pressed="false">Asset class</button>
+              <button type="button" data-dim="sector" aria-pressed="false">Sector</button>
+              <button type="button" data-dim="marketCap" aria-pressed="false">Market cap</button>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div id="donut" style="max-width:220px;margin-inline:auto"></div>
+            <ul class="legend" id="alloc-legend"></ul>
+          </div>
+        </div>
+        <div class="card pad">
+          <div class="sec-head">
+            <h2>Net-worth trend</h2>
+            <span class="caption" id="trend-caption"></span>
+          </div>
+          <div id="trend-chart" style="min-height:220px"></div>
+        </div>
       </div>
-      <button class="btn btn-primary" type="submit">Add holding</button>
-    </form>
-  </section>
+    </section>
 
-  <section class="wrap">
-    <h2>Liabilities</h2>
-    <div class="card table-card">
-      <table class="ledger">
-        <thead><tr><th>Liability</th><th class="num">Outstanding</th><th class="num">EMI</th><th></th></tr></thead>
-        <tbody id="liabilities-body"></tbody>
-      </table>
-    </div>
-
-    <form id="liability-form" class="card pad add-form" aria-label="Add liability">
-      <h3>Add a liability</h3>
-      <div class="fields">
-        <label>Name<input id="l-name" required placeholder="Home Loan" /></label>
-        <label>Kind<select id="l-kind"></select></label>
-        <label>Outstanding (₹)<input id="l-outstanding" type="number" step="any" placeholder="3000000" /></label>
-        <label>EMI (₹)<input id="l-emi" type="number" step="any" placeholder="optional" /></label>
+    <!-- Holdings -->
+    <section id="holdings-sec" hidden>
+      <div class="sec-head"><h2>Holdings</h2></div>
+      <div class="card table-card">
+        <table class="ledger" id="holdings-table">
+          <caption class="sr-only">Your holdings with invested value, current value and profit/loss</caption>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="name" aria-sort="none">Asset<span class="arrow">↕</span></th>
+              <th class="num sortable" data-sort="quantity" aria-sort="none">Qty<span class="arrow">↕</span></th>
+              <th class="num sortable" data-sort="invested" aria-sort="none">Invested<span class="arrow">↕</span></th>
+              <th class="num sortable" data-sort="current" aria-sort="none">Current<span class="arrow">↕</span></th>
+              <th class="num sortable" data-sort="pnl" aria-sort="none">P&amp;L<span class="arrow">↕</span></th>
+              <th class="num sortable" data-sort="pnlPct" aria-sort="none">P&amp;L %<span class="arrow">↕</span></th>
+              <th aria-label="Actions"></th>
+            </tr>
+          </thead>
+          <tbody id="holdings-body"></tbody>
+        </table>
       </div>
-      <button class="btn btn-primary" type="submit">Add liability</button>
-    </form>
-  </section>
+      <div class="holding-cards" id="holdings-cards"></div>
+    </section>
 
-  <section class="wrap disclaimer">
-    <p class="mono muted">
-      {SITE.name} is general information, not investment advice. Prices/NAVs may be stale or wrong;
-      verify before acting. Your data stays in your browser — export regularly to keep a backup.
-    </p>
-  </section>
+    <!-- Liabilities -->
+    <section id="liab-sec" hidden>
+      <div class="sec-head"><h2>Liabilities</h2></div>
+      <div id="liab-host"></div>
+    </section>
+
+    <!-- Manage strip -->
+    <section id="manage-sec" hidden>
+      <div class="manage-strip">
+        <button class="btn" id="add-holding" type="button">＋ Add holding</button>
+        <button class="btn" id="add-liability" type="button">＋ Add liability</button>
+        <button class="btn" id="import-cas2" type="button">⬆ Import CAS</button>
+        <label class="btn" for="import-input">⬆ Import JSON</label>
+        <input id="import-input" type="file" accept="application/json,.json" hidden />
+        <button class="btn" id="export-btn" type="button">⤓ Export JSON</button>
+        <button class="btn btn-danger" id="clear-btn" type="button">Clear all</button>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <p class="mono">
+        {SITE.name} is general information, not investment advice. Prices/NAVs may be stale or wrong;
+        verify before acting. Your data stays in your browser — export regularly to keep a backup.
+      </p>
+    </section>
+  </div>
+
+  <!-- Drawer + scrim (shared for add / edit / import) -->
+  <div class="drawer-scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-title">Add holding</h2>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot" id="drawer-foot"></div>
+  </aside>
+
+  <div class="toast-host" id="toasts" aria-live="polite"></div>
 </BaseLayout>
 
 <script>
   import '~/lib/app'
 </script>
-
-<style>
-  .intro { padding-block: clamp(2rem, 6vw, 3.5rem) 1.5rem; }
-  .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-deep); margin: 0 0 0.75rem; }
-  .intro h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 600; max-width: 18ch; margin-bottom: 1rem; }
-  .lede { font-size: 1.05rem; color: var(--ink-mute); max-width: 60ch; margin: 0 0 1.5rem; }
-  .intro-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-
-  .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 0.5rem; }
-  @media (min-width: 640px) { .summary-grid { grid-template-columns: repeat(4, 1fr); } }
-  :global(.stat) { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.9rem 1rem; box-shadow: var(--shadow); }
-  :global(.stat-label) { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
-  :global(.stat-value) { font-size: 1.35rem; font-weight: 500; margin-top: 0.25rem; }
-
-  .flag-banner { margin-top: 1rem; padding: 0.75rem 1rem; border-left: 3px solid var(--flag); background: color-mix(in oklab, var(--flag) 10%, var(--card)); border-radius: 6px; font-size: 0.9rem; }
-
-  .alloc-section { margin-top: 2.5rem; }
-  h2 { font-size: 1.4rem; font-weight: 600; margin: 2.5rem 0 1rem; }
-  .alloc-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-  @media (min-width: 760px) { .alloc-grid { grid-template-columns: repeat(2, 1fr); } }
-  .card.pad { padding: 1.1rem 1.25rem; }
-  .alloc-grid h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
-
-  :global(.alloc-bar) { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--rule); }
-  :global(.alloc-seg) { height: 100%; }
-  :global(.alloc-legend) { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.35rem; }
-  :global(.alloc-legend li) { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
-  :global(.alloc-legend .dot) { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-  :global(.alloc-legend .lg-key) { text-transform: capitalize; }
-  :global(.alloc-legend .lg-val) { margin-left: auto; color: var(--ink-mute); }
-
-  .table-card { overflow-x: auto; }
-  table.ledger { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
-  .ledger th, .ledger td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--rule); }
-  .ledger th.num, .ledger td.num { text-align: right; }
-  .ledger thead th { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; }
-  :global(.cell-sub) { font-size: 0.75rem; }
-  :global(.btn-sm) { height: 32px; padding-inline: 0.75rem; font-size: 0.8rem; }
-
-  .add-form { margin-top: 1rem; }
-  .add-form h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.9rem; }
-  .fields { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1rem; }
-  @media (min-width: 560px) { .fields { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 900px) { .fields { grid-template-columns: repeat(3, 1fr); } }
-  .fields label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; color: var(--ink-mute); }
-  .fields input, .fields select { height: 40px; padding-inline: 0.7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.9rem; }
-
-  .disclaimer { margin-top: 2rem; }
-  .disclaimer p { font-size: 0.78rem; max-width: 80ch; }
-</style>

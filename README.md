@@ -74,16 +74,29 @@ npm run crud update-holding <id> '{"currentPrice":1600}'
 npm run crud delete-holding <id>
 ```
 
-## Seed from a Consolidated Account Statement (optional, local)
+## Auto-fill first (get your net worth in under a minute)
+
+The dashboard opens on three big choices, not an empty form:
+
+1. **Import from CAS statement** — the hero flow.
+2. **Seed from INDmoney** — paste an INDmoney-shaped holdings JSON.
+3. **Load sample** — explore with demo data.
+
+Manual add stays, demoted to a right-side drawer (`＋ Add holding`).
+
+### 1 · CAS statement (local, private)
 
 `scripts/import_cas.py` uses [casparser](https://github.com/codereverser/casparser) (MIT) to parse
 your **CAMS/KFintech** (mutual fund) or **NSDL/CDSL** (demat) CAS PDF into holdings — the fastest
 way to seed the ledger instead of typing every position. No Account Aggregator / FIU license needed.
+The **CAS PDF never leaves your machine**: run the parser locally, then drag the resulting JSON onto
+the in-browser drop-zone (Import from CAS).
 
 ```bash
 pip install casparser
-python scripts/import_cas.py path/to/cas.pdf --password YOURPAN --out data/holdings.json
-python scripts/import_cas.py cas.pdf -p PWD --out data/holdings.json --merge   # merge into existing
+python scripts/import_cas.py path/to/cas.pdf --password YOURPAN --out cas.json
+# then: drag cas.json onto the "Import from CAS" drop-zone in the app
+# git-as-DB path instead: --out data/holdings.json  (--merge to combine)
 ```
 
 - **Local + private.** The PDF and casparser's raw JSON are **git-ignored** (`*.pdf`, `cas*.json`).
@@ -91,6 +104,27 @@ python scripts/import_cas.py cas.pdf -p PWD --out data/holdings.json --merge   #
 - **Not supported:** MF Central's own consolidated PDF format — request the **CAMS/KFintech CAS**
   (the statement emailed to you) instead.
 - Demat CAS reports market value, not cost basis — review each equity's avg cost after import.
+
+### 2 · Seed from INDmoney
+
+Privacy is the product — there is **no live server connection**. Export/copy your INDmoney holdings
+into a portfolio JSON (schema below) and paste it into the "Seed from INDmoney" drawer. Rows dedupe
+against existing holdings by ISIN / AMFI code, and mutual-fund NAVs then enrich from AMFI.
+
+```json
+{ "version": 1,
+  "holdings": [
+    { "id": "im-ppfcf", "name": "Parag Parikh Flexi Cap - Direct - Growth",
+      "assetClass": "mutual-fund", "quantity": 400, "avgCost": 62.5, "amfiCode": "122639" }
+  ],
+  "liabilities": [] }
+```
+
+### 3 · Auto price refresh
+
+Mutual-fund NAVs refresh for free from the **AMFI daily feed** by scheme code / ISIN. The hero shows
+the last-updated time and a `⟳ Refresh` button (browser fetch; falls back gracefully on CORS). For the
+git-as-DB copy, `scripts/scrape.mjs` runs on a GitHub Actions cron and rewrites `data/holdings.json`.
 
 ## Tech stack
 
