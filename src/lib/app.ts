@@ -723,6 +723,15 @@ async function loadSample() {
   } catch (e) { toast('Could not load sample: ' + (e as Error).message) }
 }
 
+async function loadMyPortfolio() {
+  try {
+    const res = await fetch(import.meta.env.BASE_URL + 'holdings.my-portfolio.json')
+    portfolio = parse(await res.text())
+    persist()
+    toast('Loaded portfolio (153 holdings)')
+  } catch (e) { toast('Could not load portfolio: ' + (e as Error).message) }
+}
+
 function init() {
   initTheme()
 
@@ -730,6 +739,7 @@ function init() {
   $('#cta-cas')?.addEventListener('click', openCasDrawer)
   $('#cta-indmoney')?.addEventListener('click', openIndmoneyDrawer)
   $('#cta-sample')?.addEventListener('click', loadSample)
+  $('#cta-my-portfolio')?.addEventListener('click', loadMyPortfolio)
   $('#cta-manual')?.addEventListener('click', (e) => { e.preventDefault(); openHoldingDrawer() })
 
   // Manage strip
