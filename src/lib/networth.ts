@@ -6,7 +6,7 @@
  * extended for a multi-asset-class holdings ledger.
  */
 
-import type { AssetCategory, AssetClass, Cashflow, Holding, Liability, Portfolio } from './types'
+import type { AssetCategory, AssetClass, Cashflow, Holding, Portfolio } from './types'
 
 /** India ~10yr G-Sec yield — default discount/reference rate. */
 export const RISK_FREE_RATE = 0.068
