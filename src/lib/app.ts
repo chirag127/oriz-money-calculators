@@ -62,20 +62,6 @@ function persist(record = true) {
   render()
 }
 
-// ── Theme toggle ────────────────────────────────────────────────────────────
-function initTheme() {
-  $('#theme-toggle')?.addEventListener('click', () => {
-    const cur = document.documentElement.getAttribute('data-theme')
-    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const isDark = cur ? cur === 'dark' : sysDark
-    const next = isDark ? 'light' : 'dark'
-    document.documentElement.setAttribute('data-theme', next)
-    try { localStorage.setItem('nw-theme', next) } catch {}
-    if (!portfolio.holdings.length && !portfolio.liabilities.length) return
-    render()
-  })
-}
-
 // ── Render orchestration ─────────────────────────────────────────────────────
 function render() {
   const has = portfolio.holdings.length > 0 || portfolio.liabilities.length > 0
@@ -733,7 +719,6 @@ async function loadMyPortfolio() {
 }
 
 function init() {
-  initTheme()
 
   // Empty-state CTAs
   $('#cta-cas')?.addEventListener('click', openCasDrawer)

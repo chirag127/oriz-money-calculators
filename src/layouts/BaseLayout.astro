@@ -1,97 +1,40 @@
 ---
 import '~/styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
 import { SITE } from '~/lib/site'
 
 interface Props {
   title?: string
   description?: string
 }
-const { title = `${SITE.name} — ${SITE.tagline}`, description = SITE.description } = Astro.props
-const canonical = new URL(Astro.url.pathname, SITE.origin).href
+const { title = `${SITE.name}: ${SITE.tagline}`, description = SITE.description } = Astro.props
 const base = import.meta.env.BASE_URL
-
-const softwareApp = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: SITE.name,
-  url: SITE.origin,
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'Web',
-  description: SITE.description,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  isAccessibleForFree: true,
-  author: { '@type': 'Person', name: 'Chirag Singhal', url: 'https://me.oriz.in' },
-}
+const nav = [
+  { label: 'Dashboard', href: base },
+  { label: 'About', href: `${base}about/` },
+  { label: 'Privacy', href: `${base}privacy/` },
+  { label: 'GitHub', href: 'https://github.com/chirag127/oriz-networth' },
+]
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE.name,
+    url: SITE.origin,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    description: SITE.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    isAccessibleForFree: true,
+    author: { '@type': 'Person', name: 'Chirag Singhal', url: 'https://me.oriz.in' },
+  },
+]
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={SITE.name} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@chirag127" />
-    <meta name="theme-color" content="#0f9d8c" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    />
-    <script type="application/ld+json" set:html={JSON.stringify(softwareApp)} />
-    <script is:inline>
-      // Apply saved theme before paint to avoid flash.
-      try {
-        var t = localStorage.getItem('nw-theme')
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
-      } catch (e) {}
-    </script>
-  </head>
-  <body>
-    <a href="#main" class="skip-link">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a href={base} class="brand" aria-label={`${SITE.name} home`}>
-          <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="var(--teal)" stroke-width="1.6"></rect>
-            <path d="M6 15.5 L10 9.5 L14 13 L18 6.5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span>{SITE.name}</span>
-        </a>
-        <nav class="nav" aria-label="Primary">
-          <div class="nav-links">
-            <a href={base}>Dashboard</a>
-            <a href={`${base}about/`}>About</a>
-            <a href={`${base}privacy/`}>Privacy</a>
-            <a class="gh" href="https://github.com/chirag127/oriz-networth" rel="noopener">GitHub</a>
-          </div>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-            <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-          </button>
-        </nav>
-      </div>
-    </header>
-    <main id="main">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>
-          Part of the <a href="https://blog.oriz.in">oriz family</a> · $0 on Cloudflare free tier
-        </span>
-        <span class="muted">Your data stays in your browser. Not investment advice.</span>
-      </div>
-    </footer>
-  </body>
-</html>
+<Base title={title} description={description} siteName="Oriz Net Worth" siteUrl={SITE.origin} jsonLd={jsonLd}>
+  <link slot="head" rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <Header slot="header" name="Oriz Net Worth" homeHref={base} badge="NW" section="Net Worth" nav={nav} />
+  <slot />
+  <Footer slot="footer" name="Oriz Net Worth" blurb="Your data stays in your browser. No sign-up, no backend, no analytics." sectionTitle="Net Worth" links={nav} credit="Not investment advice." />
+</Base>
