@@ -1,0 +1,176 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'what', label: 'What an emergency fund is' },
+  { id: 'why', label: 'Why you need one' },
+  { id: 'size', label: 'How much to keep' },
+  { id: 'example', label: 'A worked example' },
+  { id: 'where', label: 'Where to keep it' },
+  { id: 'build', label: 'How to build it' },
+  { id: 'use', label: 'When to use it' },
+  { id: 'insurance', label: 'Insurance comes with it' },
+  { id: 'mistakes', label: 'Common mistakes' },
+  { id: 'cases', label: 'Special situations' },
+  { id: 'faq', label: 'Quick answers' },
+]
+---
+<GuidePage
+  slug="emergency-fund"
+  title="Emergency fund guide for India | Oriz Finance"
+  description="How big an emergency fund should be in India, where to keep it (savings account, sweep FD, liquid fund), how to build it from salary, and when to use it."
+  h1="How to build an emergency fund"
+  lede="The money that stops a bad month from turning into debt. How much you need, where to keep it and how to get there."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'RBI: Financial Education handbook and resources', url: 'https://www.rbi.org.in/FinancialEducation/' },
+    { label: 'National Centre for Financial Education (NCFE)', url: 'https://ncfe.org.in/' },
+    { label: 'DICGC: deposit insurance', url: 'https://www.dicgc.org.in/' },
+    { label: 'SEBI: investor education portal', url: 'https://investor.sebi.gov.in/' },
+    { label: 'AMFI: liquid funds investor awareness', url: 'https://www.mutualfundssahihai.com/' },
+  ]}
+>
+  <section id="what">
+    <h2>What an emergency fund is</h2>
+    <p>An emergency fund is money set aside only for real, unplanned needs. Job loss, a medical bill that insurance does not fully cover, an urgent home repair, a family crisis in another city. It is not money for a holiday, a sale, or a new phone.</p>
+    <p>The fund has two jobs. It must be safe, so it is there in full when you need it. It must be quick to reach, ideally within a day. Growth is a distant third. If your emergency money is in stocks, a market crash and a job loss can arrive in the same month, which is exactly when you can least afford a loss.</p>
+  </section>
+
+  <section id="why">
+    <h2>Why you need one</h2>
+    <p>Without a buffer, an emergency gets paid with expensive debt. Credit card balances that roll over can cost around 36 to 45 percent a year. Personal loans often cost 11 to 24 percent. Breaking long term investments early can trigger penalties, exit loads and tax, and it damages your future goals.</p>
+    <p>An emergency fund also protects your other plans. Your SIPs keep running. Your PPF keeps its yearly deposit. Your EMIs keep getting paid on time, which protects your <a href="/guides/credit-score/">credit score</a>. And you make better decisions when you are not panicking about money.</p>
+    <p>See what borrowing instead would cost in the <a href="/calculators/personal-loan/">personal loan calculator</a>.</p>
+  </section>
+
+  <section id="size">
+    <h2>How much to keep</h2>
+    <p>The usual guideline is three to six months of essential expenses. Essential means what you must pay even in a bad month:</p>
+    <ul class="dots">
+      <li>Rent or home loan EMI</li>
+      <li>Other loan EMIs</li>
+      <li>Groceries and household supplies</li>
+      <li>Electricity, water, gas, phone and internet</li>
+      <li>Insurance premiums</li>
+      <li>School fees and essential transport</li>
+      <li>Support you send to parents or other family</li>
+    </ul>
+    <p>Leave out eating out, shopping, subscriptions you could cancel, and new investments. In a real emergency, those can stop.</p>
+    <h3>When to keep more</h3>
+    <ul class="dots">
+      <li><strong>Six to twelve months</strong> if you are self employed, a freelancer, work on commission, or are in an industry with frequent layoffs.</li>
+      <li><strong>More</strong> if you are the only earner, have dependent parents, have a health condition, or have large EMIs.</li>
+      <li><strong>More</strong> if you have no health insurance yet. Fix that too.</li>
+    </ul>
+    <h3>When three months may do</h3>
+    <ul class="dots">
+      <li>Two stable incomes in the household.</li>
+      <li>A government or very secure job.</li>
+      <li>Good health and life cover already in place.</li>
+    </ul>
+  </section>
+
+  <section id="example">
+    <h2>A worked example</h2>
+    <p>Priya earns ₹80,000 a month after tax. Her essential spending is:</p>
+    <div class="card overflow-x-auto">
+      <table>
+        <tbody>
+          <tr><td>Rent</td><td>₹20,000</td></tr>
+          <tr><td>Groceries and household</td><td>₹10,000</td></tr>
+          <tr><td>Utilities, phone, internet</td><td>₹4,000</td></tr>
+          <tr><td>Car loan EMI</td><td>₹9,000</td></tr>
+          <tr><td>Insurance premiums, monthly equivalent</td><td>₹2,000</td></tr>
+          <tr><td>Transport and support to parents</td><td>₹5,000</td></tr>
+          <tr><td><strong>Essential total</strong></td><td><strong>₹50,000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>She works in a private company and is the main earner, so she aims for six months: ₹3 lakh. If she saves ₹15,000 a month toward it, she reaches the target in 20 months. Plan your own target in the <a href="/calculators/savings-goal/">savings goal calculator</a>.</p>
+  </section>
+
+  <section id="where">
+    <h2>Where to keep it</h2>
+    <p>Split the fund into layers. You do not need all of it on day one of an emergency.</p>
+    <h3>Layer 1: savings account, about one month</h3>
+    <p>Keep around one month of expenses in a savings account you can reach by UPI or debit card at any time. Savings interest is low, often 2.5 to 4 percent, but this layer is about instant access.</p>
+    <h3>Layer 2: sweep in FD or short FDs, two to three months</h3>
+    <p>Many banks offer an auto sweep. Money above a set balance moves into an FD that breaks automatically, in parts, when you need it. You earn FD interest with almost instant access. You can also keep a few short FDs, but check the premature withdrawal penalty.</p>
+    <h3>Layer 3: liquid or overnight fund, the rest</h3>
+    <p>Liquid funds usually return about the same as short FDs, pay out by the next business day, and some offer instant redemption up to ₹50,000. Choose a large fund from a well known fund house, in a direct plan. See <a href="/guides/fd-vs-debt-funds/">FD vs debt funds</a> for the risks.</p>
+    <h3>What to avoid</h3>
+    <ul class="dots">
+      <li><strong>Equity funds and stocks.</strong> Too volatile.</li>
+      <li><strong>PPF, NSC, tax saver FDs and ELSS.</strong> Locked in. See the <a href="/guides/ppf-guide/">PPF guide</a> for why PPF is not liquid.</li>
+      <li><strong>Gold.</strong> Prices swing and selling physical gold costs money. See the <a href="/guides/gold-investing/">gold guide</a>.</li>
+      <li><strong>Cash at home</strong> beyond a small amount. Risk of theft and no interest.</li>
+      <li><strong>Lending it to friends.</strong> It may not come back when you need it.</li>
+    </ul>
+    <p>Keep bank deposits under the DICGC cover of ₹5 lakh per depositor per bank where you can.</p>
+  </section>
+
+  <section id="build">
+    <h2>How to build it</h2>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li><strong>Start with a small target.</strong> One month of expenses first. It already prevents many credit card disasters.</li>
+      <li><strong>Automate.</strong> Set a standing instruction on salary day to move a fixed amount to a separate account or a liquid fund SIP.</li>
+      <li><strong>Use windfalls.</strong> Bonuses, tax refunds and gifts can fill the fund fast.</li>
+      <li><strong>Pause some investing if needed.</strong> It is reasonable to slow new SIPs until you have at least three months saved. Keep any employer matched contributions such as EPF.</li>
+      <li><strong>Budget for it.</strong> In the <a href="/guides/budgeting-50-30-20/">50-30-20 budget</a>, the emergency fund comes from the 20 percent savings bucket.</li>
+      <li><strong>Pay off high cost debt in parallel.</strong> If you carry a credit card balance, keep a small buffer and put the rest toward the card.</li>
+    </ol>
+  </section>
+
+  <section id="use">
+    <h2>When to use it</h2>
+    <p>Ask three questions: Is it unexpected? Is it necessary? Is it urgent? If all three are yes, use the fund. A known yearly expense, such as an insurance premium or school fees, is not an emergency. Plan those with a separate sinking fund.</p>
+    <p>After you use it, refill it before you restart extra investing. Review the target once a year, or whenever your expenses change, such as a new home loan, marriage, or a child.</p>
+  </section>
+
+  <section id="insurance">
+    <h2>Insurance comes with it</h2>
+    <p>An emergency fund cannot cover a ₹10 lakh hospital bill or the loss of your income for good. Insurance does that.</p>
+    <ul class="dots">
+      <li><strong>Health insurance</strong> for large medical costs. Read the <a href="/guides/health-insurance/">health insurance guide</a>.</li>
+      <li><strong>Term life insurance</strong> if anyone depends on your income. Read the <a href="/guides/term-insurance/">term insurance guide</a>.</li>
+    </ul>
+    <p>The fund covers deductibles, co payments, non covered items and the waiting time before a claim settles.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li>Keeping it in the same account you spend from, so it slowly disappears.</li>
+      <li>Investing it for return and losing value when you need it.</li>
+      <li>Counting a credit card limit as an emergency fund.</li>
+      <li>Never revisiting the target as your expenses grow.</li>
+      <li>Not telling your spouse or a trusted family member where it is.</li>
+    </ul>
+  </section>
+
+  <section id="cases">
+    <h2>Special situations</h2>
+    <h3>Freelancers and business owners</h3>
+    <p>Irregular income makes the fund do two jobs: smoothing ordinary dips in income and covering real emergencies. Keep a separate income buffer of two to three months in your current or savings account, and pay yourself a fixed monthly salary from it. Keep the emergency fund of six to twelve months apart from that buffer. Also keep money aside for advance tax, which is due in instalments in June, September, December and March. Tax money is not emergency money.</p>
+    <h3>Young earners living with parents</h3>
+    <p>Your expenses may be low, but build the fund anyway, sized to the costs you would carry if you moved out or lost your job. Low expenses make this the easiest time to fill it. Three months of a realistic independent budget is a good first target.</p>
+    <h3>Families with a new baby or elderly parents</h3>
+    <p>Medical and care costs rise and become harder to predict. Lean toward six months or more, and check that health cover includes maternity, newborn cover, and separate cover for parents.</p>
+    <h3>Near retirement</h3>
+    <p>Retirees often keep one to two years of expenses in safe, liquid places, so they never need to sell equity in a falling market to pay bills. This is sometimes called a cash bucket. Refill it from interest, pension and planned withdrawals. A systematic withdrawal plan can help; see the <a href="/calculators/swp/">SWP calculator</a>.</p>
+    <h3>NRIs with family in India</h3>
+    <p>If you support family in India, keep part of the fund in a rupee account they can reach, such as an NRO or NRE account with a trusted joint holder or mandate holder, so money is available without an international transfer delay.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Quick answers</h2>
+    <ul class="dots">
+      <li><strong>Should I invest or build the fund first?</strong> Build at least one to three months first. Keep employer matched contributions going.</li>
+      <li><strong>Is a gold loan or FD overdraft a backup?</strong> Yes, as a second line after your fund, not instead of it. Both cost interest.</li>
+      <li><strong>Does inflation matter?</strong> A little. Review the target each year so it keeps up with your expenses.</li>
+      <li><strong>Is the interest taxed?</strong> Savings and FD interest are taxed at your slab rate, with some deduction for savings interest under the old regime. Liquid fund gains are taxed at slab rate on redemption.</li>
+    </ul>
+  </section>
+</GuidePage>

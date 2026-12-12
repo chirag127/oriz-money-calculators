@@ -1,0 +1,174 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+import { calculateSIP } from '~/lib/finmath'
+import { formatINR } from '~/lib/format'
+
+const base = calculateSIP(10000, 12, 20)
+const byYears = [5, 10, 15, 20, 25].map((y) => ({ y, r: calculateSIP(10000, 12, y) }))
+const byRate = [8, 10, 12].map((rate) => ({ rate, r: calculateSIP(10000, rate, 20) }))
+const early = calculateSIP(5000, 12, 30)
+const late = calculateSIP(10000, 12, 15)
+const toc = [
+  { id: 'what', label: 'What a SIP is' },
+  { id: 'how', label: 'How a SIP works' },
+  { id: 'math', label: 'The math' },
+  { id: 'time', label: 'Why time matters most' },
+  { id: 'returns', label: 'Returns are not fixed' },
+  { id: 'averaging', label: 'Rupee cost averaging' },
+  { id: 'choose', label: 'Choosing a fund' },
+  { id: 'costs', label: 'Costs and plans' },
+  { id: 'tax', label: 'Tax points to check' },
+  { id: 'start', label: 'How to start' },
+  { id: 'mistakes', label: 'Common mistakes' },
+  { id: 'sources', label: 'Sources' },
+]
+---
+<GuidePage
+  slug="sip-basics"
+  title="SIP basics for beginners | Oriz Finance"
+  description="A beginner's guide to SIPs in Indian mutual funds: how they work, the math, compounding, rupee cost averaging, risk, costs, KYC and common mistakes."
+  h1="SIP basics for beginners"
+  lede="How a systematic investment plan works, what it can and cannot do, and how to start one sensibly."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'SEBI: investor education portal', url: 'https://investor.sebi.gov.in/' },
+    { label: 'AMFI: Association of Mutual Funds in India', url: 'https://www.amfiindia.com/' },
+    { label: 'AMFI investor awareness: Mutual Funds Sahi Hai', url: 'https://www.mutualfundssahihai.com/' },
+    { label: 'SEBI: SCORES investor complaints', url: 'https://scores.sebi.gov.in/' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+  ]}
+>
+  <section id="what">
+    <h2>What a SIP is</h2>
+    <p>SIP stands for systematic investment plan. It is a way to invest a fixed amount in a mutual fund at regular intervals, usually every month. The money is debited from your bank account on a date you choose and used to buy units of the fund.</p>
+    <p>A SIP is not a product by itself. It is a method of paying into a mutual fund scheme. The risk and return come from the fund you pick, not from the SIP. A SIP into an equity fund behaves like equity. A SIP into a liquid fund behaves like a liquid fund.</p>
+    <p>SIPs are popular in India because they suit salaried people. You can start with a small amount, often a few hundred rupees a month, and the habit runs on autopilot. You can try the numbers below in the <a href="/calculators/sip/">SIP calculator</a>.</p>
+  </section>
+
+  <section id="how">
+    <h2>How a SIP works</h2>
+    <p>Every mutual fund has a net asset value, or NAV, which is the price of one unit. It is published at the end of each business day. When your SIP instalment arrives, the fund house gives you units at the applicable NAV.</p>
+    <p>Say you invest ₹5,000. If the NAV is ₹50, you get 100 units. Next month the NAV is ₹40, so the same ₹5,000 buys 125 units. The month after, the NAV is ₹62.50, so you get 80 units. Your holding is the total units you own, and its value is units times the current NAV.</p>
+    <ul class="dots">
+      <li><strong>Mandate.</strong> You set up an auto debit, such as a NACH mandate or UPI autopay, so the bank pays each instalment.</li>
+      <li><strong>Date and amount.</strong> You choose them. You can usually pause, change or stop the SIP.</li>
+      <li><strong>No lock in</strong> for most funds. ELSS tax saving funds are an exception with a lock in on each instalment. Some funds charge an exit load if you redeem within a set period.</li>
+    </ul>
+  </section>
+
+  <section id="math">
+    <h2>The math behind a SIP</h2>
+    <p>Calculators project a SIP with the future value of a series of payments. If each instalment is made at the start of the month:</p>
+    <pre class="card whitespace-pre-wrap break-words">FV = P × ((1 + i)^n − 1) / i × (1 + i)</pre>
+    <ul class="dots">
+      <li><strong>P</strong> is the monthly amount.</li>
+      <li><strong>i</strong> is the assumed monthly return, the yearly rate divided by 12 and by 100.</li>
+      <li><strong>n</strong> is the number of months.</li>
+    </ul>
+    <p>Example: ₹10,000 a month for 20 years at an assumed 12 percent a year.</p>
+    <div class="card">
+      <table>
+        <tbody>
+          <tr><td>Total invested</td><td>{formatINR(base.investedAmount)}</td></tr>
+          <tr><td>Projected value</td><td>{formatINR(base.totalValue)}</td></tr>
+          <tr><td>Projected gain</td><td>{formatINR(base.wealthGained)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This assumes a steady 12 percent every year. Real markets never deliver that. Treat the result as a rough picture of what compounding can do, not as a forecast.</p>
+  </section>
+
+  <section id="time">
+    <h2>Why time matters most</h2>
+    <p>Compounding means your gains start earning gains. The effect is small in early years and large in later ones. Same ₹10,000 a month, same assumed 12 percent:</p>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Years</th><th>Invested</th><th>Projected value</th></tr></thead>
+        <tbody>{byYears.map((x) => (<tr><td>{x.y}</td><td>{formatINR(x.r.investedAmount)}</td><td>{formatINR(x.r.totalValue)}</td></tr>))}</tbody>
+      </table>
+    </div>
+    <p>Notice how the gap between invested and value widens with each extra five years. The last years add far more than the first.</p>
+    <h3>Starting early versus investing more</h3>
+    <p>Compare two people. One invests ₹5,000 a month for 30 years. The other waits and invests ₹10,000 a month for 15 years. Both put in {formatINR(early.investedAmount)}.</p>
+    <ul class="dots">
+      <li>Early starter, 30 years: about {formatINR(early.totalValue)}.</li>
+      <li>Late starter, 15 years: about {formatINR(late.totalValue)}.</li>
+    </ul>
+    <p>Same money in, very different outcomes, purely from time. If you can start small now, that usually beats waiting to start big.</p>
+  </section>
+
+  <section id="returns">
+    <h2>Returns are not fixed</h2>
+    <p>Mutual fund returns are market linked. Equity funds can fall sharply in a bad year and may stay down for several years. Past returns do not guarantee future returns. SEBI requires mutual fund documents to carry a risk warning for this reason.</p>
+    <p>Small differences in long run return change the outcome a lot. ₹10,000 a month for 20 years:</p>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Assumed yearly return</th><th>Projected value</th></tr></thead>
+        <tbody>{byRate.map((x) => (<tr><td>{x.rate}%</td><td>{formatINR(x.r.totalValue)}</td></tr>))}</tbody>
+      </table>
+    </div>
+    <p>When you plan a goal, use a conservative return and check the plan against a lower one too. If the goal only works at a high assumed return, the plan is fragile.</p>
+    <p>Every scheme has a riskometer that rates its risk from low to very high. Read it, along with the scheme information document, before investing.</p>
+  </section>
+
+  <section id="averaging">
+    <h2>Rupee cost averaging</h2>
+    <p>Because a SIP invests the same amount each time, it buys more units when prices are low and fewer when prices are high. In the earlier example, ₹15,000 over three months bought 305 units. The average cost per unit was about ₹49.18, lower than the simple average NAV of ₹50.83.</p>
+    <p>This is called rupee cost averaging. It removes the need to time the market and reduces the regret of investing everything just before a fall. It does not guarantee a profit, and it does not protect you from a long falling market. Its main value is behavioural: it keeps you investing through good and bad months.</p>
+    <p>A lump sum invested at once can do better than a SIP when markets rise steadily, simply because more money is invested for longer. If you already have a large sum, compare both with the <a href="/calculators/sip/">SIP calculator</a> and a lumpsum projection, and think about how you would feel in a fall.</p>
+  </section>
+
+  <section id="choose">
+    <h2>Choosing a fund</h2>
+    <p>Match the fund to the goal and the time horizon. A rough way to think about it:</p>
+    <ul class="dots">
+      <li><strong>Under 3 years.</strong> Money you need soon usually belongs in low risk options such as liquid funds, short duration debt funds, bank deposits or recurring deposits.</li>
+      <li><strong>3 to 5 years.</strong> Hybrid funds or a mix of debt and equity may suit, depending on your comfort with swings.</li>
+      <li><strong>Over 5 to 7 years.</strong> Equity funds have historically suited long goals better, because there is more time to recover from falls.</li>
+    </ul>
+    <p>For beginners, a broad index fund or a large cap fund is often suggested as a simple start. Index funds follow a market index and usually have low costs. Fewer funds are easier to track. Two or three well chosen funds can be enough for most people.</p>
+    <p>Check that the fund house is registered with SEBI and that any distributor holds a valid AMFI registration number. Investment advisers who charge for advice must be registered with SEBI.</p>
+  </section>
+
+  <section id="costs">
+    <h2>Costs: expense ratio and plan type</h2>
+    <p>Every fund charges an expense ratio, a yearly fee taken from the fund's assets. You never see a bill; it is already reflected in the NAV. Over 20 years even a one percent difference compounds into a large sum.</p>
+    <p>Each scheme comes in two plans. A <strong>direct plan</strong> is bought straight from the fund house or a platform that does not take commission. A <strong>regular plan</strong> is bought through a distributor and has a higher expense ratio to pay commission. The portfolio is the same. If you do not need a distributor's help, a direct plan costs less.</p>
+    <p>Also check the exit load, which is a fee for redeeming within a set period, often the first year for equity funds.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax points to check</h2>
+    <p class="card"><strong>Not reviewed by a tax professional.</strong> Mutual fund tax rules have changed several times in recent years. Confirm current rates on the Income Tax Department site or with a chartered accountant.</p>
+    <p>Each SIP instalment is treated as a separate purchase with its own date. When you redeem, units are usually treated as sold in the order bought, and each has its own holding period. Equity funds and debt funds are taxed differently, and short term and long term gains are taxed differently. Dividends, called IDCW in mutual funds, are taxed as income. ELSS funds may qualify for a deduction under the old regime only.</p>
+  </section>
+
+  <section id="start">
+    <h2>How to start a SIP</h2>
+    <ol class="steps">
+      <li><strong>Set a goal.</strong> Write down what the money is for, how much you need and by when.</li>
+      <li><strong>Build an emergency fund first.</strong> Keep several months of expenses in a safe, easy to reach place so you never have to sell in a hurry.</li>
+      <li><strong>Complete KYC.</strong> You need PAN, Aadhaar or another address proof, and a bank account. KYC is done once and works across fund houses.</li>
+      <li><strong>Pick a fund</strong> that matches the goal's time horizon and your risk comfort.</li>
+      <li><strong>Choose an amount you can keep paying</strong> in bad months too. Use the <a href="/calculators/sip/">SIP calculator</a> to work backwards from your goal.</li>
+      <li><strong>Set up the mandate</strong> and pick a date just after your salary arrives.</li>
+      <li><strong>Review once a year.</strong> Raise the SIP when income grows. A yearly step up, even small, makes a big difference.</li>
+    </ol>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes to avoid</h2>
+    <ul class="dots">
+      <li><strong>Stopping in a fall.</strong> Falls are when a SIP buys the most units. Stopping then locks in the worst part of the ride.</li>
+      <li><strong>Chasing last year's top fund.</strong> Top performers rotate. Look at long periods, costs and consistency instead.</li>
+      <li><strong>Too many funds.</strong> Ten funds often hold the same stocks. It adds tracking work, not safety.</li>
+      <li><strong>Using equity for short goals.</strong> Money needed in a year or two should not ride the stock market.</li>
+      <li><strong>Treating a projection as a promise.</strong> Calculators assume a steady return. Real returns jump around.</li>
+      <li><strong>Ignoring inflation.</strong> ₹1 crore in 20 years will buy much less than ₹1 crore today. Plan in today's money, then inflate the target.</li>
+      <li><strong>Investing on tips.</strong> Be wary of anyone promising guaranteed or very high returns. Report fraud and complaints through SEBI SCORES.</li>
+    </ul>
+    <p>Want to compare investing with paying down a loan? Read <a href="/guides/home-loan-emi-india/">how a home loan EMI works in India</a> and try the <a href="/calculators/home-loan-emi/">EMI calculator</a>.</p>
+  </section>
+</GuidePage>

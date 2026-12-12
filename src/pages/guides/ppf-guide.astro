@@ -1,0 +1,144 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'what', label: 'What PPF is' },
+  { id: 'rules', label: 'Key rules' },
+  { id: 'rate', label: 'Interest rate and how it is credited' },
+  { id: 'math', label: 'The math' },
+  { id: 'tax', label: 'Tax treatment' },
+  { id: 'liquidity', label: 'Loans and withdrawals' },
+  { id: 'maturity', label: 'Maturity and extension' },
+  { id: 'fit', label: 'Where PPF fits' },
+  { id: 'open', label: 'How to open an account' },
+  { id: 'mistakes', label: 'Common mistakes' },
+]
+---
+<GuidePage
+  slug="ppf-guide"
+  title="PPF guide for India | Oriz Finance"
+  description="A plain guide to the Public Provident Fund in India: deposit limits, interest rate, 15 year lock in, tax rules, loans, partial withdrawals, extension and mistakes to avoid."
+  h1="Public Provident Fund (PPF): a complete guide"
+  lede="How the PPF works, what it pays, how it is taxed and where it fits in a long term plan."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'National Savings Institute: Public Provident Fund', url: 'https://www.nsiindia.gov.in/' },
+    { label: 'India Post: Post Office Savings Schemes', url: 'https://www.indiapost.gov.in/' },
+    { label: 'Ministry of Finance, Department of Economic Affairs: small savings interest rates', url: 'https://dea.gov.in/' },
+    { label: 'Public Provident Fund Scheme, 2019 (Gazette of India)', url: 'https://egazette.gov.in/' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+  ]}
+>
+  <section id="what">
+    <h2>What PPF is</h2>
+    <p>The Public Provident Fund, or PPF, is a long term savings scheme run by the Government of India. It is governed by the Public Provident Fund Scheme, 2019. You can open a PPF account at a post office or at an authorised bank, including most large public sector banks and several private banks.</p>
+    <p>The government sets the interest rate every quarter. The money is backed by the government, so there is no credit risk of the kind you face with a company deposit. There is also no market risk. Your balance never falls because of a market move.</p>
+    <p>The trade off is liquidity. A PPF account runs for 15 full financial years, and you can take out only limited amounts before that. It is built for goals that are far away, such as retirement or a child's higher education. You can project your own numbers in the <a href="/calculators/ppf/">PPF calculator</a>.</p>
+  </section>
+
+  <section id="rules">
+    <h2>Key rules</h2>
+    <ul class="dots">
+      <li><strong>Who can open.</strong> Any resident Indian individual. A parent or guardian can open one on behalf of a minor. Only one account per person is allowed, apart from accounts held for minors. Non resident Indians cannot open a new account. An account opened while resident can usually run to maturity, but check the current rule with your bank.</li>
+      <li><strong>Minimum deposit.</strong> ₹500 in a financial year. If you miss it, the account becomes discontinued. You can revive it by paying ₹50 a year as a penalty plus the ₹500 minimum for each missed year.</li>
+      <li><strong>Maximum deposit.</strong> ₹1.5 lakh in a financial year. This limit covers your own account and any accounts you hold for minors together. Any excess earns no interest and does not qualify for a tax deduction.</li>
+      <li><strong>Number of deposits.</strong> You can deposit in a lump sum or in instalments, in multiples of ₹50.</li>
+      <li><strong>Tenure.</strong> 15 full financial years, counted from the end of the year in which you opened the account. That is why the real lock in is a little more than 15 calendar years.</li>
+      <li><strong>Joint accounts.</strong> Not allowed. You can, and should, add a nominee.</li>
+    </ul>
+    <p>Rules can change through government notifications. Always check the current terms on the India Post or National Savings Institute pages before you rely on a specific limit.</p>
+  </section>
+
+  <section id="rate">
+    <h2>Interest rate and how it is credited</h2>
+    <p>The Ministry of Finance announces small savings rates every quarter. For a long period the PPF rate has been 7.1 percent a year, compounded yearly. That is a recent level, not a promise. The rate can be cut or raised in any quarter, and the new rate applies to your whole balance from that quarter on.</p>
+    <p>Interest is worked out every month on the lowest balance in your account between the close of the fifth day and the end of the month. It is then added to the account once a year, at the end of the financial year.</p>
+    <p>This "fifth day" rule matters. A deposit made on or before the 5th of a month earns interest for that month. A deposit made on the 6th does not. If you invest a lump sum once a year, the best date is on or before 5 April. You then earn interest on it for all 12 months of the financial year.</p>
+  </section>
+
+  <section id="math">
+    <h2>The math</h2>
+    <p>A simple model treats each year's deposit as made at the start of the year and compounded yearly:</p>
+    <pre class="card whitespace-pre-wrap break-words">Maturity = D × ((1 + r)^n − 1) / r × (1 + r)</pre>
+    <ul class="dots">
+      <li><strong>D</strong> is the yearly deposit.</li>
+      <li><strong>r</strong> is the yearly rate as a decimal, for example 0.071.</li>
+      <li><strong>n</strong> is the number of years, usually 15.</li>
+    </ul>
+    <p>At ₹1.5 lakh a year for 15 years at 7.1 percent, you deposit ₹22.5 lakh. The maturity value comes to roughly ₹40.7 lakh, so the interest is about ₹18.2 lakh. If you keep going for one 5 year extension with the same deposit, the value at year 20 is roughly ₹66.6 lakh. These figures assume the rate stays at 7.1 percent the whole time, which is unlikely. Use the <a href="/calculators/ppf/">PPF calculator</a> to try other rates.</p>
+    <p>Compare this with inflation. If prices rise by 5 to 6 percent a year, a 7.1 percent tax free return gives a real return of about 1 to 2 percent a year. That is modest but positive, and it comes with no market risk.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax treatment</h2>
+    <p>PPF is often described as EEE, which means exempt, exempt, exempt.</p>
+    <ul class="dots">
+      <li><strong>Deposits.</strong> Under the old tax regime, deposits up to ₹1.5 lakh a year count toward the Section 80C deduction. That ₹1.5 lakh limit is shared with EPF, ELSS, life insurance premiums, tuition fees and other items. Under the new tax regime, there is no deduction for PPF deposits.</li>
+      <li><strong>Interest.</strong> Tax free every year, under both regimes. You still report it in your return as exempt income.</li>
+      <li><strong>Maturity.</strong> The full amount is tax free.</li>
+    </ul>
+    <p>The tax free interest is the reason PPF holds up well against bank deposits. A fixed deposit paying 7.5 percent leaves only about 5.25 percent after tax for someone in the 30 percent slab. PPF's 7.1 percent is all yours. See the guide on <a href="/guides/old-vs-new-tax-regime/">old vs new tax regime basics</a> to understand which deductions you can still use.</p>
+    <p>India's new Income Tax Act, 2025 replaces the 1961 Act from 1 April 2026, and many section numbers change. The government has said the policy on items like PPF stays the same, but check the current section references on the Income Tax Department site.</p>
+  </section>
+
+  <section id="liquidity">
+    <h2>Loans and withdrawals</h2>
+    <p>PPF is not fully locked. There are two ways to get money out early.</p>
+    <h3>Loan against PPF</h3>
+    <p>From the third financial year to the end of the sixth financial year, you can take a loan of up to 25 percent of the balance at the end of the second year before the year you apply. The interest on the loan is 1 percent a year above the PPF rate. You repay it within 36 months. If you miss that window, a higher rate applies.</p>
+    <h3>Partial withdrawal</h3>
+    <p>From the seventh financial year, you can make one withdrawal a year. The limit is 50 percent of the balance at the end of the fourth year before the year of withdrawal, or at the end of the previous year, whichever is lower. Withdrawals are tax free.</p>
+    <h3>Premature closure</h3>
+    <p>After five full financial years, you can close the account early for specific reasons. These include serious illness of you or a dependant, higher education, or a change in residency status. A penalty applies: interest is cut by 1 percent for the whole period.</p>
+    <p>Because of these limits, PPF is a poor home for an emergency fund. Read the <a href="/guides/emergency-fund/">emergency fund guide</a> for better options.</p>
+  </section>
+
+  <section id="maturity">
+    <h2>Maturity and extension</h2>
+    <p>At maturity you have three choices.</p>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li><strong>Close the account</strong> and take the full balance tax free.</li>
+      <li><strong>Extend without deposits.</strong> The account keeps earning interest. You can take out any amount once a year. This happens automatically if you do nothing.</li>
+      <li><strong>Extend with deposits</strong> in blocks of 5 years. You must submit the extension form, usually Form 4, within one year of maturity. During an extension with deposits, you can withdraw up to 60 percent of the balance at the start of the block, spread over the block, with one withdrawal a year.</li>
+    </ol>
+    <p>You can extend as many times as you like. Many people use extensions to keep a tax free, risk free bucket running into retirement.</p>
+  </section>
+
+  <section id="fit">
+    <h2>Where PPF fits</h2>
+    <p>PPF works well as the stable part of a long term portfolio. It is not a growth engine. Over 15 years or more, a diversified equity fund has historically returned more than PPF, with much more volatility. A common approach is to use both: equity through a <a href="/guides/sip-basics/">SIP</a> for growth, and PPF or EPF for safety.</p>
+    <ul class="dots">
+      <li><strong>Good fit:</strong> retirement savings, a child's education 10 or more years away, people who want a guaranteed and tax free return, old regime taxpayers who still need 80C room.</li>
+      <li><strong>Poor fit:</strong> goals within 5 years, emergency money, people who already have very high EPF and VPF contributions and want more growth.</li>
+    </ul>
+    <p>If you have a daughter under 10, also look at the Sukanya Samriddhi Yojana, which usually pays a little more. Try the <a href="/calculators/ssy/">SSY calculator</a>. For a short horizon, compare a bank deposit in the <a href="/calculators/fd/">FD calculator</a> or a recurring deposit in the <a href="/calculators/rd/">RD calculator</a>.</p>
+  </section>
+
+  <section id="open">
+    <h2>How to open an account</h2>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li>Choose a post office or an authorised bank. Many banks let you open one online through net banking if you already have a savings account with them.</li>
+      <li>Complete KYC with your PAN and Aadhaar, plus a photograph.</li>
+      <li>Fill in the account opening form and add a nominee.</li>
+      <li>Make the first deposit of at least ₹500.</li>
+      <li>Set a yearly reminder for early April, or a standing instruction for the 1st to the 5th of each month.</li>
+    </ol>
+    <p>You can transfer a PPF account between a post office and a bank, or between banks, without breaking it. The tenure continues from the original opening date.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li><strong>Depositing after the 5th.</strong> You lose a month of interest on that money every time.</li>
+      <li><strong>Missing the yearly minimum.</strong> The account becomes discontinued, and loans and withdrawals stop until you revive it.</li>
+      <li><strong>Going over ₹1.5 lakh.</strong> The extra earns nothing. Remember that a minor's account counts toward your limit.</li>
+      <li><strong>Opening a second account.</strong> It is not allowed. A second account can be closed with no interest paid on it.</li>
+      <li><strong>Treating the rate as fixed.</strong> It changes quarterly. Plan with a range, such as 6.5 to 7.5 percent.</li>
+      <li><strong>Forgetting the extension form.</strong> If you want to keep depositing after year 15, submit it within a year of maturity.</li>
+      <li><strong>No nominee.</strong> It makes life much harder for your family.</li>
+    </ul>
+    <p>PPF is simple, safe and tax efficient. Its biggest risk is not loss but low growth if you rely on it alone. Run your numbers in the <a href="/calculators/ppf/">PPF calculator</a> and pair it with growth assets for long goals.</p>
+  </section>
+</GuidePage>

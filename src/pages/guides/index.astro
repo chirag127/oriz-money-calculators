@@ -1,0 +1,70 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+
+const guides = [
+  {
+    href: '/guides/home-loan-emi-india/',
+    title: 'How a home loan EMI works in India',
+    brief: 'Formula, split, rates, tenure, prepayment and hidden costs.',
+  },
+  {
+    href: '/guides/sip-basics/',
+    title: 'SIP basics for beginners',
+    brief: 'How SIPs work, compounding, risk, costs and how to start.',
+  },
+  {
+    href: '/guides/ppf-guide/',
+    title: 'Public Provident Fund (PPF): a complete guide',
+    brief: 'Limits, rate, lock in, tax, loans, withdrawals and extension.',
+  },
+  {
+    href: '/guides/fd-vs-debt-funds/',
+    title: 'Fixed deposits vs debt mutual funds',
+    brief: 'Safety, insurance, returns, tax and liquidity compared.',
+  },
+  {
+    href: '/guides/emergency-fund/',
+    title: 'How to build an emergency fund',
+    brief: 'How much to keep, where to keep it and how to build it.',
+  },
+  {
+    href: '/guides/term-insurance/',
+    title: 'Term life insurance in India',
+    brief: 'Cover size, tenure, riders, claims and MWP Act.',
+  },
+  {
+    href: '/guides/health-insurance/',
+    title: 'Health insurance in India',
+    brief: 'Room rent, co pay, waiting periods, super top ups and 80D.',
+  },
+  {
+    href: '/guides/credit-score/',
+    title: 'Credit scores in India',
+    brief: 'Bureaus, ranges, what drives your score and how to fix errors.',
+  },
+  {
+    href: '/guides/budgeting-50-30-20/',
+    title: 'The 50-30-20 budget, adapted for India',
+    brief: 'Needs, wants and savings with worked examples.',
+  },
+  {
+    href: '/guides/old-vs-new-tax-regime/',
+    title: 'Old vs new tax regime: the basics',
+    brief: 'Slabs, deductions, rebate, examples and switching rules.',
+  },
+  {
+    href: '/guides/gold-investing/',
+    title: 'Investing in gold in India',
+    brief: 'Jewellery, ETFs, gold funds, SGBs, digital gold and tax.',
+  },
+]
+---
+<BaseLayout title="Guides | Oriz Finance" description="Plain, sourced guides to Indian personal finance: home loan EMIs, SIPs and more.">
+  <div class="w-full px-4 py-6 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground"><a href="/" class="hover:underline">Home</a> / <span>Guides</span></nav>
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Guides</h1>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+      {guides.map((g) => (<li><a href={g.href} class="block h-full rounded-xl border bg-card p-4 hover:bg-muted"><span class="font-semibold">{g.title}</span><span class="block text-sm text-muted-foreground">{g.brief}</span></a></li>))}
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'short', label: 'The short answer' },
+  { id: 'fd', label: 'How a fixed deposit works' },
+  { id: 'debt', label: 'How a debt fund works' },
+  { id: 'risk', label: 'Risk compared' },
+  { id: 'return', label: 'Returns compared' },
+  { id: 'tax', label: 'Tax compared' },
+  { id: 'liquidity', label: 'Liquidity and costs' },
+  { id: 'table', label: 'Side by side' },
+  { id: 'choose', label: 'Which to choose' },
+  { id: 'example', label: 'A worked comparison' },
+  { id: 'mistakes', label: 'Common mistakes' },
+]
+---
+<GuidePage
+  slug="fd-vs-debt-funds"
+  title="FD vs debt mutual funds in India | Oriz Finance"
+  description="Fixed deposits compared with debt mutual funds in India: safety, deposit insurance, returns, interest rate risk, credit risk, tax after April 2023, TDS and liquidity."
+  h1="Fixed deposits vs debt mutual funds"
+  lede="Both are used for safe money. They work very differently, carry different risks and, since 2023, are taxed in much the same way."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'Reserve Bank of India', url: 'https://www.rbi.org.in/' },
+    { label: 'DICGC: deposit insurance', url: 'https://www.dicgc.org.in/' },
+    { label: 'SEBI: categorisation of mutual fund schemes and investor education', url: 'https://investor.sebi.gov.in/' },
+    { label: 'AMFI: Association of Mutual Funds in India', url: 'https://www.amfiindia.com/' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+  ]}
+>
+  <section id="short">
+    <h2>The short answer</h2>
+    <p>A fixed deposit, or FD, gives a fixed rate for a fixed term, and a bank FD is insured up to a limit. A debt mutual fund invests in bonds and money market paper. Its value moves every day, and nothing is guaranteed.</p>
+    <p>For most people, a bank FD is the simpler choice for amounts and timelines that matter. Debt funds can make sense for larger sums, for parking money you may need at short notice, or when you want to avoid TDS and choose when to pay tax. Since 1 April 2023, the old tax advantage of debt funds is mostly gone. You can test FD returns in the <a href="/calculators/fd/">FD calculator</a>.</p>
+  </section>
+
+  <section id="fd">
+    <h2>How a fixed deposit works</h2>
+    <p>You give a bank, small finance bank or company a lump sum for a chosen term, from 7 days to 10 years. It pays a stated rate. You can take interest monthly or quarterly, or let it compound and receive it at maturity in a cumulative FD.</p>
+    <p>Most bank FDs compound quarterly. That is why the effective yearly yield is a little higher than the stated rate. A 7 percent rate compounded quarterly gives about 7.19 percent a year.</p>
+    <ul class="dots">
+      <li><strong>Bank FD.</strong> Regulated by the RBI. Covered by DICGC deposit insurance.</li>
+      <li><strong>Small finance bank FD.</strong> Also a bank, also covered by DICGC. Rates are often higher, with a somewhat higher risk of the bank getting into trouble.</li>
+      <li><strong>Corporate FD.</strong> Issued by NBFCs and companies. Not covered by DICGC. Check the credit rating. Defaults have happened.</li>
+      <li><strong>Senior citizen rates.</strong> Banks usually add about 0.25 to 0.50 percent for people aged 60 and above.</li>
+      <li><strong>Tax saver FD.</strong> A 5 year lock in FD that qualifies under Section 80C in the old regime only.</li>
+    </ul>
+  </section>
+
+  <section id="debt">
+    <h2>How a debt fund works</h2>
+    <p>A debt mutual fund pools money from many investors and buys fixed income securities. These include treasury bills, government securities, corporate bonds, commercial paper and certificates of deposit. You own units, and the price of a unit is the NAV, published every business day.</p>
+    <p>SEBI defines 16 categories of debt funds. A few common ones:</p>
+    <ul class="dots">
+      <li><strong>Overnight funds.</strong> One day securities. Very low risk and low return.</li>
+      <li><strong>Liquid funds.</strong> Securities up to 91 days. Used to park short term cash.</li>
+      <li><strong>Money market and ultra short duration funds.</strong> Slightly longer, up to about a year.</li>
+      <li><strong>Corporate bond and banking and PSU funds.</strong> Mostly high rated bonds.</li>
+      <li><strong>Gilt funds.</strong> Government bonds only. No credit risk but can swing with rates.</li>
+      <li><strong>Credit risk funds.</strong> Lower rated bonds for higher yield. Higher risk.</li>
+      <li><strong>Target maturity funds.</strong> Hold bonds to a fixed date, which makes returns more predictable if you stay to the end.</li>
+    </ul>
+  </section>
+
+  <section id="risk">
+    <h2>Risk compared</h2>
+    <h3>Deposit insurance</h3>
+    <p>The Deposit Insurance and Credit Guarantee Corporation, or DICGC, insures deposits in each bank up to ₹5 lakh per depositor, covering principal and interest together. The limit applies across all your accounts in the same capacity at one bank. If you have more than that, spreading money across banks keeps more of it insured. Debt funds have no such insurance.</p>
+    <h3>Interest rate risk</h3>
+    <p>When interest rates rise, existing bonds lose value, and a debt fund's NAV falls. When rates fall, NAV rises. Longer duration funds move more. A gilt fund can drop several percent in a bad year. An FD does not show this risk because your rate is locked, though you do lose the chance to earn a higher rate if rates rise.</p>
+    <h3>Credit risk</h3>
+    <p>If a bond issuer defaults, the fund's NAV falls. In 2018 and 2019 several defaults hit debt funds, and in 2020 six schemes of one fund house were wound up. SEBI later added rules such as side pocketing and stricter liquidity norms. Funds that hold only government or top rated paper carry little credit risk.</p>
+    <h3>Reinvestment risk</h3>
+    <p>When an FD matures, you reinvest at whatever rate is on offer. If rates have fallen, your income falls.</p>
+  </section>
+
+  <section id="return">
+    <h2>Returns compared</h2>
+    <p>FD returns are known on day one. Debt fund returns depend on the yield of the portfolio, minus the expense ratio, plus or minus any price change from interest rate moves.</p>
+    <p>A useful clue is the yield to maturity, or YTM, shown on each fund's factsheet. Subtract the expense ratio to get a rough idea of what the fund may earn if rates stay the same. A direct plan of a liquid fund usually has an expense ratio of about 0.1 to 0.3 percent. Regular plans cost more because they pay distributor commission.</p>
+    <p>Over long periods, short term debt funds and bank FDs have produced broadly similar pre tax returns. Neither is a way to grow wealth fast. Both are for stability. For growth, see <a href="/guides/sip-basics/">SIP basics</a>.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax compared</h2>
+    <h3>FDs</h3>
+    <p>FD interest is added to your income and taxed at your slab rate every year, even in a cumulative FD where you receive nothing until maturity. Banks deduct TDS at 10 percent if your interest from that bank in a year crosses the threshold. From 1 April 2025 the threshold is ₹50,000 for most people and ₹1 lakh for senior citizens. If you do not give your PAN, TDS is 20 percent. You can submit Form 15G, or Form 15H for seniors, if your total income is below the taxable limit.</p>
+    <h3>Debt funds</h3>
+    <p>For units bought on or after 1 April 2023 in funds that put 65 percent or less in Indian equity, all gains are treated as short term and taxed at your slab rate, whatever the holding period. The old benefit of 20 percent tax with indexation after three years no longer applies to new investments.</p>
+    <p>Two differences remain in favour of debt funds:</p>
+    <ul class="dots">
+      <li><strong>Deferral.</strong> You pay tax only when you redeem, not every year. Money keeps compounding on the untaxed amount.</li>
+      <li><strong>Timing.</strong> You can redeem in a year when your income is lower, such as after retirement, and pay less tax.</li>
+    </ul>
+    <p>There is no TDS on mutual fund redemptions for resident individuals. Rules on capital gains changed several times between 2023 and 2025. Check the current position on the Income Tax Department site before you act. See also <a href="/guides/old-vs-new-tax-regime/">old vs new tax regime basics</a> and the <a href="/calculators/tds/">TDS calculator</a>.</p>
+  </section>
+
+  <section id="liquidity">
+    <h2>Liquidity and costs</h2>
+    <p>Breaking an FD early is usually allowed, but banks charge a penalty, often 0.5 to 1 percent off the rate for the period you actually held it. Some FDs, such as tax saver FDs, cannot be broken at all. Many banks offer a loan or overdraft against an FD.</p>
+    <p>Debt funds can be redeemed on any business day. Liquid fund money usually reaches your bank the next business day. Some fund houses offer instant redemption of up to ₹50,000 or 90 percent of the value, whichever is lower. Liquid funds charge a small exit load if you redeem within 7 days. Other funds may have exit loads for a set period.</p>
+  </section>
+
+  <section id="table">
+    <h2>Side by side</h2>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Point</th><th>Bank FD</th><th>Debt fund</th></tr></thead>
+        <tbody>
+          <tr><td>Return</td><td>Fixed and known</td><td>Varies daily</td></tr>
+          <tr><td>Insurance</td><td>DICGC up to ₹5 lakh per bank</td><td>None</td></tr>
+          <tr><td>Main risks</td><td>Bank failure above the cover, reinvestment</td><td>Interest rate, credit, liquidity</td></tr>
+          <tr><td>Tax</td><td>Slab rate, every year</td><td>Slab rate, only on redemption</td></tr>
+          <tr><td>TDS</td><td>Yes, above the threshold</td><td>No, for residents</td></tr>
+          <tr><td>Early exit</td><td>Penalty on rate</td><td>Exit load in some funds</td></tr>
+          <tr><td>Minimum</td><td>Often ₹1,000 to ₹10,000</td><td>Often ₹100 to ₹5,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="choose">
+    <h2>Which to choose</h2>
+    <ul class="dots">
+      <li><strong>You want certainty and simplicity:</strong> a bank FD, kept under the insured limit per bank. Use FD laddering, spreading money across several FDs with different maturities, so some cash comes free every few months.</li>
+      <li><strong>You need to park cash for days or weeks:</strong> a liquid or overnight fund, or a sweep in FD from your bank.</li>
+      <li><strong>You are in a high tax slab and hold for years:</strong> a high quality short duration or target maturity fund can win through tax deferral.</li>
+      <li><strong>You are a senior citizen wanting regular income:</strong> also compare the Senior Citizens' Savings Scheme and post office options.</li>
+      <li><strong>Emergency fund:</strong> a mix works well. See the <a href="/guides/emergency-fund/">emergency fund guide</a>.</li>
+    </ul>
+    <p>Run an FD in the <a href="/calculators/fd/">FD calculator</a>, and project a lump sum in a fund with the <a href="/calculators/lumpsum/">lumpsum calculator</a> using a cautious rate.</p>
+  </section>
+
+  <section id="example">
+    <h2>A worked comparison</h2>
+    <p>Anil, in the 30 percent slab, has ₹5 lakh to park for three years. A bank FD at 7 percent compounded quarterly grows to about ₹6.16 lakh. Tax is due each year on the interest, about ₹35,000 in total plus cess, paid out of his pocket or from the interest. After tax, his effective yield is close to 4.9 percent a year.</p>
+    <p>A short duration debt fund with a portfolio yield of 7.3 percent and a 0.3 percent expense ratio might earn about 7 percent a year if rates stay flat. It would grow to roughly ₹6.13 lakh. He pays tax at 30 percent plus cess only when he redeems in year three. The total tax is similar, but it is paid later, and if he redeems in a lower income year it can be less. If rates rise sharply in that time, the fund could earn less than the FD; if rates fall, it could earn more.</p>
+    <p>The gap between the two is small. For most people the choice should come down to safety, certainty and convenience, not a fraction of a percent. Check FD maturity values in the <a href="/calculators/fd/">FD calculator</a> and growth at any rate in the <a href="/calculators/compound-interest/">compound interest calculator</a>.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li><strong>Chasing the highest FD rate</strong> at a weak bank or an unrated company.</li>
+      <li><strong>Keeping more than ₹5 lakh</strong> in one bank without thinking about deposit cover.</li>
+      <li><strong>Buying a long duration or credit risk fund</strong> for money needed next year.</li>
+      <li><strong>Ignoring tax on cumulative FDs.</strong> Interest is taxable every year even if not paid out.</li>
+      <li><strong>Using old advice</strong> about debt fund indexation, which no longer applies to new purchases.</li>
+      <li><strong>Picking regular plans</strong> when a direct plan of the same fund costs less.</li>
+    </ul>
+  </section>
+</GuidePage>

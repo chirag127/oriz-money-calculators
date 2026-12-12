@@ -1,0 +1,139 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'what', label: 'What term insurance is' },
+  { id: 'who', label: 'Who needs it and who does not' },
+  { id: 'cover', label: 'How much cover to buy' },
+  { id: 'tenure', label: 'How long the policy should run' },
+  { id: 'riders', label: 'Riders: useful vs unnecessary' },
+  { id: 'compare', label: 'How to compare insurers' },
+  { id: 'disclose', label: 'Honest disclosure and claims' },
+  { id: 'payout', label: 'Payout options and MWP Act' },
+  { id: 'tax', label: 'Tax treatment' },
+  { id: 'mistakes', label: 'Common mistakes' },
+]
+---
+<GuidePage
+  slug="term-insurance"
+  title="Term insurance guide for India | Oriz Finance"
+  description="A plain guide to term life insurance in India: who needs it, how to size the cover, policy tenure, riders, claim settlement ratio, honest disclosure, MWP Act and tax rules."
+  h1="Term life insurance in India: a plain guide"
+  lede="Pure protection for people who depend on your income. How much cover to buy, how long to keep it and what to avoid."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'IRDAI: Insurance Regulatory and Development Authority of India', url: 'https://irdai.gov.in/' },
+    { label: 'IRDAI Bima Bharosa: policyholder complaints', url: 'https://bimabharosa.irdai.gov.in/' },
+    { label: 'Council for Insurance Ombudsmen (CIO)', url: 'https://www.cioins.co.in/' },
+    { label: 'IRDAI Annual Report: insurer claim statistics', url: 'https://irdai.gov.in/annual-reports' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+  ]}
+>
+  <section id="what">
+    <h2>What term insurance is</h2>
+    <p>Term life insurance is the simplest form of life insurance. You pay a fixed premium every year for a chosen term, say 25 or 30 years. If you die during that term, the insurer pays the sum assured to your nominee. If you survive the term, the policy ends and you get nothing back.</p>
+    <p>That lack of a maturity payout is a feature, not a flaw. Because the insurer is not trying to invest your money, the premium is low. A healthy 30 year old non smoker can often buy ₹1 crore of cover for roughly ₹10,000 to ₹15,000 a year, depending on the insurer and term. An endowment policy or a ULIP with the same cover would cost many times more, while delivering lower returns than a simple mutual fund <a href="/guides/sip-basics/">SIP</a>.</p>
+    <p>Keep insurance and investment separate. Buy term insurance to protect your family, and invest the rest in assets that match your goals.</p>
+  </section>
+
+  <section id="who">
+    <h2>Who needs it and who does not</h2>
+    <p>You need term insurance if someone depends on your income, or if your death would leave your family with loans they cannot pay.</p>
+    <ul class="dots">
+      <li><strong>Buy it if:</strong> you have a spouse, children or parents who rely on your salary; you have a home loan, education loan or business loan; you are the sole or main earner in the household.</li>
+      <li><strong>You may not need it yet if:</strong> you are single with no dependants and no co signed loans; your parents are financially independent; or you have already built enough wealth to cover your family's needs without your income.</li>
+      <li><strong>Homemakers:</strong> a homemaker's unpaid work has real financial value, such as childcare and running the home. Some insurers offer term cover for homemakers, though limits and rules vary.</li>
+    </ul>
+    <p>Do not rely only on your employer's group life cover. It is usually small, often one to three times your annual salary, and it ends the day you leave the job or get laid off.</p>
+  </section>
+
+  <section id="cover">
+    <h2>How much cover to buy</h2>
+    <p>A common rule of thumb is 10 to 15 times your annual income. That is a quick starting point, not a final answer. A better way is to add up what your family would actually need and subtract what you already have.</p>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li><strong>Income replacement.</strong> Multiply your family's yearly living expenses by the number of years they will need support, say 15 to 20 years, allowing for inflation.</li>
+      <li><strong>Loans and liabilities.</strong> Add your home loan, car loan, personal loan and any other debt. Check your current loan balance using the <a href="/calculators/home-loan-emi/">home loan EMI calculator</a>.</li>
+      <li><strong>Major future goals.</strong> Add rough amounts for children's higher education or other planned commitments.</li>
+      <li><strong>Subtract existing assets.</strong> Take off liquid investments, EPF, PPF, mutual funds and any existing life cover. Do not subtract the house your family lives in, because they still need a roof over their heads.</li>
+    </ol>
+    <p>Example: Aarav earns ₹15 lakh a year. His family spends ₹7 lakh a year. He has a ₹45 lakh home loan, wants ₹25 lakh set aside for his child's education, and has ₹15 lakh in EPF and mutual funds. Taking 15 years of expenses (₹1.05 crore) plus ₹45 lakh loan plus ₹25 lakh education minus ₹15 lakh assets gives ₹1.6 crore. Rounding to ₹1.5 crore or ₹2 crore is sensible.</p>
+    <p>You can also check your broader retirement and savings path with the <a href="/calculators/goal-planner/">goal planner</a> and <a href="/calculators/fire/">FIRE calculator</a>.</p>
+  </section>
+
+  <section id="tenure">
+    <h2>How long the policy should run</h2>
+    <p>Buy cover until the age when your dependants will no longer need your income and your loans will be paid off. For most salaried people, that is age 60 or 65.</p>
+    <p>Avoid whole life term plans that run to age 85 or 99. They cost much more, and by age 75 your children are usually independent and your retirement corpus should be doing the work. The extra premium is better invested in your own name.</p>
+    <p>Also be cautious with "limited pay" options, where you pay for 5 or 10 years for a 30 year policy. The yearly premium is higher, and if you die in year 6 you have already paid more than you would have under regular pay. Regular pay, paying every year for the full term, is usually the best value unless your income is irregular and likely to stop early.</p>
+    <p>Skip "return of premium" (TROP) plans. They charge a much higher premium just to give your own money back at the end without interest. Investing the difference in a <a href="/guides/ppf-guide/">PPF</a> or equity fund usually leaves you far better off.</p>
+  </section>
+
+  <section id="riders">
+    <h2>Riders: useful vs unnecessary</h2>
+    <p>Riders are optional add ons to a base term policy.</p>
+    <ul class="dots">
+      <li><strong>Waiver of premium.</strong> If you suffer a permanent disability or a listed critical illness and cannot work, future premiums are waived while the cover stays active. Often worth considering.</li>
+      <li><strong>Critical illness rider.</strong> Pays a lump sum on diagnosis of listed serious illnesses such as cancer, stroke or heart attack. Check the exact list of illnesses, definitions and waiting periods. Compare it with a standalone critical illness policy.</li>
+      <li><strong>Accidental death benefit.</strong> Pays an extra amount if death is due to an accident. Usually unnecessary if your base cover is already sized properly, because your family's financial need does not double just because the cause of death was an accident.</li>
+      <li><strong>Terminal illness benefit.</strong> Many policies include this free. It pays out part or all of the cover early if a doctor certifies a terminal illness with a short life expectancy.</li>
+    </ul>
+  </section>
+
+  <section id="compare">
+    <h2>How to compare insurers</h2>
+    <p>Do not pick a policy only because it is the cheapest, and do not rely on a single marketing number.</p>
+    <ul class="dots">
+      <li><strong>Claim Settlement Ratio (CSR).</strong> Published every year in the IRDAI Annual Report. It is the percentage of claims settled out of total claims received. Look for a consistent record above 97 percent over several years, not just one year.</li>
+      <li><strong>Amount Settlement Ratio.</strong> The percentage of total claim amount paid. A high CSR with a low amount ratio can mean small claims are paid while large term claims face more rejections.</li>
+      <li><strong>Solvency ratio.</strong> IRDAI requires insurers to maintain at least 1.5. Higher is stronger.</li>
+      <li><strong>Complaint ratio.</strong> Check complaints per 10,000 claims in the IRDAI report.</li>
+      <li><strong>Policy wording.</strong> Read the exclusions, waiting periods and definitions in the actual policy document, not just the brochure.</li>
+    </ul>
+    <p>Term policies bought online directly from the insurer are often cheaper than offline plans because there is no agent commission. Make sure you still understand every question on the proposal form.</p>
+  </section>
+
+  <section id="disclose">
+    <h2>Honest disclosure and claims</h2>
+    <p>Most rejected term claims come down to non disclosure. When you fill in the proposal form, answer every question truthfully and completely:</p>
+    <ul class="dots">
+      <li>Tobacco and alcohol use, including occasional smoking or chewing tobacco.</li>
+      <li>Existing health conditions, past surgeries, hospitalisations and regular medicines.</li>
+      <li>Family medical history if asked.</li>
+      <li>Exact income, occupation and any hazardous hobbies.</li>
+      <li>All existing life insurance policies.</li>
+    </ul>
+    <p>Under Section 45 of the Insurance Act, 1938, an insurer cannot question a life insurance policy on any ground after three years from the date of issuance, commencement of risk, revival or rider addition. Within those first three years, fraud or material misstatement can lead to claim rejection. Complete honesty on day one protects your family.</p>
+    <p>Always complete the medical tests the insurer asks for. Never let an agent fill in the form for you without checking every line before you sign. After the policy arrives, you have a free look period (typically 30 days under current IRDAI rules) to review the document and cancel for a refund if anything is wrong.</p>
+    <p>Tell your nominee where the policy document is stored, both paper and digital (such as in DigiLocker or an e-Insurance Account), and explain the claim process.</p>
+  </section>
+
+  <section id="payout">
+    <h2>Payout options and MWP Act</h2>
+    <p>Insurers offer several ways to pay the claim: a single lump sum, monthly income for a set number of years, or a mix of both. A lump sum is usually best if your nominee can manage money or has a trusted adviser, because they can pay off loans immediately and invest the rest safely. A staggered payout can help if your nominee has little experience with large sums, though check the implied interest rate the insurer uses.</p>
+    <h3>Married Women's Property (MWP) Act</h3>
+    <p>If you are a married man, you can endorse your term policy under Section 6 of the Married Women's Property Act, 1874 at the time of buying it. This creates a trust in favour of your wife and children. Creditors and lenders cannot attach the claim payout to recover your unpaid business or personal debts. It is free, takes a few minutes at purchase, and cannot be added later. It is especially useful for business owners and people with large loans.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax treatment</h2>
+    <ul class="dots">
+      <li><strong>Premiums.</strong> Under the old tax regime, life insurance premiums qualify for deduction under Section 80C up to ₹1.5 lakh a year (shared with EPF, PPF and others), provided the yearly premium does not exceed 10 percent of the sum assured. Under the new tax regime, there is no deduction.</li>
+      <li><strong>Death benefit.</strong> The claim amount paid to the nominee on death is tax free under Section 10(10D) of the Income Tax Act, under both regimes.</li>
+    </ul>
+    <p>Compare how deductions work in <a href="/guides/old-vs-new-tax-regime/">old vs new tax regime basics</a> and estimate your tax in the <a href="/calculators/income-tax/">income tax calculator</a>. Remember that India's Income Tax Act, 2025 takes effect from 1 April 2026 with updated section numbers; check the Income Tax Department portal for current references.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li><strong>Waiting too long to buy.</strong> Premiums rise with age, and a new health condition can lead to higher rates or rejection.</li>
+      <li><strong>Buying too little cover.</strong> ₹25 lakh sounds large until you divide it by 15 years of family expenses.</li>
+      <li><strong>Mixing insurance and investment.</strong> Endowment plans and ULIPs rarely give enough cover or enough return.</li>
+      <li><strong>Hiding smoking or health history.</strong> It saves a little premium now and risks the entire claim later.</li>
+      <li><strong>Forgetting to update the nominee</strong> after marriage or the birth of a child.</li>
+      <li><strong>Skipping health insurance.</strong> Term insurance pays on death; it does not pay hospital bills. Read the <a href="/guides/health-insurance/">health insurance guide</a> next.</li>
+    </ul>
+  </section>
+</GuidePage>

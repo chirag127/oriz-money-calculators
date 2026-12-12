@@ -1,0 +1,22 @@
+{
+  "source_url": "https://www.incometaxindia.gov.in/",
+  "curated": true,
+  "seed": true,
+  "seed_note": "SEED starting value, written by hand on 2026-12-12 without opening the source. Replace after the first Actions run or a manual check of source_url.",
+  "fetched_at": null,
+  "as_of": "2026-04-01",
+  "rule": "Income-tax Rules 2026, Rule 279 (earlier Rule 2A): exempt HRA = least of (a) HRA received, (b) rent paid minus 10% of salary, (c) 50% of salary if the home is in a listed metro city, else 40%. Salary = basic + DA (retirement) + commission on turnover. Old regime only.",
+  "metro_pct": 50,
+  "non_metro_pct": 40,
+  "metros": [
+    "Mumbai",
+    "Delhi",
+    "Kolkata",
+    "Chennai",
+    "Bengaluru",
+    "Hyderabad",
+    "Pune",
+    "Ahmedabad"
+  ],
+  "metros_note": "Eight cities from 1 April 2026 per press reports citing the Income Tax Department page for Rule 279. Check source_url."
+}

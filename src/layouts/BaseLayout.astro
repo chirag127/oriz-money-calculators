@@ -1,0 +1,44 @@
+---
+import '~/styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import { CALCULATORS } from '~/lib/catalogue'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
+}
+const {
+  title = `${SITE_CONFIG.name}: ${SITE_CONFIG.tagline}`,
+  description = SITE_CONFIG.description,
+  noindex = false,
+  jsonLd,
+} = Astro.props
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
+const tools = CALCULATORS.filter((c) => c.live).map((c) => ({
+  label: c.name,
+  href: `/calculators/${c.slug}/`,
+}))
+const nav = [
+  { label: 'Calculators', href: '/#index' },
+  { label: 'About', href: '/about/' },
+]
+const trust = [
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+  { label: 'Privacy', href: '/legal/privacy/' },
+  { label: 'Editorial policy', href: '/editorial-policy/' },
+  { label: 'Methodology', href: '/methodology/' },
+  { label: 'Corrections', href: '/corrections/' },
+  { label: 'Disclaimer', href: '/legal/disclaimer/' },
+]
+---
+<Base title={title} description={description} siteName="Oriz Finance" siteUrl={SITE_CONFIG.origin} jsonLd={ld} noindex={noindex}>
+  <Header slot="header" name="Oriz Finance" homeHref="/" badge="FIN" section="Money" nav={nav} tools={tools} />
+  <slot />
+  <Footer slot="footer" name="Oriz Finance" blurb={SITE_CONFIG.description} sectionTitle="Finance" links={nav} toolsTitle="Calculators" tools={tools.slice(0, 8)} more={trust} credit="Not investment advice." />
+</Base>

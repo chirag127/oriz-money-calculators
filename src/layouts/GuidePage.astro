@@ -1,0 +1,85 @@
+---
+import { SITE_CONFIG } from '~/lib/siteConfig'
+import BaseLayout from './BaseLayout.astro'
+
+interface Props {
+  slug: string
+  title: string
+  description: string
+  h1: string
+  lede: string
+  published: string
+  reviewed: string
+  toc: { id: string; label: string }[]
+  sources: { label: string; url: string }[]
+}
+const p = Astro.props
+const url = `${SITE_CONFIG.origin}/guides/${p.slug}/`
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: p.h1,
+    description: p.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: p.published,
+    dateModified: p.reviewed,
+    inLanguage: 'en-IN',
+    author: { '@type': 'Person', name: 'Chirag Singhal' },
+    publisher: { '@type': 'Organization', name: 'Oriz Finance', url: `${SITE_CONFIG.origin}/` },
+    citation: p.sources.map((s) => s.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_CONFIG.origin}/guides/` },
+      { '@type': 'ListItem', position: 3, name: p.h1, item: url },
+    ],
+  },
+]
+---
+<BaseLayout title={p.title} description={p.description} jsonLd={jsonLd}>
+  <div class="flex w-full flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row-reverse lg:gap-10">
+    <aside class="lg:sticky lg:top-6 lg:w-64 lg:shrink-0 lg:self-start" aria-label="Table of contents">
+      <details class="rounded-xl border bg-card p-4 lg:hidden">
+        <summary class="cursor-pointer font-semibold">On this page</summary>
+        <ul class="mt-3 grid gap-1">{p.toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}</ul>
+      </details>
+      <nav aria-label="On this page" class="hidden rounded-xl border bg-card p-4 lg:block" data-guide-toc>
+        <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
+        <ul class="grid gap-1">{p.toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}</ul>
+      </nav>
+    </aside>
+    <article class="guide min-w-0 flex-1">
+      <nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground">
+        <a href="/" class="hover:underline">Home</a> / <span>Guides</span>
+      </nav>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{p.h1}</h1>
+      <p class="mt-2 text-lg text-muted-foreground">{p.lede}</p>
+      <p class="mt-1 text-sm text-muted-foreground">Published {p.published}. Last reviewed {p.reviewed}. General information, not financial advice.</p>
+      <div class="mt-8 space-y-10"><slot /></div>
+      <section id="sources" class="mt-10 scroll-mt-4 space-y-3">
+        <h2 class="text-2xl font-semibold">Sources</h2>
+        <ul class="list-disc pl-6">{p.sources.map((s) => (<li><a href={s.url} class="underline" rel="noopener">{s.label}</a></li>))}</ul>
+        <p class="text-sm text-muted-foreground">Last reviewed {p.reviewed}. This page is general information, not investment, tax or legal advice. Check current terms with your lender, fund house or a registered adviser.</p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+<style is:global>
+  .guide section { scroll-margin-top: 1rem; }
+  .guide section > * + * { margin-top: 0.85rem; }
+  .guide h2 { font-size: 1.5rem; font-weight: 600; }
+  .guide h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.25rem; }
+  .guide ul.dots { list-style: disc; padding-left: 1.5rem; }
+  .guide ol.steps { list-style: decimal; padding-left: 1.5rem; }
+  .guide li + li { margin-top: 0.35rem; }
+  .guide a:not([class]) { text-decoration: underline; }
+  .guide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .guide th, .guide td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.6rem; text-align: right; }
+  .guide th:first-child, .guide td:first-child { text-align: left; }
+  .guide .card { border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); padding: 1rem 1.25rem; }
+</style>

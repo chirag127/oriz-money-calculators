@@ -1,0 +1,14 @@
+{
+  "source_url": "https://www.pfrda.org.in/",
+  "curated": true,
+  "seed": true,
+  "seed_note": "SEED starting value, written by hand on 2026-12-12 from PFRDA exit regulations news (amended July 2026) without opening the regulation PDF. Replace after a manual check of source_url.",
+  "fetched_at": null,
+  "as_of": "2026-07-20",
+  "rule": "PFRDA (Exits and Withdrawals under the NPS) Regulations 2015, as amended 20 July 2026, for non-government subscribers: at exit at age 60 up to 80% may be taken as a lump sum and at least 20% must buy an annuity. Exit before 60 is premature: at most 20% lump sum, at least 80% annuity. Balances up to the small corpus limit may be withdrawn in full.",
+  "max_lump_pct": 80,
+  "min_annuity_pct": 20,
+  "normal_exit_age": 60,
+  "small_corpus_limit": 800000,
+  "premature_min_annuity_pct": 80
+}

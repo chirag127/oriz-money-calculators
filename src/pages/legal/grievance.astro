@@ -1,0 +1,68 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const updated = '2026-06-19'
+---
+
+<BaseLayout
+  title={`Grievance officer — ${SITE_CONFIG.name}`}
+  description="Mandatory contact under India's IT Rules 2021."
+>
+  <header class="prose-spine page-head">
+    <p class="eyebrow">
+      <a href="/">finance</a> / <a href="/legal/">legal</a> / grievance officer
+    </p>
+    <h1>Grievance officer</h1>
+    <p class="meta">Last updated: {updated}</p>
+  </header>
+
+  <article class="prose-spine prose">
+    <p>
+      Per the <strong>Information Technology (Intermediary Guidelines and
+      Digital Media Ethics Code) Rules, 2021</strong>, the following contact
+      handles complaints related to {SITE_CONFIG.origin} and the rest of the
+      oriz family.
+    </p>
+
+    <div class="card">
+      <p><strong>Name:</strong> Chirag Singhal</p>
+      <p><strong>Designation:</strong> Grievance Officer</p>
+      <p>
+        <strong>Email:</strong>
+        <a href="mailto:whyiswhen@gmail.com">whyiswhen@gmail.com</a>
+      </p>
+      <p><strong>Address:</strong> Bhubaneswar, Odisha, India 751001</p>
+      <p>
+        <strong>Response time:</strong> Acknowledgement within 24 hours;
+        resolution within 15 days.
+      </p>
+    </div>
+
+    <h2>What you can report</h2>
+    <ul>
+      <li>Content on {SITE_CONFIG.name} that infringes your copyright (DMCA / Indian copyright complaints).</li>
+      <li>Content that violates the IT Rules (defamation, obscenity, threats, impersonation).</li>
+      <li>Privacy concerns under the DPDP Act 2023 — access, correction, deletion of your data.</li>
+      <li>Account takeover or security incidents.</li>
+      <li>Calculator-correctness disputes — a formula or assumption you believe is wrong.</li>
+    </ul>
+
+    <p>
+      Please include: a clear description of the issue, the URL(s) involved,
+      proof you are the rights-holder (for copyright), and your contact details.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .card {
+    margin-block: 1.5rem;
+    padding: 1.5rem;
+    background: color-mix(in oklab, var(--rule) 15%, transparent);
+    border: 1px solid var(--rule);
+  }
+  .card p {
+    margin: 0.375rem 0;
+  }
+</style>

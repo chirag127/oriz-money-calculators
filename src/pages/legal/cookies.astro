@@ -1,0 +1,60 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const updated = '2026-06-19'
+---
+
+<BaseLayout
+  title={`Cookie policy — ${SITE_CONFIG.name}`}
+  description={`What cookies ${SITE_CONFIG.name} uses.`}
+>
+  <header class="prose-spine page-head">
+    <p class="eyebrow">
+      <a href="/">finance</a> / <a href="/legal/">legal</a> / cookies
+    </p>
+    <h1>Cookie policy</h1>
+    <p class="meta">Last updated: {updated}</p>
+  </header>
+
+  <article class="prose-spine prose">
+    <p>
+      {SITE_CONFIG.name} uses the smallest set of cookies and storage we can
+      get away with.
+    </p>
+
+    <h2>What we set</h2>
+    <ul>
+      <li>
+        <strong>Auth session</strong> — when you sign in, Firebase Authentication
+        sets cookies on <code>auth.oriz.in</code> so you stay logged in across
+        every <code>*.oriz.in</code> site. These are first-party and essential.
+      </li>
+      <li>
+        <strong>Calculator drafts</strong> — calculators may use
+        <code>localStorage</code> to remember your last inputs so a refresh
+        does not lose work. These never leave your device.
+      </li>
+    </ul>
+
+    <h2>Third parties</h2>
+    <ul>
+      <li>
+        <strong>Cloudflare</strong> may set anti-abuse cookies (Turnstile, bot
+        management). These are essential for site availability.
+      </li>
+      <li>
+        <strong>Google AdSense</strong> (once approved) may set advertising
+        cookies. The consent banner lets you opt out per-purpose.
+      </li>
+    </ul>
+
+    <h2>Opting out</h2>
+    <p>
+      You can clear localStorage and cookies for
+      <code>{SITE_CONFIG.origin.replace('https://', '')}</code> from your
+      browser's site-data settings. Auth and any calculator drafts will reset
+      to defaults.
+    </p>
+  </article>
+</BaseLayout>

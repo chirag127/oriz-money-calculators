@@ -1,0 +1,46 @@
+---
+import EMICalculator from '~/components/calculators/EMICalculator.tsx'
+import CalcPage from '~/layouts/CalcPage.astro'
+import { calculateEMIFull } from '~/lib/finmath'
+import { formatINR } from '~/lib/format'
+import rbi from '../../../data/rbi-rates.json'
+
+const r = calculateEMIFull(2000000, 8.5, 20)
+const faqs: [string, string][] = [
+  [
+    'What is an EMI?',
+    'EMI means equated monthly instalment. It is the fixed amount you pay the lender each month. It covers part of the loan and part of the interest.',
+  ],
+  [
+    'Why is most of my early EMI interest?',
+    'Interest is charged on the balance you still owe. The balance is highest at the start, so interest takes a bigger share of the first payments. Over time the principal share grows.',
+  ],
+  [
+    'How does the RBI repo rate affect my EMI?',
+    `Floating rate loans are linked to an external benchmark, often the repo rate. The repo rate was ${rbi.rates.policy_repo_rate} percent as of ${rbi.as_of}. When it changes, your rate or tenure can change.`,
+  ],
+  [
+    'Is a shorter tenure better?',
+    'A shorter tenure raises the EMI but cuts the total interest a lot. Pick the shortest tenure whose EMI you can pay comfortably.',
+  ],
+  [
+    'Does the result include processing fees?',
+    'No. Fees, insurance and taxes are separate. Ask the lender for the full list of charges.',
+  ],
+  [
+    'Can I use this for car and personal loans?',
+    'Yes. The same formula applies to any loan with equal monthly payments. Change the amount, rate and years.',
+  ],
+]
+---
+<CalcPage slug="home-loan-emi" title="EMI Calculator: Home, Car and Personal Loan Monthly Payment" description="Free EMI calculator for India. Enter loan amount, interest rate and tenure to get the monthly EMI, total interest and a full amortization schedule, with formula and FAQs." h1="EMI calculator" lede="Work out the monthly payment and total interest on a loan." asOf={`RBI repo rate ${rbi.rates.policy_repo_rate}%, as of ${rbi.as_of}${rbi.seed ? ' (seed value, pending source check)' : ''}.`} reviewed="12 December 2026"
+  intro={['This calculator gives the monthly instalment for a home loan, car loan or personal loan. You enter the amount you borrow, the yearly interest rate and the loan period. It shows the EMI, the total interest you will pay and a month by month schedule.', 'Use it before you talk to a lender. You can test how a lower rate, a larger down payment or a longer tenure changes what you pay each month and in total.', 'The numbers are worked out in your browser. Nothing you enter leaves your device.']}
+  how={['The loan is repaid in equal monthly payments. In each month the lender first takes the interest on the balance that is still owed. The rest of the EMI reduces the principal. Because the balance falls, the interest part shrinks and the principal part grows.', 'The schedule below the tool lists each month with the opening balance, EMI, principal, interest and closing balance. The first twelve rows show by default, and you can expand all of them.', 'The chart splits total payment into principal and interest, which makes the cost of borrowing easy to see.']}
+  formulaIntro="The EMI for a reducing balance loan is:"
+  formula="EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)"
+  formulaNotes={['P is the principal. r is the monthly rate, which is the yearly rate divided by 12 and by 100. n is the number of monthly payments. Total interest is EMI times n, minus P.', `Reference policy rates used on this site are from the Reserve Bank of India, as of ${rbi.as_of}.`]}
+  example={[`Consider a home loan of ₹20,00,000 at 8.5 percent a year for 20 years. The monthly rate is about 0.708 percent and there are 240 payments.`, `The EMI comes to ₹${formatINR(r.emi)}. Over 20 years you pay ₹${formatINR(r.totalPayment)} in total, of which ₹${formatINR(r.totalInterest)} is interest.`, 'If you shorten the tenure to 15 years the EMI rises, but the total interest falls by a large amount. Try it in the tool to see the trade off.']}
+  faqs={faqs} related={['car-loan', 'personal-loan', 'prepayment-impact', 'eligibility-foir']}
+  sources={[{ label: 'Reserve Bank of India: current rates', url: rbi.source_url }, { label: 'RBI: Sachet portal for borrower information', url: 'https://sachet.rbi.org.in/' }]}>
+  <EMICalculator />
+</CalcPage>
