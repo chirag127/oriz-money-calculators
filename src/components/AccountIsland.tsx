@@ -106,7 +106,7 @@ const styles = `
   margin-bottom: 0.6rem;
 }
 .acct-h {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 1.4rem;
   color: var(--ink);
@@ -122,5 +122,5 @@ const styles = `
 .acct-clerk { margin-top: 0.5rem; }
 .acct-me { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; }
 .acct-me-text { display: flex; flex-direction: column; gap: 0.3rem; }
-.acct-name { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
+.acct-name { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
 `

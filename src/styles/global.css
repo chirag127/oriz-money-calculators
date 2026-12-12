@@ -1,343 +1,87 @@
-@import 'tailwindcss';
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
 
-/* Unlayered override — beats the shared shell tokens.css :root (also
- * unlayered, imported earlier) by source order. Fonts + core plane colours
- * must win the cascade regardless of Tailwind's layer ordering. */
+/* Legacy aliases so existing components use the shared kit tokens. */
 :root {
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-  --font-sans: 'Spline Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --paper: var(--background);
+  --paper-deep: var(--muted);
+  --plane: var(--background);
+  --plane-2: var(--muted);
+  --panel: var(--card);
+  --ink: var(--foreground);
+  --ink-mute: var(--muted-foreground);
+  --rule: var(--border);
+  --grid: var(--border);
+  --frontier: #3d3ae0;
+  --frontier-deep: #2b28b8;
+  --plot: #d8412f;
+  --flag: #b42318;
+  --spec-1: #3d3ae0;
+  --spec-2: #7b3ad0;
+  --spec-3: #c1348f;
+  --spec-4: #d8412f;
+  --gain: var(--frontier-deep);
+  --loss: var(--flag);
+  --debit: var(--flag);
+  --negative: var(--flag);
+  --positive: var(--frontier-deep);
+  --font-display: var(--font-sans);
+}
+.dark {
+  --frontier: #8f8dff;
+  --frontier-deep: #a9a7ff;
+  --plot: #ff6a52;
+  --flag: #f97066;
+  --spec-1: #8f8dff;
+  --spec-2: #a97bff;
+  --spec-3: #ff6ec4;
+  --spec-4: #ff6a52;
 }
 
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+code, kbd, samp { font-family: var(--font-mono); }
+.mono, .num, pre { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums slashed-zero; }
 
-/*
- * oriz-portfolio-lab — "The Optics Bench"
- *
- * Identity: an analyst's light-table, not a dark screen. Risk/return is read
- * like an optical instrument — a single indigo beam (the capital-market line)
- * enters from the risk-free rate, strikes the tangent portfolio (a prism), and
- * refracts into a faint spectrum. Cool porcelain surface ruled with a precision
- * graticule; instrument-red plotted marks; graphite ink.
- *
- * Type — Bricolage Grotesque (display, quirky industrial) + Spline Sans (body)
- * + Martian Mono (data / graticule labels).
- * Colour — indigo beam (#3D3AE0) + oxide-red marks (#D8412F) on cool porcelain
- * (#ECEEF1), graphite ink (#16181D). Semantic, never decorative.
- */
+.spine, .prose-spine { max-width: none; margin-inline: 0; padding-inline: 0; }
+.hairline { height: 1px; background: var(--rule); border: 0; margin: 0; }
 
-@theme {
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-  --font-sans: 'Spline Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --container-spine: 1220px;
-  --container-prose: 720px;
-}
-
-@layer base {
-  :root {
-    color-scheme: light;
-
-    /* Fonts as :root vars too — overrides the shared shell tokens.css
-     * (which hardcodes Fraunces/Inter Tight) regardless of import order. */
-    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-    --font-sans: 'Spline Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-    /* Light-table surface. */
-    --plane: #eceef1;
-    --plane-2: #e2e5ea;
-    --panel: #f7f7f4;
-    --grid: #d8dae0;      /* graticule ruling */
-    --grid-soft: #d8dae000;
-
-    --ink: #16181d;       /* graphite */
-    --ink-mute: #5c6068;
-    --rule: #cbccc9;
-
-    /* Instrument signals. */
-    --frontier: #3d3ae0;  /* the aligned beam / capital-market line */
-    --frontier-deep: #2b28b8;
-    --plot: #d8412f;      /* plotted asset marks (oxide red) */
-    --flag: #b5261a;      /* below-floor / P2P risk (deeper oxide) */
-
-    /* Prism spectrum — signature only. */
-    --spec-1: #3d3ae0;
-    --spec-2: #7b3ad0;
-    --spec-3: #c1348f;
-    --spec-4: #d8412f;
-
-    /* Semantic aliases. */
-    --accent: var(--frontier);
-    --gain: var(--frontier-deep);
-    --loss: var(--flag);
-    --surface: var(--plane);
-    --paper: var(--panel);
-    --paper-deep: var(--plane-2);
-    --muted: var(--ink-mute);
-    --debit: var(--flag);
-    --negative: var(--flag);
-    --positive: var(--frontier-deep);
-  }
-
-  /* Dark — a night-shift bench under lamp; beam glows against slate. */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --plane: #14151a;
-      --plane-2: #1b1d24;
-      --panel: #181a21;
-      --grid: #262932;
-      --ink: #e9eaee;
-      --ink-mute: #969ba6;
-      --rule: #2c303a;
-
-      --frontier: #7d7bff;
-      --frontier-deep: #9a98ff;
-      --plot: #ff6a52;
-      --flag: #ff7d68;
-
-      --spec-1: #7d7bff;
-      --spec-2: #a97bff;
-      --spec-3: #ff6ec4;
-      --spec-4: #ff6a52;
-
-      --accent: var(--frontier);
-      --gain: var(--frontier-deep);
-      --loss: var(--flag);
-      --surface: var(--plane);
-      --paper: var(--panel);
-      --paper-deep: var(--plane-2);
-      --muted: var(--ink-mute);
-      --positive: var(--frontier-deep);
-    }
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: 'kern' 1, 'liga' 1;
-  }
-
-  body {
-    background-color: var(--plane);
-    /* Precision graticule — a fine ruled measuring surface, denser than a
-     * blueprint grid: 8px minor ticks under a 48px major frame. */
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-      linear-gradient(color-mix(in oklab, var(--grid) 45%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--grid) 45%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px, 48px 48px, 8px 8px, 8px 8px;
-    background-position: -1px -1px;
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-y: scroll;
-    margin: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  code, kbd, pre, samp, .mono, .num {
-    font-family: var(--font-mono);
-    font-feature-settings: 'tnum' 1, 'zero' 1, 'calt' 0;
-  }
-  .num {
-    font-variant-numeric: tabular-nums slashed-zero;
-  }
-
-  ::selection {
-    background: color-mix(in oklab, var(--frontier) 26%, transparent);
-    color: var(--ink);
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  :focus-visible {
-    outline: 2px solid var(--frontier);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-}
-
-/* ============================================================
- * Containers
- * ============================================================ */
-
-.spine {
-  max-width: var(--container-spine);
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2rem);
-}
-.prose-spine {
-  max-width: var(--container-prose);
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2rem);
-}
-.hairline {
-  height: 1px;
-  background: var(--rule);
-  border: 0;
-  margin: 0;
-}
-
-/* Axis eyebrow — a graticule reference label. Registration tick + reading. */
 .axis-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
   color: var(--frontier);
-  margin: 0 0 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-.axis-label::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--frontier);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px var(--plane);
-  background: var(--frontier);
+  margin: 0 0 0.75rem;
 }
 
-/* Instrument panel — a component seated on the bench. Sharp corners, a fine
- * bezel, and a top registration hairline instead of a floating rounded card. */
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  position: relative;
-}
-.panel::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--frontier) 0 40px, transparent 40px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
-/* ============================================================
- * Page-head + prose
- * ============================================================ */
-
-.page-head {
-  padding-block: clamp(2.25rem, 6vw, 3.25rem) 1.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-.page-head .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--frontier);
-  margin: 0 0 0.9rem;
-  font-feature-settings: 'tnum' 1, 'zero' 1, 'calt' 0;
-}
+.page-head { padding-block: 1.5rem 1.25rem; border-bottom: 1px solid var(--rule); }
+.page-head .eyebrow { font-size: 0.875rem; color: var(--ink-mute); margin: 0 0 0.75rem; }
 .page-head .eyebrow a { color: var(--ink-mute); }
-.page-head .eyebrow a:hover { color: var(--frontier); }
-.page-head h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.15rem, 5vw, 3.1rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  margin: 0;
-  color: var(--ink);
-}
-.page-head .lede {
-  margin: 1rem 0 0;
-  color: var(--ink-mute);
-  font-size: 1.05rem;
-  max-width: 62ch;
-}
-.page-head .meta {
-  margin: 0.75rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-}
+.page-head .eyebrow a:hover { color: var(--foreground); }
+.page-head h1 { font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 0; color: var(--ink); }
+.page-head .lede { margin: 1rem 0 0; color: var(--ink-mute); font-size: 1.0625rem; }
+.page-head .meta { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--ink-mute); }
 
-.prose {
-  padding-block: 2.5rem 4rem;
-  color: var(--ink);
-  line-height: 1.72;
-  font-size: 1.05rem;
-  font-family: var(--font-sans);
-}
-.prose .lede {
-  font-size: 1.18rem;
-  color: var(--ink);
-  margin: 0 0 2rem;
-}
-.prose h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.55rem;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 2.5rem 0 1rem;
-}
-.prose h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.15rem;
-  color: var(--ink);
-  margin: 1.75rem 0 0.6rem;
-}
-.prose p { margin: 0 0 1.25rem; color: var(--ink); }
-.prose a {
-  color: var(--frontier);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in oklab, var(--frontier) 45%, transparent);
-}
-.prose a:hover { text-decoration-color: var(--frontier); }
-.prose strong { color: var(--ink); font-weight: 600; }
-.prose ul, .prose ol { padding-left: 1.5rem; margin: 0 0 1.25rem; }
+.prose { padding-block: 2rem 3rem; color: var(--ink); line-height: 1.75; font-size: 1.0625rem; }
+.prose .lede { font-size: 1.1875rem; margin: 0 0 2rem; }
+.prose h2 { font-weight: 700; font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+.prose h3 { font-weight: 600; font-size: 1.125rem; margin: 1.75rem 0 0.6rem; }
+.prose p { margin: 0 0 1.25rem; }
+.prose a { color: var(--frontier); text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { font-weight: 700; }
+.prose ul, .prose ol { padding-left: 1.5rem; margin: 0 0 1.25rem; list-style: revert; }
 .prose li { margin-bottom: 0.5rem; }
-.prose code {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  padding: 0.125em 0.4em;
-  background: color-mix(in oklab, var(--frontier) 10%, transparent);
-  color: var(--ink);
-  border-radius: 3px;
-  font-feature-settings: 'tnum' 1, 'zero' 1, 'calt' 0;
-}
-.prose blockquote {
-  border-left: 2px solid var(--frontier);
-  padding-left: 1rem;
-  margin-left: 0;
-  color: var(--ink-mute);
-}
+.prose code { font-size: 0.875em; padding: 0.125em 0.375em; background: var(--muted); border-radius: 4px; }
+.prose blockquote { border-left: 2px solid var(--frontier); padding-left: 1rem; margin-left: 0; color: var(--ink-mute); }
 .prose hr { height: 1px; background: var(--rule); border: 0; margin: 2.5rem 0; }
+.prose p, .prose li, .lede { max-width: 70ch; }
 
-/* Skip link. */
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--frontier);
-  color: var(--plane);
-  padding: 0.5rem 1rem;
-  z-index: 100;
-  border-radius: 0 0 4px 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-.skip-link:focus { left: 0; }
-
-/* Return colour utilities — never decorative. */
 .gain { color: var(--frontier-deep); font-variant-numeric: tabular-nums slashed-zero; }
 .loss { color: var(--flag); font-variant-numeric: tabular-nums slashed-zero; }
-.rupee { font-family: var(--font-sans); font-size: 0.9em; margin-right: 0.12em; color: inherit; }
+.rupee { font-size: 0.9em; margin-right: 0.12em; color: inherit; }

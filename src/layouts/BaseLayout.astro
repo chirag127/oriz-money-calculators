@@ -1,125 +1,35 @@
 ---
-/*
- * BaseLayout — per-app shell for oriz-portfolio-lab.
- *
- * Head: meta/og/fonts/JsonLd + CF analytics.
- * Body: FamilyChrome, Header, Sidebar (AppSidebarContent), main, Footer,
- * BottomBar, ConsentBanner.
- *
- * Identity: "The Optics Bench" — cool porcelain light-table, indigo capital-
- * market beam refracting through the tangent portfolio, oxide-red plotted
- * assets. No adsense (free public tool).
- * Fonts: Bricolage Grotesque (display) + Spline Sans (body) + Martian Mono (data).
- */
-import '@chirag127/astro-shell/tokens.css'
 import '~/styles/global.css'
-import '~/styles/oriz-ui-overrides.css'
-import FamilyChrome from '@chirag127/astro-shell/components/FamilyChrome.astro'
-import BottomBar from '@chirag127/astro-chrome/BottomBar.astro'
-import ConsentBanner from '@chirag127/astro-chrome/ConsentBanner.astro'
-import Footer from '@chirag127/astro-chrome/Footer.astro'
-import Sidebar from '@chirag127/astro-chrome/Sidebar.astro'
-import AppSidebarContent from '~/components/AppSidebarContent.astro'
-import Header from '~/components/Header.astro'
-import JsonLd from '~/components/JsonLd.astro'
-import { bottomBarActions } from '~/data/bottombar-actions'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+import { nav, sidebar, trust } from '~/data/nav'
 import { SITE_CONFIG } from '~/lib/siteConfig'
-import { FAMILY_SITES } from '~/lib/family'
-
-const footerApps = FAMILY_SITES.map((s) => ({ name: s.name, url: s.url }))
-const footerBooks = [
-  { name: 'Books', url: 'https://books.oriz.in' },
-  { name: 'Book Lore', url: 'https://book-lore.oriz.in' },
-]
-const footerPackages = [{ name: 'Packages', url: 'https://packages.oriz.in' }]
 
 interface Props {
   title?: string
   description?: string
-  canonical?: string
   noindex?: boolean
-  /** Absolute OG/Twitter image URL. Defaults to the site OG card. */
-  ogImage?: string
-  /** Page-level JSON-LD blocks appended to the default Org+WebSite+Person triple. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
-
 const {
-  title = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+  title = `${SITE_CONFIG.name}: ${SITE_CONFIG.tagline}`,
   description = SITE_CONFIG.description,
-  canonical = `${SITE_CONFIG.origin}${Astro.url.pathname}`,
   noindex = false,
-  ogImage = `${SITE_CONFIG.origin}/og.svg`,
   jsonLd,
 } = Astro.props
-
-const ogImageAbs = new URL(ogImage, SITE_CONFIG.origin).href
-
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN
 const cfAnalyticsEnabled = import.meta.env.PUBLIC_ENABLE_CF_ANALYTICS === 'true'
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={`${SITE_CONFIG.name} — oriz`} />
-    <meta property="og:image" content={ogImageAbs} />
-    <meta property="og:image:alt" content={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`} />
-    <meta property="og:image:type" content="image/svg+xml" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@chirag127" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageAbs} />
-    <meta name="theme-color" content="#ECEEF1" />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Spline+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500;600&display=swap"
-    />
-
-    <JsonLd extra={jsonLd} pageUrl={canonical} />
-
-    {
-      cfAnalyticsEnabled && beaconToken && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={`{"token": "${beaconToken}"}`}
-        />
-      )
-    }
-  </head>
-  <body>
-    <FamilyChrome slug="oriz-portfolio-lab" title="Portfolio Lab" accent="#3D3AE0" />
-    <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
-    <Sidebar>
-      <AppSidebarContent />
-    </Sidebar>
-    <main id="main">
-      <div class="oriz-shell">
-        <div class="oriz-main"><slot /></div>
-      </div>
-    </main>
-    <Footer familySites={footerApps} books={footerBooks} packages={footerPackages} />
-    <BottomBar actions={bottomBarActions} />
-    <ConsentBanner />
-  </body>
-</html>
+<Base title={title} description={description} siteName="Oriz Portfolio Lab" siteUrl={SITE_CONFIG.origin} jsonLd={ld} noindex={noindex}>
+  <link slot="head" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {cfAnalyticsEnabled && beaconToken && (
+    <script slot="head" is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${beaconToken}"}`}></script>
+  )}
+  <Header slot="header" name="Oriz Portfolio Lab" homeHref="/" badge="PL" section="Portfolio" nav={nav} />
+  <Sidebar slot="sidebar" items={sidebar} label="Portfolio Lab" />
+  <slot />
+  <Footer slot="footer" name="Oriz Portfolio Lab" blurb={SITE_CONFIG.description} sectionTitle="Portfolio Lab" links={nav} more={trust} credit="Not investment advice." />
+</Base>

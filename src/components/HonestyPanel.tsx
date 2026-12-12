@@ -88,9 +88,9 @@ export default function HonestyPanel({ belowFloor, compact = false }: Props) {
         }
         .hp-name { font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
         .hp-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-        .hp-link:hover { color: var(--accent); }
+        .hp-link:hover { color: var(--frontier); }
         .hp-ret {
-          font-family: var(--font-mono);
+          font-family: var(--font-sans);
           font-size: 13px;
           white-space: nowrap;
           font-feature-settings: 'tnum' 1;

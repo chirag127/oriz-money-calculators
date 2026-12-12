@@ -186,7 +186,7 @@ const styles = `
 .sp-prompt { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
 .sp-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .sp-btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;

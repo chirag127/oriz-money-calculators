@@ -614,7 +614,7 @@ const studioStyles = `
   .ctrl-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 }
 .ctrl-h {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -637,16 +637,16 @@ const studioStyles = `
   background: var(--paper);
   border: 1px solid var(--rule);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 16px;
   text-align: right;
   font-feature-settings: 'tnum' 1, 'zero' 1, 'calt' 0;
   width: 100%;
 }
 .ctrl-input:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--frontier);
   outline-offset: -1px;
-  border-color: var(--accent);
+  border-color: var(--frontier);
 }
 .ctrl-hint {
   font-size: 10px;
@@ -681,7 +681,7 @@ const studioStyles = `
   border: none;
   border-right: 1px solid var(--rule);
   color: var(--ink-mute);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   letter-spacing: 0.06em;
   cursor: pointer;
@@ -689,12 +689,12 @@ const studioStyles = `
 }
 .seg-btn:last-child { border-right: none; }
 .seg-active {
-  background: var(--accent);
+  background: var(--frontier);
   color: var(--paper);
 }
 .seg-btn:hover:not(.seg-active) {
-  background: color-mix(in oklab, var(--accent) 8%, transparent);
-  color: var(--accent);
+  background: color-mix(in oklab, var(--frontier) 8%, transparent);
+  color: var(--frontier);
 }
 
 /* Toggle */
@@ -722,7 +722,7 @@ const studioStyles = `
   cursor: pointer;
   transition: border-color 0.1s, color 0.1s;
 }
-.btn-reopt:hover { border-color: var(--accent); color: var(--accent); }
+.btn-reopt:hover { border-color: var(--frontier); color: var(--frontier); }
 
 /* Stats */
 .studio-stats {
@@ -753,11 +753,11 @@ const studioStyles = `
   font-size: 1.625rem;
   font-weight: 500;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-feature-settings: 'tnum' 1, 'zero' 1;
   line-height: 1.1;
 }
-.stat-accent { color: var(--accent); }
+.stat-accent { color: var(--frontier); }
 
 /* Allocation */
 .studio-alloc {
@@ -767,7 +767,7 @@ const studioStyles = `
   overflow: hidden;
 }
 .section-h {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -803,7 +803,7 @@ const studioStyles = `
   font-size: 13px;
 }
 .alloc-table thead th {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -829,7 +829,7 @@ const studioStyles = `
   text-underline-offset: 2px;
   text-decoration-color: color-mix(in oklab, var(--rule) 80%, transparent);
 }
-.asset-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.asset-link:hover { color: var(--frontier); text-decoration-color: var(--frontier); }
 .below-badge, .p2p-badge {
   display: inline-block;
   margin-left: 0.5rem;
@@ -846,7 +846,7 @@ const studioStyles = `
   white-space: nowrap;
 }
 .weight-cell {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-feature-settings: 'tnum' 1;
   text-align: right;
   min-width: 56px;
@@ -854,13 +854,13 @@ const studioStyles = `
 .gain { color: var(--gain); }
 .loss { color: var(--loss); }
 .num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-feature-settings: 'tnum' 1, 'zero' 1, 'calt' 0;
   font-variant-numeric: tabular-nums slashed-zero;
 }
 .slider-cell { min-width: 120px; }
 .alloc-slider {
-  accent-color: var(--accent);
+  accent-color: var(--frontier);
   width: 100%;
   cursor: pointer;
 }
@@ -934,7 +934,7 @@ const studioStyles = `
   cursor: pointer;
   padding: 0;
 }
-.caps-toggle:hover { color: var(--accent); }
+.caps-toggle:hover { color: var(--frontier); }
 .caps-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -963,16 +963,16 @@ const studioStyles = `
   background: var(--paper);
   border: 1px solid var(--rule);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 13px;
   text-align: right;
   font-feature-settings: 'tnum' 1, 'zero' 1;
   width: 100%;
 }
 .cap-input:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--frontier);
   outline-offset: -1px;
-  border-color: var(--accent);
+  border-color: var(--frontier);
 }
 .caps-reset {
   grid-column: 1 / -1;

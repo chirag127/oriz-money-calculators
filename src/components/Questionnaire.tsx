@@ -187,7 +187,7 @@ const qStyles = `
 }
 .q-progress-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--frontier);
   transition: width 0.3s ease;
 }
 .q-progress-label {
@@ -211,7 +211,7 @@ const qStyles = `
   margin-bottom: 0.5rem;
 }
 .q-prompt {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: clamp(1.25rem, 3vw, 1.5rem);
   line-height: 1.2;
@@ -248,23 +248,23 @@ const qStyles = `
   transition: border-color 0.1s, background 0.1s;
 }
 .q-option:hover, .q-option:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--frontier);
   outline: none;
 }
 .q-option-selected {
-  border-color: var(--accent);
-  background: color-mix(in oklab, var(--accent) 8%, transparent);
-  color: var(--accent);
+  border-color: var(--frontier);
+  background: color-mix(in oklab, var(--frontier) 8%, transparent);
+  color: var(--frontier);
 }
 .q-option-label { flex: 1; }
 .q-option-score {
   font-size: 11px;
   color: var(--ink-mute);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-feature-settings: 'tnum' 1;
   margin-left: 0.75rem;
 }
-.q-option-selected .q-option-score { color: var(--accent); }
+.q-option-selected .q-option-score { color: var(--frontier); }
 
 .q-nav {
   display: flex;
@@ -275,11 +275,11 @@ const qStyles = `
 .q-done { display: flex; flex-direction: column; gap: 1.75rem; max-width: 480px; }
 .q-profile-card {
   padding: 1.75rem;
-  border: 1px solid var(--accent);
-  background: color-mix(in oklab, var(--accent) 5%, transparent);
+  border: 1px solid var(--frontier);
+  background: color-mix(in oklab, var(--frontier) 5%, transparent);
 }
 .q-profile-name {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: clamp(1.75rem, 5vw, 2.25rem);
   color: var(--ink);
@@ -298,10 +298,10 @@ const qStyles = `
   margin-bottom: 0.5rem;
 }
 .q-score {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 2rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--frontier);
   font-feature-settings: 'tnum' 1, 'zero' 1;
   line-height: 1;
 }
@@ -315,7 +315,7 @@ const qStyles = `
 }
 .q-score-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--frontier);
   transition: width 0.5s ease;
 }
 
@@ -336,15 +336,15 @@ const qStyles = `
   align-items: center;
   height: 48px;
   padding-inline: 1.75rem;
-  background: var(--accent);
+  background: var(--frontier);
   color: var(--paper);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--frontier);
   cursor: pointer;
 }
 .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
@@ -356,7 +356,7 @@ const qStyles = `
   padding-inline: 1.25rem;
   background: transparent;
   color: var(--ink-mute);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
