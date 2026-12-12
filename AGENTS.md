@@ -50,7 +50,7 @@ India-first net-worth & portfolio tracker — free, browser-only, git-as-DB.
 Astro 5 static site. Its OWN identity: a calm **teal "ledger"** — Fraunces/Inter/IBM Plex Mono, deep-teal `#0f9d8c`. Distinct from portfolio-lab's indigo optics bench.
 
 - **Privacy is the product.** NO auth, NO backend, NO analytics, NO cookies. Data lives in the browser (localStorage) + user-exported JSON, or a PRIVATE git repo's `data/holdings.json`. Say this loudly everywhere.
-- **The "CRUD API" = `src/lib/crud.ts`** — a typed, pure, immutable module over the holdings/liabilities arrays. Both the UI (`src/lib/app.ts`) and the CLI (`scripts/crud-cli.mjs`) drive it. No I/O in crud.ts; callers own persistence.
+- **The "CRUD API" = `src/lib/crud.ts`** — a typed, pure, immutable module over the holdings/liabilities arrays. Both the UI (`src/components/Dashboard.tsx`, shadcn via `@chirag127/oriz-shell/ui/*`) and the CLI (`scripts/crud-cli.mjs`) drive it. No I/O in crud.ts; callers own persistence.
 - **Build with npm, NOT pnpm, on Windows** — `npm install --legacy-peer-deps && npm run build`.
 - **Tests (Vitest, all passing):** `crud.ts` invariants, AMFI NAV parser (golden fixture in `src/lib/__tests__/fixtures/navall-sample.txt` — captured from the real feed; DO NOT fetch AMFI in tests), net-worth/XIRR finmath. Package-local `vitest.config.ts` sets `root:__dirname` (fleet gotcha).
 - **Free price data:** MF NAV via AMFI `portal.amfiindia.com/spages/NAVAll.txt` (scheme code / ISIN). Indian equity via NSE (best-effort; falls back to manual). Gold/silver = manual. Never a paid API.
