@@ -1,0 +1,16 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import Dashboard from '~/components/Dashboard'
+---
+
+<BaseLayout>
+  <noscript>
+    <p class="py-8">
+      <strong>JavaScript is off.</strong> The tracker runs entirely in your browser, so it needs JS.
+      Your data is stored only on this device (localStorage). The
+      <a href={`${import.meta.env.BASE_URL}about/`}>About</a> and
+      <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a> pages read fine without it.
+    </p>
+  </noscript>
+  <Dashboard client:only="react" />
+</BaseLayout>

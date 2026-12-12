@@ -1,0 +1,34 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE } from '~/lib/site'
+---
+
+<BaseLayout title={`Privacy — ${SITE.name}`}>
+  <section class="prose">
+    <h1>Privacy</h1>
+    <p class="strong">Your financial data never leaves your device.</p>
+    <ul>
+      <li><strong>No accounts, no auth.</strong> Nothing to sign up for.</li>
+      <li><strong>No backend.</strong> This is a static site. There is no server that receives your holdings.</li>
+      <li><strong>No analytics, no trackers, no cookies</strong> set by this app.</li>
+      <li><strong>Storage is local.</strong> Your portfolio lives in your browser’s localStorage and in the
+        JSON files you choose to export. Clearing site data erases it.</li>
+      <li><strong>The only outbound request</strong> the app can make is an optional fetch of the public
+        AMFI NAV feed (and, if you add tickers, best-effort equity quotes) to refresh prices. These carry
+        no personal data — just public scheme codes / symbols.</li>
+    </ul>
+    <p>
+      Because there is no backup on our side, <strong>export your JSON regularly</strong>. You own the
+      file; you own the data.
+    </p>
+    <p class="muted">General information, not investment advice.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { font-size: 1.125rem; line-height: 1.75; max-width: 68ch; padding-block: 1rem; }
+  .prose h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 600; margin-bottom: 1rem; }
+  .prose .strong { font-size: 1.15rem; font-weight: 600; }
+  .prose ul { padding-left: 1.2rem; }
+  .prose li { margin-bottom: 0.6rem; }
+</style>

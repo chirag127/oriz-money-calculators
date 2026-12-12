@@ -1,0 +1,6 @@
+name = "oriz-networth"
+compatibility_date = "2026-06-17"
+pages_build_output_dir = "./dist"
+
+# Custom domain bound via dashboard:
+#   networth.oriz.in -> oriz-networth

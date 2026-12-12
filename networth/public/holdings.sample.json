@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-14T00:00:00.000Z",
+  "holdings": [
+    {
+      "id": "h-hdfcbank",
+      "name": "HDFC Bank",
+      "assetClass": "indian-equity",
+      "quantity": 25,
+      "avgCost": 1520,
+      "currentPrice": 1710,
+      "ticker": "HDFCBANK",
+      "sector": "Financials",
+      "marketCap": "large",
+      "purchaseDate": "2024-04-10"
+    },
+    {
+      "id": "h-ppfcf",
+      "name": "Parag Parikh Flexi Cap - Direct - Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 400,
+      "avgCost": 62.5,
+      "currentPrice": 84.1,
+      "amfiCode": "122639",
+      "marketCap": "large",
+      "purchaseDate": "2023-06-01"
+    },
+    {
+      "id": "h-goldsgb",
+      "name": "Sovereign Gold Bond 2.5%",
+      "assetClass": "gold",
+      "quantity": 20,
+      "avgCost": 5200,
+      "currentPrice": 7350,
+      "purchaseDate": "2022-09-15"
+    },
+    {
+      "id": "h-fd1",
+      "name": "SBI Fixed Deposit 7.1%",
+      "assetClass": "fd",
+      "quantity": 1,
+      "avgCost": 200000,
+      "currentPrice": 214200,
+      "purchaseDate": "2025-01-01"
+    },
+    {
+      "id": "h-ppf1",
+      "name": "PPF Account",
+      "assetClass": "ppf",
+      "quantity": 1,
+      "avgCost": 450000,
+      "currentPrice": 512000
+    },
+    {
+      "id": "h-savings",
+      "name": "Savings Account",
+      "assetClass": "savings",
+      "quantity": 1,
+      "avgCost": 180000,
+      "currentPrice": 180000
+    }
+  ],
+  "liabilities": [
+    {
+      "id": "l-home",
+      "name": "Home Loan",
+      "kind": "home-loan",
+      "outstanding": 2850000,
+      "rate": 0.086,
+      "emi": 31500
+    },
+    {
+      "id": "l-card",
+      "name": "Credit Card (revolving)",
+      "kind": "credit-card",
+      "outstanding": 42000,
+      "rate": 0.42
+    }
+  ]
+}

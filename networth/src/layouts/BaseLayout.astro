@@ -1,0 +1,40 @@
+---
+import '~/styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import { SITE } from '~/lib/site'
+
+interface Props {
+  title?: string
+  description?: string
+}
+const { title = `${SITE.name}: ${SITE.tagline}`, description = SITE.description } = Astro.props
+const base = import.meta.env.BASE_URL
+const nav = [
+  { label: 'Dashboard', href: base },
+  { label: 'About', href: `${base}about/` },
+  { label: 'Privacy', href: `${base}privacy/` },
+  { label: 'GitHub', href: 'https://github.com/chirag127/oriz-networth' },
+]
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE.name,
+    url: SITE.origin,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    description: SITE.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    isAccessibleForFree: true,
+    author: { '@type': 'Person', name: 'Chirag Singhal', url: 'https://me.oriz.in' },
+  },
+]
+---
+<Base title={title} description={description} siteName="Oriz Net Worth" siteUrl={SITE.origin} jsonLd={jsonLd}>
+  <link slot="head" rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <Header slot="header" name="Oriz Net Worth" homeHref={base} badge="NW" section="Net Worth" nav={nav} />
+  <slot />
+  <Footer slot="footer" name="Oriz Net Worth" blurb="Your data stays in your browser. No sign-up, no backend, no analytics." sectionTitle="Net Worth" links={nav} credit="Not investment advice." />
+</Base>

@@ -1,0 +1,50 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+/* Legacy aliases so the tracker styles use the shared Oriz tokens. */
+:root {
+  --paper: var(--background); --paper-2: var(--muted); --card-2: var(--muted);
+  --ink: var(--foreground); --ink-mute: var(--muted-foreground); --ink-faint: var(--muted-foreground);
+  --rule: var(--border); --rule-strong: var(--border);
+  --teal: var(--primary); --teal-deep: var(--primary); --teal-tint: var(--muted); --teal-ink: var(--foreground);
+  --font-display: var(--font-sans); --font-body: var(--font-sans); --font-num: var(--font-sans);
+  --radius-sm: 10px; --radius-lg: 20px;
+  --gain: #0f7a58; --gain-tint: #e2f3ec; --loss: #b23124; --loss-tint: #fae6e3; --flag: #b06a05; --flag-tint: #fbeecf;
+  --c1: #0f9d8c; --c2: #2f6fed; --c3: #c98a1b; --c4: #7a5af8; --c5: #d6457f; --c6: #0e8aa8; --c7: #5a9e2f; --c8: #8a8f98;
+  --e1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --e2: 0 4px 24px rgba(0, 0, 0, 0.08); --e3: 0 12px 48px rgba(0, 0, 0, 0.18);
+  --shadow: var(--e1);
+  --dur-fast: 120ms; --dur: 200ms; --dur-slow: 360ms; --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.dark {
+  --gain: #34d399; --gain-tint: #0e2e26; --loss: #f87171; --loss-tint: #3a1a18; --flag: #fbbf24; --flag-tint: #332512;
+  --c1: #2fc7b3; --c2: #6d9bff; --c3: #e5aa3f; --c4: #a58bff; --c5: #ef7aa8; --c6: #3cb6d6; --c7: #83c256; --c8: #a7adb6;
+  --e1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3); --e2: 0 4px 24px rgba(0, 0, 0, 0.45); --e3: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+html { font-size: 18px; }
+body { line-height: 1.6; }
+code, kbd, samp { font-family: var(--font-mono); }
+.wrap { width: 100%; }
+.label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); }
+.caption { font-size: 0.8125rem; color: var(--ink-mute); }
+.display-xl { font-weight: 700; font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.03em; line-height: 1.05; }
+.display-l { font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.12; }
+.mono, .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+a { color: var(--primary); text-underline-offset: 2px; }
+h2 { font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
+h3 { font-size: 1rem; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+.gain { color: var(--gain); }
+.loss { color: var(--loss); }
+.muted { color: var(--ink-mute); }
+
+/* Charts (SVG strings from lib/charts.ts) */
+.chart-svg { display: block; width: 100%; height: auto; }
+.arc { transition: opacity var(--dur-fast); transform-origin: center; }
+.arc.dim { opacity: 0.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

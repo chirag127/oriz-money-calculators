@@ -1,0 +1,1538 @@
+{
+  "version": 1,
+  "updatedAt": "2026-08-14T00:00:00.000Z",
+  "note": "Real portfolio seeded from INDmoney (153 MF holdings). Loadable via Load-my-portfolio. Your data stays in your browser.",
+  "holdings": [
+    {
+      "id": "h-nippon-india-value-fund-direct-plan-grow",
+      "name": "Nippon India Value Fund - Direct Plan - Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.4,
+      "avgCost": 250.0,
+      "currentPrice": 250.7837,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-sbi-gold-fund-direct-plan-growth",
+      "name": "SBI Gold Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 11.96,
+      "avgCost": 41.8043,
+      "currentPrice": 46.7175,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nippon-india-gold-savings-fund-direct-pl",
+      "name": "Nippon India Gold Savings Fund - Direct Plan - Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.78,
+      "avgCost": 56.1798,
+      "currentPrice": 60.9399,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-dsp-india-t-i-g-e-r-fund-direct-plan-gro",
+      "name": "DSP India T.I.G.E.R. Fund - Direct Plan - Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.3,
+      "avgCost": 333.3333,
+      "currentPrice": 399.666,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-mahindra-manulife-short-duration-fund-di",
+      "name": "Mahindra Manulife Short Duration Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.11,
+      "avgCost": 11.9091,
+      "currentPrice": 14.3019,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-icici-prudential-technology-fund-direct",
+      "name": "ICICI Prudential Technology Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.43,
+      "avgCost": 232.5581,
+      "currentPrice": 208.45,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-nifty-midcap-150-momentum-50-index",
+      "name": "Tata Nifty Midcap 150 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 8.4,
+      "avgCost": 17.856,
+      "currentPrice": 19.0395,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-aditya-birla-sun-life-gold-fund-direct-p",
+      "name": "Aditya Birla Sun Life Gold Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.36,
+      "avgCost": 42.3729,
+      "currentPrice": 46.0965,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-us-value-equity-offshore-fund",
+      "name": "Edelweiss US Value Equity Offshore Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.4,
+      "avgCost": 41.6667,
+      "currentPrice": 49.8487,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-helios-flexi-cap-fund-direct-growth",
+      "name": "Helios Flexi Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 25.36,
+      "avgCost": 15.5816,
+      "currentPrice": 16.25,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-dsp-business-cycle-fund-direct-growth",
+      "name": "DSP Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.58,
+      "avgCost": 10.4384,
+      "currentPrice": 10.773,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-invesco-india-technology-fund-direct-gro",
+      "name": "Invesco India Technology Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 50.2,
+      "avgCost": 9.9598,
+      "currentPrice": 10.24,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-quant-flexi-cap-fund-growth-option-direc",
+      "name": "Quant Flexi Cap Fund Growth Option Direct Plan",
+      "assetClass": "mutual-fund",
+      "quantity": 2.33,
+      "avgCost": 107.2918,
+      "currentPrice": 123.6702,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-crisil-ibx-50-50-gilt-plus-sdl",
+      "name": "Edelweiss CRISIL IBX 50:50 Gilt Plus SDL April 2037 Index Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.93,
+      "avgCost": 10.914,
+      "currentPrice": 13.6047,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-axis-nifty500-value-50-index-fund-direct",
+      "name": "Axis Nifty500 Value 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 43.48,
+      "avgCost": 11.2638,
+      "currentPrice": 11.6571,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-quant-teck-fund-direct-growth",
+      "name": "Quant Teck Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 33.56,
+      "avgCost": 11.7101,
+      "currentPrice": 12.0026,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-lic-mf-gold-etf-fof-direct-growth",
+      "name": "LIC MF Gold ETF FOF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.18,
+      "avgCost": 38.6081,
+      "currentPrice": 41.6091,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-baroda-bnp-paribas-money-market-fund-dir",
+      "name": "Baroda BNP Paribas Money Market Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.01,
+      "avgCost": 1092.0,
+      "currentPrice": 1504.082,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-nippon-india-nifty-smallcap-250-index-fu",
+      "name": "Nippon India Nifty Smallcap 250 Index Fund Dir Gr",
+      "assetClass": "mutual-fund",
+      "quantity": 3.12,
+      "avgCost": 32.0513,
+      "currentPrice": 36.3695,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bajaj-arbitrage-fund-direct-growth",
+      "name": "Bajaj Arbitrage Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.1,
+      "avgCost": 9.8,
+      "currentPrice": 12.215,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-uti-nifty200-momentum-30-index-fund-dire",
+      "name": "UTI Nifty200 Momentum 30 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 23.35,
+      "avgCost": 21.4124,
+      "currentPrice": 21.7922,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hdfc-nifty-india-digital-index-fund-dire",
+      "name": "HDFC Nifty India Digital Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 10.65,
+      "avgCost": 9.3897,
+      "currentPrice": 8.8643,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-nifty-midcap-150-momentum-50-index",
+      "name": "Kotak Nifty Midcap 150 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 21.81,
+      "avgCost": 9.1701,
+      "currentPrice": 9.798,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-quant-small-cap-fund-growth-option-direc",
+      "name": "Quant Small Cap Fund Growth Option Direct Plan",
+      "assetClass": "mutual-fund",
+      "quantity": 3.76,
+      "avgCost": 265.9441,
+      "currentPrice": 314.2098,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bandhan-infrastructure-fund-direct-plan",
+      "name": "Bandhan Infrastructure Fund - Direct Plan - Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.82,
+      "avgCost": 54.9451,
+      "currentPrice": 58.883,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-invesco-india-smallcap-fund-direct-growt",
+      "name": "Invesco India Smallcap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 11.01,
+      "avgCost": 45.4114,
+      "currentPrice": 54.26,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-digital-india-fund-direct-growth",
+      "name": "Tata Digital India Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.76,
+      "avgCost": 56.8182,
+      "currentPrice": 50.4727,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-axis-gold-and-silver-passive-fof-direct",
+      "name": "Axis Gold and Silver Passive FOF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 18.24,
+      "avgCost": 10.9649,
+      "currentPrice": 11.166,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-samco-overnight-fund-direct-growth",
+      "name": "Samco Overnight Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.01,
+      "avgCost": 1075.0,
+      "currentPrice": 1252.5277,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-hdfc-flexi-cap-fund-direct-plan-growth-o",
+      "name": "HDFC Flexi Cap Fund -Direct Plan - Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.04,
+      "avgCost": 2500.0,
+      "currentPrice": 2297.127,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nippon-india-active-momentum-fund-direct",
+      "name": "Nippon India Active Momentum Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 8.38,
+      "avgCost": 11.9332,
+      "currentPrice": 13.4168,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-nifty-500-momentum-50-inde",
+      "name": "Motilal Oswal Nifty 500 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 62.18,
+      "avgCost": 8.0408,
+      "currentPrice": 8.6002,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-invesco-india-overnight-fund-direct-grow",
+      "name": "Invesco India Overnight Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.01,
+      "avgCost": 952.0,
+      "currentPrice": 1386.8453,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-navi-bse-sensex-index-fund-direct-growth",
+      "name": "Navi BSE Sensex Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.86,
+      "avgCost": 10.4419,
+      "currentPrice": 12.1615,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-icici-prudential-gold-etf-fof-direct-pla",
+      "name": "ICICI Prudential Gold ETF FOF Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.22,
+      "avgCost": 45.045,
+      "currentPrice": 48.9203,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bandhan-ultra-short-duration-fund-direct",
+      "name": "Bandhan Ultra Short Duration Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.37,
+      "avgCost": 13.6216,
+      "currentPrice": 16.5432,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-sbi-nifty-smallcap-250-index-fund-direct",
+      "name": "SBI Nifty Smallcap 250 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 28.3,
+      "avgCost": 17.6671,
+      "currentPrice": 20.0045,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-canara-robeco-small-cap-fund-direct-grow",
+      "name": "Canara Robeco Small Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 24.01,
+      "avgCost": 41.6472,
+      "currentPrice": 46.42,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-axis-small-cap-fund-direct-growth",
+      "name": "Axis Small Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.84,
+      "avgCost": 119.0476,
+      "currentPrice": 136.58,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-business-cycle-fund-direct-growth",
+      "name": "Tata Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.04,
+      "avgCost": 19.8413,
+      "currentPrice": 20.7855,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-business-cycle-fund-direct",
+      "name": "Motilal Oswal Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 39.52,
+      "avgCost": 12.6513,
+      "currentPrice": 13.0508,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nippon-india-flexi-cap-fund-direct-growt",
+      "name": "Nippon India Flexi Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.68,
+      "avgCost": 17.6056,
+      "currentPrice": 18.2539,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nippon-india-silver-etf-fund-of-fund-fof",
+      "name": "Nippon India Silver ETF Fund of Fund (FOF) Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.5,
+      "avgCost": 40.0,
+      "currentPrice": 35.9754,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-dsp-value-fund-direct-plan-growth",
+      "name": "DSP Value Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 4.21,
+      "avgCost": 23.753,
+      "currentPrice": 25.106,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-icici-prudential-active-momentum-fund-di",
+      "name": "ICICI Prudential Active Momentum Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.44,
+      "avgCost": 10.5932,
+      "currentPrice": 11.17,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-franklin-india-technology-fund-direct-gr",
+      "name": "Franklin India Technology Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.85,
+      "avgCost": 588.2118,
+      "currentPrice": 543.4085,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-shriram-elss-tax-saver-fund-direct-growt",
+      "name": "Shriram ELSS Tax Saver Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 25.3,
+      "avgCost": 19.7621,
+      "currentPrice": 24.1241,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-tata-nifty-india-digital-etf-fund-of-fun",
+      "name": "Tata Nifty India Digital ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.85,
+      "avgCost": 15.2274,
+      "currentPrice": 14.1826,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-mirae-asset-nifty-smallcap-250-momentum",
+      "name": "Mirae Asset Nifty Smallcap 250 Momentum Quality 100 ETF FoF Dir Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 10.5,
+      "avgCost": 9.5238,
+      "currentPrice": 10.772,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-groww-nifty-total-market-index-fund-dire",
+      "name": "Groww Nifty Total Market Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.26,
+      "avgCost": 10.4231,
+      "currentPrice": 14.2711,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-bandhan-business-cycle-fund-direct-growt",
+      "name": "Bandhan Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.81,
+      "avgCost": 10.1937,
+      "currentPrice": 10.217,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bajaj-consumption-fund-direct-growth",
+      "name": "Bajaj Consumption Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 52.77,
+      "avgCost": 9.4747,
+      "currentPrice": 9.683,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-business-cycle-fund-direct-gro",
+      "name": "Edelweiss Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 10.92,
+      "avgCost": 9.1575,
+      "currentPrice": 9.4768,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-sbi-silver-etf-fund-of-fund-direct-growt",
+      "name": "SBI Silver ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 18.07,
+      "avgCost": 27.6691,
+      "currentPrice": 25.2041,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-axis-nifty500-momentum-50-index-fund-dir",
+      "name": "Axis Nifty500 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.35,
+      "avgCost": 10.6952,
+      "currentPrice": 11.4662,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-gold-and-silver-etf-fund-of-fu",
+      "name": "Edelweiss Gold and Silver ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.77,
+      "avgCost": 34.662,
+      "currentPrice": 34.832,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-old-bridge-focused-fund-direct-growth",
+      "name": "Old Bridge Focused Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.25,
+      "avgCost": 10.08,
+      "currentPrice": 14.29,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-mirae-asset-nifty-smallcap-250-momentum-2",
+      "name": "Mirae Asset Nifty Smallcap 250 Momentum Quality 100 ETF FoF Dir Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 10.5,
+      "avgCost": 9.5238,
+      "currentPrice": 10.772,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-pgim-india-crisil-ibx-gilt-index-apr-202",
+      "name": "PGIM India CRISIL IBX Gilt Index - Apr 2028 Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.11,
+      "avgCost": 10.2727,
+      "currentPrice": 12.8735,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-mirae-asset-gold-silver-passive-fof-dire",
+      "name": "Mirae Asset Gold Silver Passive FoF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.84,
+      "avgCost": 17.1233,
+      "currentPrice": 17.173,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-shriram-multi-sector-rotation-fund-direc",
+      "name": "Shriram Multi Sector Rotation Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 63.56,
+      "avgCost": 8.0768,
+      "currentPrice": 8.4783,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-active-momentum-fund-direc",
+      "name": "Motilal Oswal Active Momentum Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 41.14,
+      "avgCost": 12.1531,
+      "currentPrice": 14.2924,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-franklin-india-equity-savings-fund-direc",
+      "name": "Franklin India Equity Savings Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.36,
+      "avgCost": 15.5833,
+      "currentPrice": 18.8336,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-motilal-oswal-small-cap-fund-direct-grow",
+      "name": "Motilal Oswal Small Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 36.2,
+      "avgCost": 13.8116,
+      "currentPrice": 17.6679,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-flexicap-fund-direct-plan",
+      "name": "Motilal Oswal Flexicap Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 7.45,
+      "avgCost": 67.1114,
+      "currentPrice": 71.3425,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bandhan-nifty-500-value-50-index-fund-di",
+      "name": "Bandhan Nifty 500 Value 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 18.25,
+      "avgCost": 10.9589,
+      "currentPrice": 11.5304,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-whiteoak-capital-digital-bharat-fund-dir",
+      "name": "WhiteOak Capital Digital Bharat Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.32,
+      "avgCost": 10.7296,
+      "currentPrice": 10.648,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hsbc-business-cycles-direct-growth",
+      "name": "HSBC Business Cycles Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 22.06,
+      "avgCost": 45.3291,
+      "currentPrice": 49.2232,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-uti-nifty-500-value-50-index-fund-direct",
+      "name": "UTI Nifty 500 Value 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 23.22,
+      "avgCost": 21.5323,
+      "currentPrice": 22.6578,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-the-wealth-company-flexi-cap-fund-direct",
+      "name": "The Wealth Company Flexi Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 39.52,
+      "avgCost": 10.1437,
+      "currentPrice": 10.2783,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-icici-prudential-flexicap-fund-direct-gr",
+      "name": "ICICI Prudential Flexicap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 4.84,
+      "avgCost": 20.6612,
+      "currentPrice": 22.31,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nj-balanced-advantage-fund-direct-growth",
+      "name": "NJ Balanced Advantage Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 7.83,
+      "avgCost": 12.7727,
+      "currentPrice": 14.81,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-edelweiss-nifty500-multicap-momentum-qua",
+      "name": "Edelweiss Nifty500 Multicap Momentum Quality 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 11.13,
+      "avgCost": 8.9847,
+      "currentPrice": 9.2819,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hdfc-technology-fund-direct-growth",
+      "name": "HDFC Technology Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 7.08,
+      "avgCost": 14.1243,
+      "currentPrice": 12.555,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-jm-flexicap-fund-direct-growth-option",
+      "name": "JM Flexicap Fund (Direct) Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.92,
+      "avgCost": 108.6957,
+      "currentPrice": 117.2173,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-icici-prudential-nifty200-value-30-index",
+      "name": "ICICI Prudential Nifty200 Value 30 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.24,
+      "avgCost": 10.8225,
+      "currentPrice": 11.2364,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-jioblackrock-flexi-cap-fund-direct-growt",
+      "name": "JioBlackRock Flexi Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 48.83,
+      "avgCost": 10.2392,
+      "currentPrice": 10.1994,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-technology-fund-direct-growth",
+      "name": "Edelweiss Technology Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 7.96,
+      "avgCost": 12.5641,
+      "currentPrice": 13.5048,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-gold-silver-passive-fof-direct-gro",
+      "name": "Kotak Gold Silver Passive FOF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 12.81,
+      "avgCost": 15.6128,
+      "currentPrice": 15.5,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-nifty-200-momentum-30-inde",
+      "name": "Motilal Oswal Nifty 200 Momentum 30 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 32.41,
+      "avgCost": 15.4267,
+      "currentPrice": 15.6712,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-axis-flexi-cap-fund-direct-growth",
+      "name": "Axis Flexi Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 3.38,
+      "avgCost": 29.5858,
+      "currentPrice": 32.04,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bank-of-india-short-term-income-fund-dir",
+      "name": "Bank of India Short Term Income Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.39,
+      "avgCost": 25.5641,
+      "currentPrice": 31.0494,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-bandhan-small-cap-fund-direct-growth",
+      "name": "Bandhan Small Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.99,
+      "avgCost": 50.2513,
+      "currentPrice": 56.925,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-infrastructure-economic-reform-fun",
+      "name": "Kotak Infrastructure & Economic Reform Fund- Direct Plan- Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 1.33,
+      "avgCost": 75.188,
+      "currentPrice": 84.658,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-flexicap-fund-direct-growth",
+      "name": "Kotak Flexicap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.05,
+      "avgCost": 97.561,
+      "currentPrice": 98.505,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nippon-india-small-cap-fund-direct-plan",
+      "name": "Nippon India Small Cap Fund - Direct Plan - Growth Plan",
+      "assetClass": "mutual-fund",
+      "quantity": 0.55,
+      "avgCost": 181.8182,
+      "currentPrice": 209.3661,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-abakkus-flexi-cap-direct-growth",
+      "name": "Abakkus Flexi Cap Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 50,
+      "avgCost": 9.9996,
+      "currentPrice": 11.317,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-bse-enhanced-value-index-f",
+      "name": "Motilal Oswal BSE Enhanced Value Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 35.11,
+      "avgCost": 28.4748,
+      "currentPrice": 28.0044,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-silver-etf-fund-of-fund-direct-gro",
+      "name": "Kotak Silver ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.87,
+      "avgCost": 34.8432,
+      "currentPrice": 31.5125,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-jioblackrock-nifty-smallcap-250-index-fu",
+      "name": "JioBlackRock Nifty Smallcap 250 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 52.16,
+      "avgCost": 9.5855,
+      "currentPrice": 10.8781,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-business-cycle-fund-direct-growth-2",
+      "name": "Tata Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.04,
+      "avgCost": 19.8413,
+      "currentPrice": 20.7855,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hdfc-small-cap-fund-direct-growth-option",
+      "name": "HDFC Small Cap Fund-Direct Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 1.29,
+      "avgCost": 155.0388,
+      "currentPrice": 162.811,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-icici-prudential-infrastructure-fund-dir",
+      "name": "ICICI Prudential Infrastructure Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.48,
+      "avgCost": 208.3333,
+      "currentPrice": 223.39,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-jm-value-fund-direct-growth",
+      "name": "JM Value Fund (Direct) - Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.95,
+      "avgCost": 105.2632,
+      "currentPrice": 110.3845,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-us-technology-equity-fund-of-f",
+      "name": "Edelweiss US Technology Equity Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.65,
+      "avgCost": 35.3982,
+      "currentPrice": 41.1723,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-zerodha-nifty-largemidcap-250-index-fund",
+      "name": "Zerodha Nifty LargeMidcap 250 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.37,
+      "avgCost": 10.4324,
+      "currentPrice": 14.6791,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-kotak-small-cap-direct-growth",
+      "name": "Kotak Small Cap Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.35,
+      "avgCost": 285.7143,
+      "currentPrice": 328.127,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-icici-prudential-value-fund-direct-plan",
+      "name": "ICICI Prudential Value Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.18,
+      "avgCost": 555.5556,
+      "currentPrice": 515.78,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-gold-etf-fund-of-fund-direct-growth",
+      "name": "Tata Gold ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 6.92,
+      "avgCost": 21.6749,
+      "currentPrice": 23.4697,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-union-gilt-fund-direct-growth",
+      "name": "Union Gilt Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.36,
+      "avgCost": 10.8611,
+      "currentPrice": 12.6775,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-icici-prudential-business-cycle-fund-dir",
+      "name": "ICICI Prudential Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 18.53,
+      "avgCost": 26.9822,
+      "currentPrice": 26.72,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hdfc-infrastructure-fund-direct-plan-gro",
+      "name": "HDFC Infrastructure Fund -Direct Plan - Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 1.93,
+      "avgCost": 51.8135,
+      "currentPrice": 52.846,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-silver-etf-fund-of-fund-direct-grow",
+      "name": "Tata Silver ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 4.39,
+      "avgCost": 34.1663,
+      "currentPrice": 30.9399,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-sbi-small-cap-fund-direct-plan-growth",
+      "name": "SBI Small Cap Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.66,
+      "avgCost": 187.9624,
+      "currentPrice": 214.394,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-sundaram-nifty-100-equal-wgt-dir-gr",
+      "name": "Sundaram Nifty 100 Equal Wgt Dir Gr",
+      "assetClass": "mutual-fund",
+      "quantity": 0.61,
+      "avgCost": 163.9344,
+      "currentPrice": 199.8286,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-capitalmind-flexi-cap-fund-direct-growth",
+      "name": "Capitalmind Flexi Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 49.36,
+      "avgCost": 10.2097,
+      "currentPrice": 10.4332,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-liquid-fund-moflf-direct-m",
+      "name": "Motilal Oswal Liquid Fund (MOFLF) Direct Monthly Payout of Inc Dis cum cptl wdrl",
+      "assetClass": "mutual-fund",
+      "quantity": 0.06,
+      "avgCost": 10.1667,
+      "currentPrice": 10.0525,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-whiteoak-capital-balanced-hybrid-fund-di",
+      "name": "WhiteOak Capital Balanced Hybrid Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1,
+      "avgCost": 10.31,
+      "currentPrice": 14.03,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-hdfc-nifty200-momentum-30-index-fund-dir",
+      "name": "HDFC NIFTY200 Momentum 30 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.65,
+      "avgCost": 10.3627,
+      "currentPrice": 10.5269,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-navi-liquid-fund-direct-plan-growth-opti",
+      "name": "Navi Liquid Fund Direct Plan Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.39,
+      "avgCost": 25.641,
+      "currentPrice": 30.495,
+      "marketCap": "large",
+      "note": "broker: DIRECT"
+    },
+    {
+      "id": "h-icici-prudential-silver-etf-fof-direct-g",
+      "name": "ICICI Prudential Silver ETF FOF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 11.12,
+      "avgCost": 44.2914,
+      "currentPrice": 36.145,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-360-one-flexicap-fund-direct-growth",
+      "name": "360 ONE Flexicap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 7.29,
+      "avgCost": 15.7695,
+      "currentPrice": 17.3142,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-invesco-india-business-cycle-fund-direct",
+      "name": "Invesco India Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 39.94,
+      "avgCost": 12.5183,
+      "currentPrice": 14.76,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-lic-mf-infrastructure-fund-direct-plan-g",
+      "name": "LIC MF Infrastructure Fund Direct Plan Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 3.62,
+      "avgCost": 55.2459,
+      "currentPrice": 64.4208,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-axis-business-cycles-fund-direct-growth",
+      "name": "Axis Business Cycles Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.84,
+      "avgCost": 17.1233,
+      "currentPrice": 18.24,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-sundaram-business-cycle-fund-direct-grow",
+      "name": "Sundaram Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.18,
+      "avgCost": 10.8932,
+      "currentPrice": 11.9365,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-lic-mf-short-duration-fund-direct-growth",
+      "name": "LIC MF Short Duration Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.76,
+      "avgCost": 13.5132,
+      "currentPrice": 16.6718,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-nippon-india-nifty-500-momentum-50-index",
+      "name": "Nippon India Nifty 500 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 12.39,
+      "avgCost": 8.071,
+      "currentPrice": 8.6906,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-nippon-india-nifty-50-value-20-index-fun",
+      "name": "Nippon India Nifty 50 Value 20 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.08,
+      "avgCost": 19.685,
+      "currentPrice": 17.9163,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-nifty500-multicap-infrastructure-50",
+      "name": "Tata Nifty500 Multicap Infrastructure 50:30:20 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 9.4,
+      "avgCost": 10.6383,
+      "currentPrice": 11.258,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-motilal-oswal-digital-india-fund-direct",
+      "name": "Motilal Oswal Digital India Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 48.24,
+      "avgCost": 10.3644,
+      "currentPrice": 10.2972,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-navi-bse-sensex-index-fund-direct-growth-2",
+      "name": "Navi BSE Sensex Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.91,
+      "avgCost": 10.989,
+      "currentPrice": 12.1615,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-tata-nifty-midcap-150-momentum-50-index-2",
+      "name": "Tata Nifty Midcap 150 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 8.4,
+      "avgCost": 17.856,
+      "currentPrice": 19.0395,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-business-cycle-fund-direct-growth",
+      "name": "Kotak Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.87,
+      "avgCost": 17.0358,
+      "currentPrice": 18.601,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hsbc-short-duration-fund-direct-plan-gro",
+      "name": "HSBC Short Duration Fund Direct Plan Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.02,
+      "avgCost": 19.5,
+      "currentPrice": 29.983,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-tata-infrastructure-fund-direct-plan-gro",
+      "name": "Tata Infrastructure Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.56,
+      "avgCost": 178.5714,
+      "currentPrice": 199.8278,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-kotak-technology-fund-direct-growth",
+      "name": "Kotak Technology Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 8.29,
+      "avgCost": 12.0627,
+      "currentPrice": 10.898,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bandhan-liquid-fund-unclaimed-redemption",
+      "name": "Bandhan Liquid Fund Unclaimed Redemption Less than Three Years",
+      "assetClass": "mutual-fund",
+      "quantity": 0.07,
+      "avgCost": 1.5714,
+      "currentPrice": 1.8174,
+      "marketCap": "large",
+      "note": "broker: DIRECT"
+    },
+    {
+      "id": "h-hdfc-silver-etf-fund-of-fund-direct-grow",
+      "name": "HDFC Silver ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.3,
+      "avgCost": 43.4783,
+      "currentPrice": 39.0034,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hdfc-long-duration-debt-fund-direct-grow",
+      "name": "HDFC Long Duration Debt Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.1,
+      "avgCost": 10.5,
+      "currentPrice": 12.7217,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-aditya-birla-sun-life-flexi-cap-fund-dir",
+      "name": "Aditya Birla Sun Life Flexi Cap Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.05,
+      "avgCost": 2000.0,
+      "currentPrice": 2232.53,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-zerodha-silver-etf-fof-direct-growth",
+      "name": "Zerodha Silver ETF FoF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 4.19,
+      "avgCost": 23.8663,
+      "currentPrice": 21.5243,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-jm-dynamic-bond-fund-direct-growth-optio",
+      "name": "JM Dynamic Bond Fund (Direct) - Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.26,
+      "avgCost": 38.4615,
+      "currentPrice": 46.6157,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-mirae-asset-crisil-ibx-gilt-index-april",
+      "name": "Mirae Asset CRISIL IBX Gilt Index - April 2033 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.36,
+      "avgCost": 11.0074,
+      "currentPrice": 13.5968,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-hdfc-business-cycle-fund-direct-growth",
+      "name": "HDFC Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 6.58,
+      "avgCost": 15.1976,
+      "currentPrice": 16.06,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-bandhan-nifty-500-momentum-50-index-fund",
+      "name": "Bandhan Nifty 500 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 11.53,
+      "avgCost": 8.673,
+      "currentPrice": 9.2816,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-axis-gold-fund-direct-plan-growth-option",
+      "name": "Axis Gold Fund Direct Plan Growth option",
+      "assetClass": "mutual-fund",
+      "quantity": 2.25,
+      "avgCost": 44.4444,
+      "currentPrice": 48.2334,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-uti-gold-etf-fund-of-fund-direct-growth",
+      "name": "UTI Gold ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 18.96,
+      "avgCost": 26.3703,
+      "currentPrice": 29.4264,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-dsp-flexi-cap-fund-direct-plan-growth",
+      "name": "DSP Flexi Cap Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.86,
+      "avgCost": 116.2791,
+      "currentPrice": 118.346,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-quantum-nifty-50-etf-fof-direct-growth",
+      "name": "Quantum Nifty 50 ETF FOF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.53,
+      "avgCost": 11.5556,
+      "currentPrice": 14.5113,
+      "marketCap": "large",
+      "note": "broker: Kuvera"
+    },
+    {
+      "id": "h-hdfc-gold-etf-fund-of-fund-direct-plan-g",
+      "name": "HDFC Gold ETF Fund of Fund Direct Plan-Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.27,
+      "avgCost": 44.0529,
+      "currentPrice": 47.6709,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-mahindra-manulife-business-cycle-fund-di",
+      "name": "Mahindra Manulife Business Cycle Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 31.51,
+      "avgCost": 15.8673,
+      "currentPrice": 16.8263,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-hsbc-value-fund-direct-plan-growth-optio",
+      "name": "HSBC Value Fund Direct Plan Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 3.96,
+      "avgCost": 126.2576,
+      "currentPrice": 130.7461,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-angel-one-nifty-total-market-index-fund",
+      "name": "Angel One Nifty Total Market Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 17.38,
+      "avgCost": 11.9488,
+      "currentPrice": 12.0846,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-canara-robeco-dynamic-bond-fund-direct-p",
+      "name": "Canara Robeco Dynamic Bond Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.38,
+      "avgCost": 28.7368,
+      "currentPrice": 33.3954,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-bandhan-value-fund-direct-plan-growth",
+      "name": "Bandhan Value Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.59,
+      "avgCost": 169.4915,
+      "currentPrice": 171.414,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-icici-prudential-diversified-equity-all",
+      "name": "ICICI Prudential Diversified Equity All Cap Omni FOF Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 3.74,
+      "avgCost": 26.738,
+      "currentPrice": 33.4726,
+      "marketCap": "large",
+      "note": "broker: Jupiter"
+    },
+    {
+      "id": "h-aditya-birla-sun-life-silver-etf-fund-of",
+      "name": "Aditya Birla Sun Life Silver ETF Fund of Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 2.46,
+      "avgCost": 40.6504,
+      "currentPrice": 36.6763,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-franklin-india-opportunities-fund-direct",
+      "name": "Franklin India Opportunities Fund - Direct - Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 1.76,
+      "avgCost": 284.0795,
+      "currentPrice": 299.6683,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-edelweiss-nifty-midcap150-momentum-50-in",
+      "name": "Edelweiss Nifty Midcap150 Momentum 50 Index Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 5.59,
+      "avgCost": 17.8891,
+      "currentPrice": 19.1377,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-aditya-birla-sun-life-digital-india-fund",
+      "name": "Aditya Birla Sun Life Digital India Fund Direct Plan Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 0.5,
+      "avgCost": 200.0,
+      "currentPrice": 181.83,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-tata-small-cap-fund-direct-growth",
+      "name": "Tata Small Cap Fund Direct Growth",
+      "assetClass": "mutual-fund",
+      "quantity": 4.9,
+      "avgCost": 40.8163,
+      "currentPrice": 44.1358,
+      "marketCap": "large",
+      "note": "broker: Groww"
+    },
+    {
+      "id": "h-taurus-nifty-50-index-fund-direct-plan-g",
+      "name": "Taurus Nifty 50 Index Fund-Direct Plan-Growth Option",
+      "assetClass": "mutual-fund",
+      "quantity": 0.45,
+      "avgCost": 40.2444,
+      "currentPrice": 49.6605,
+      "marketCap": "large",
+      "note": "broker: DIRECT"
+    }
+  ],
+  "liabilities": []
+}

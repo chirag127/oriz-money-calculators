@@ -1,0 +1,51 @@
+name: scrape
+
+# NAV / price refresh for a git-as-DB ledger (data/holdings.json).
+# Off-minute weekday cron, after Indian market close. Degrades gracefully if a
+# source is down (keeps last committed price). Commits back with a rebase guard.
+#
+# NOTE: this repo is PUBLIC and ships NO real data/holdings.json (it's
+# git-ignored). The job self-skips when the file is absent, so a public clone
+# never fails. To use it, run this workflow in a PRIVATE fork that commits its
+# own data/holdings.json.
+
+on:
+  schedule:
+    - cron: '23 2 * * 1-5' # 02:23 UTC weekdays (off-minute)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh prices + recompute net worth
+        run: |
+          if [ ! -f data/holdings.json ]; then
+            echo "no data/holdings.json in this repo — nothing to refresh (expected for the public repo)"
+            exit 0
+          fi
+          node scripts/scrape.mjs
+      - name: Commit + push (rebase guard)
+        run: |
+          [ -f data/holdings.json ] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/holdings.json data/networth.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "data: net worth refresh $(date -u +%F)"
+          git pull --rebase --autostash origin main || true
+          git push
