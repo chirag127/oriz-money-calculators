@@ -1,0 +1,14 @@
+{
+  "source_url": "https://www.epfindia.gov.in/",
+  "curated": true,
+  "seed": true,
+  "seed_note": "SEED value: 8.25% for FY 2025-26 per PIB and press reports of the EPFO board decision, not yet read from source_url. Replace after a manual check.",
+  "fetched_at": null,
+  "as_of": "2026-06-18",
+  "fy": "2025-26",
+  "rate_pct": 8.25,
+  "employee_contribution_pct": 12,
+  "employer_epf_pct": 3.67,
+  "employer_eps_pct": 8.33,
+  "eps_wage_ceiling": 15000
+}

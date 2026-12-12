@@ -1,6 +1,0 @@
-/money/_next/static/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/money/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin

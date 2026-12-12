@@ -1,0 +1,50 @@
+---
+import GSTCalculator from '~/components/calculators/GSTCalculator.tsx'
+import CalcPage from '~/layouts/CalcPage.astro'
+import { calculateGST } from '~/lib/gst'
+import gstData from '../../../data/gst.json'
+
+const rates = gstData.slabs_pct
+const slabList = rates.map((x) => `${x}%`).join(', ')
+const a = calculateGST(1000, 18, 'add')
+const b = calculateGST(1180, 18, 'remove')
+const c = calculateGST(1000, 5, 'add', true)
+const faqs: [string, string][] = [
+  [
+    'What are the main GST rates?',
+    `As of ${gstData.as_of}, the main slabs are ${slabList}. Gold and silver are at ${gstData.special_pct.gold_silver}% and rough diamonds at ${gstData.special_pct.rough_diamonds}%. Check the rate for your exact item on the CBIC site.`,
+  ],
+  [
+    'What is the difference between adding and removing GST?',
+    'Add GST when your price is before tax and you want the final bill. Remove GST when your price already includes tax and you want the base value and the tax inside it.',
+  ],
+  [
+    'When do I charge CGST and SGST, and when IGST?',
+    'For a sale within one state, the tax is split half as CGST and half as SGST. For a sale from one state to another, the full tax is IGST.',
+  ],
+  [
+    'Why is removing 18% GST not the same as taking 18% off?',
+    'GST is charged on the base value, not on the total. So to remove it you divide the total by 1.18. Taking 18% off the total gives a base that is too low.',
+  ],
+  [
+    'Does this tell me the rate for my product?',
+    'No. The rate depends on the HSN or SAC code of the goods or service. This tool only does the arithmetic for the rate you pick.',
+  ],
+  [
+    'Is my data sent anywhere?',
+    'No. The calculation runs in your browser. Your inputs stay on your device.',
+  ],
+]
+---
+<CalcPage slug="gst" title="GST Calculator: Add or Remove GST, CGST, SGST and IGST" description="Free GST calculator for India. Add GST to a price or remove it from an inclusive price, with CGST, SGST and IGST split, current slab rates, formula, worked example and FAQs." h1="GST calculator" lede="Add GST to a price, or find the GST inside a price that includes it." asOf={`Rates as of ${gstData.as_of}.`} reviewed="12 December 2026. Not reviewed by a chartered accountant"
+  intro={['GST, or goods and services tax, is the tax charged on most sales of goods and services in India. This calculator does two jobs. It adds GST to a price that is before tax, or it takes GST out of a price that already includes it.', 'It also splits the tax. For a sale inside one state it shows CGST and SGST. For a sale between states it shows IGST. Shop owners, freelancers and buyers use it to check invoices and quotes.', `The rate buttons show the main slabs: ${slabList}. You can also type any other rate. The tool runs in your browser and stores nothing.`]}
+  how={['Pick whether your amount is before GST or includes GST. Then pick a rate and the supply type.', 'To add GST, the tool multiplies the base by the rate. To remove GST, it divides the total by one plus the rate, which gives the base. The tax is the difference between the total and the base.', 'For a sale within a state the tax is split into two equal halves. All values are rounded to the paisa.']}
+  formulaIntro="With r as the GST rate in percent:"
+  formula={'Add GST:    GST = Base × r / 100,   Total = Base + GST\nRemove GST: Base = Total / (1 + r / 100),   GST = Total − Base\nWithin a state: CGST = SGST = GST / 2.   Between states: IGST = GST'}
+  formulaNotes={['Base is the value before tax. Total is the value including tax. Rounding is to two decimal places.']}
+  example={[`Take a base price of ₹1,000 at 18% for a sale within one state. GST is ₹${a.gst}, split as CGST ₹${a.cgst} and SGST ₹${a.sgst}. The total is ₹${a.total}.`, `Now go the other way. A bill of ₹1,180 includes 18% GST. The base is 1,180 divided by 1.18, which is ₹${b.base}, and the GST inside it is ₹${b.gst}.`, `For a sale between states, ₹1,000 at 5% has IGST of ₹${c.igst} and a total of ₹${c.total}.`]}
+  limits={['The tool does not find the rate for a product. That depends on its HSN or SAC code.', 'It does not cover cess, input tax credit, reverse charge, composition scheme or TDS and TCS under GST.', 'Rates change by GST Council decision. The slab buttons reflect the date shown at the top of the page.', 'This page has not been reviewed by a chartered accountant.']}
+  faqs={faqs} related={['income-tax', 'home-loan-emi', 'sip']}
+  sources={[{ label: 'CBIC: GST rates and notifications', url: gstData.source_url }, { label: 'GST Council', url: 'https://gstcouncil.gov.in/' }]}>
+  <GSTCalculator client:idle rates={rates} />
+</CalcPage>

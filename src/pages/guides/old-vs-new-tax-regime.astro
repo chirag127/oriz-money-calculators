@@ -1,0 +1,167 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'what', label: 'Two regimes, one choice' },
+  { id: 'new', label: 'New regime slabs' },
+  { id: 'old', label: 'Old regime slabs' },
+  { id: 'deductions', label: 'Deductions you keep or lose' },
+  { id: 'rebate', label: 'Rebate and the zero tax limit' },
+  { id: 'examples', label: 'Worked examples' },
+  { id: 'breakeven', label: 'The break even idea' },
+  { id: 'switch', label: 'Switching rules' },
+  { id: 'act2025', label: 'The Income Tax Act, 2025' },
+  { id: 'checklist', label: 'A yearly checklist' },
+  { id: 'mistakes', label: 'Common mistakes' },
+]
+---
+<GuidePage
+  slug="old-vs-new-tax-regime"
+  title="Old vs new tax regime basics | Oriz Finance"
+  description="Old vs new income tax regime in India explained: slabs, standard deduction, Section 87A rebate, deductions you lose, worked examples, break even and switching rules for salaried people."
+  h1="Old vs new tax regime: the basics"
+  lede="How the two personal income tax regimes differ, who tends to pay less in each, and how to decide each year."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'Income Tax Department: tax slabs and e-filing portal', url: 'https://www.incometax.gov.in/' },
+    { label: 'Union Budget 2025-26 documents', url: 'https://www.indiabudget.gov.in/' },
+    { label: 'Central Board of Direct Taxes (CBDT)', url: 'https://incometaxindia.gov.in/' },
+    { label: 'Income Tax Act, 2025 (India Code)', url: 'https://www.indiacode.nic.in/' },
+    { label: 'Press Information Bureau: Ministry of Finance releases', url: 'https://pib.gov.in/' },
+  ]}
+>
+  <section id="what">
+    <h2>Two regimes, one choice</h2>
+    <p>Individual taxpayers in India can pay income tax under one of two systems. The <strong>new regime</strong> has lower rates and more slabs, but allows very few deductions. The <strong>old regime</strong> has higher rates, but lets you reduce taxable income with deductions such as Section 80C, 80D, HRA and home loan interest.</p>
+    <p>Since the financial year 2023-24 the new regime is the default. If you do nothing, you are taxed under it. You must actively choose the old regime if you want it.</p>
+    <p>This guide covers basics for resident individuals under 60 using the rules announced in Budget 2025-26, which apply from FY 2025-26. Rates change in budgets, so confirm on the Income Tax Department site. You can compare both for your own salary in the <a href="/calculators/income-tax/">income tax calculator</a>.</p>
+  </section>
+
+  <section id="new">
+    <h2>New regime slabs (FY 2025-26 onward)</h2>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Taxable income</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Up to ₹4 lakh</td><td>Nil</td></tr>
+          <tr><td>₹4 lakh to ₹8 lakh</td><td>5%</td></tr>
+          <tr><td>₹8 lakh to ₹12 lakh</td><td>10%</td></tr>
+          <tr><td>₹12 lakh to ₹16 lakh</td><td>15%</td></tr>
+          <tr><td>₹16 lakh to ₹20 lakh</td><td>20%</td></tr>
+          <tr><td>₹20 lakh to ₹24 lakh</td><td>25%</td></tr>
+          <tr><td>Above ₹24 lakh</td><td>30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Salaried people and pensioners get a <strong>standard deduction of ₹75,000</strong> in the new regime. A 4 percent health and education cess is added to the tax. Surcharge applies at higher incomes, capped at 25 percent in the new regime.</p>
+  </section>
+
+  <section id="old">
+    <h2>Old regime slabs</h2>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Taxable income</th><th>Rate (below age 60)</th></tr></thead>
+        <tbody>
+          <tr><td>Up to ₹2.5 lakh</td><td>Nil</td></tr>
+          <tr><td>₹2.5 lakh to ₹5 lakh</td><td>5%</td></tr>
+          <tr><td>₹5 lakh to ₹10 lakh</td><td>20%</td></tr>
+          <tr><td>Above ₹10 lakh</td><td>30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Senior citizens aged 60 to 80 have a basic exemption of ₹3 lakh, and super seniors above 80 have ₹5 lakh, in the old regime only. The standard deduction for salaried people is <strong>₹50,000</strong>. The same 4 percent cess applies, and surcharge can go up to 37 percent at very high incomes.</p>
+  </section>
+
+  <section id="deductions">
+    <h2>Deductions you keep or lose</h2>
+    <h3>Available only in the old regime</h3>
+    <ul class="dots">
+      <li><strong>Section 80C,</strong> up to ₹1.5 lakh: EPF, <a href="/guides/ppf-guide/">PPF</a>, ELSS, life insurance premiums, tuition fees, home loan principal, tax saver FDs, NSC, SSY.</li>
+      <li><strong>Section 80D:</strong> <a href="/guides/health-insurance/">health insurance</a> premiums, up to ₹25,000 for self and family and more for parents.</li>
+      <li><strong>HRA exemption</strong> for people who pay rent. Estimate it in the <a href="/calculators/hra/">HRA calculator</a>.</li>
+      <li><strong>Home loan interest on a self occupied home,</strong> up to ₹2 lakh a year under Section 24(b).</li>
+      <li><strong>Leave travel allowance,</strong> 80E education loan interest, 80G donations, 80TTA savings interest and others.</li>
+      <li><strong>NPS self contribution</strong> under 80CCD(1B), an extra ₹50,000.</li>
+    </ul>
+    <h3>Available in both regimes</h3>
+    <ul class="dots">
+      <li>Standard deduction for salary (₹75,000 new, ₹50,000 old).</li>
+      <li>Employer's contribution to NPS under 80CCD(2), up to 14 percent of basic plus DA in the new regime (10 percent in the old regime for most private employers).</li>
+      <li>Exempt items like <a href="/calculators/gratuity/">gratuity</a> within limits, <a href="/calculators/leave-encashment/">leave encashment</a> on retirement within limits, PPF interest and life insurance death benefits.</li>
+      <li>Interest on a let out property's home loan can be set against its rental income.</li>
+    </ul>
+  </section>
+
+  <section id="rebate">
+    <h2>Rebate and the zero tax limit</h2>
+    <p>Section 87A gives a rebate that wipes out tax for lower incomes.</p>
+    <ul class="dots">
+      <li><strong>New regime:</strong> rebate up to ₹60,000 when taxable income is up to ₹12 lakh. With the ₹75,000 standard deduction, a salaried person earning up to ₹12.75 lakh pays no income tax. Marginal relief applies just above the limit so tax does not jump suddenly. The rebate does not apply to income taxed at special rates, such as capital gains on equity.</li>
+      <li><strong>Old regime:</strong> rebate up to ₹12,500 when taxable income is up to ₹5 lakh.</li>
+    </ul>
+  </section>
+
+  <section id="examples">
+    <h2>Worked examples</h2>
+    <p>These examples are simplified, for a resident under 60 with only salary income, and include the 4 percent cess. They ignore surcharge and marginal relief.</p>
+    <h3>Example 1: ₹12 lakh salary, few deductions</h3>
+    <p>New regime: ₹12 lakh minus ₹75,000 gives ₹11.25 lakh taxable. Rebate applies. <strong>Tax: nil.</strong></p>
+    <p>Old regime with ₹1.5 lakh 80C and ₹25,000 80D: ₹12 lakh minus ₹50,000 minus ₹1.75 lakh gives ₹9.75 lakh. Tax is ₹12,500 plus 20 percent of ₹4.75 lakh, which is ₹95,000, so ₹1,07,500, plus cess about <strong>₹1,11,800</strong>. The new regime clearly wins.</p>
+    <h3>Example 2: ₹20 lakh salary, heavy deductions</h3>
+    <p>New regime: taxable ₹19.25 lakh. Tax is ₹20,000 + ₹40,000 + ₹60,000 + 20 percent of ₹3.25 lakh (₹65,000) = ₹1,85,000, plus cess about <strong>₹1,92,400</strong>.</p>
+    <p>Old regime with 80C ₹1.5 lakh, 80D ₹25,000, NPS ₹50,000, home loan interest ₹2 lakh and HRA exemption ₹2 lakh: total ₹6.25 lakh plus ₹50,000 standard deduction. Taxable ₹13.25 lakh. Tax is ₹12,500 + ₹1,00,000 + 30 percent of ₹3.25 lakh (₹97,500) = ₹2,10,000, plus cess about <strong>₹2,18,400</strong>. Even with ₹6.75 lakh of deductions, the new regime is cheaper here.</p>
+    <h3>Example 3: ₹30 lakh salary, heavy deductions</h3>
+    <p>New regime: taxable ₹29.25 lakh. Tax is ₹3,00,000 on the first ₹24 lakh plus 30 percent of ₹5.25 lakh (₹1,57,500) = ₹4,57,500, plus cess about <strong>₹4,75,800</strong>.</p>
+    <p>Old regime with the same ₹6.75 lakh of deductions: taxable ₹23.25 lakh. Tax is ₹1,12,500 + 30 percent of ₹13.25 lakh (₹3,97,500) = ₹5,10,000, plus cess about <strong>₹5,30,400</strong>. Still higher. Since the 2025 slab changes, the old regime wins only for people with unusually large deductions.</p>
+    <p>Run your exact case in the <a href="/calculators/income-tax/">income tax calculator</a> and check monthly TDS in the <a href="/calculators/take-home/">take home calculator</a>.</p>
+  </section>
+
+  <section id="breakeven">
+    <h2>The break even idea</h2>
+    <p>For each income level there is a total of deductions at which both regimes give the same tax. If your real deductions are above that figure, the old regime is cheaper. If below, the new regime is cheaper.</p>
+    <p>Under the FY 2025-26 slabs that break even is high. For many salaried incomes between ₹12 lakh and ₹25 lakh it is roughly ₹5 lakh to ₹8 lakh of deductions beyond the standard deduction. Most people only reach that with a large HRA claim plus home loan interest plus full 80C, 80D and NPS. Treat these as rough figures and calculate your own.</p>
+    <p>Do not take on deductions only to save tax. Buying an insurance policy you do not need to fill 80C costs more than the tax it saves. Choose investments for your goals first, then see which regime suits the result.</p>
+  </section>
+
+  <section id="switch">
+    <h2>Switching rules</h2>
+    <ul class="dots">
+      <li><strong>Salaried people and pensioners without business income</strong> can choose either regime every year when filing the return. You also tell your employer your choice at the start of the year for TDS, but the final choice is made in the return. File it by the due date to keep the option to choose the old regime.</li>
+      <li><strong>People with business or professional income</strong> can opt out of the new regime by filing Form 10-IEA, and can switch back to the new regime only once in their lifetime.</li>
+    </ul>
+    <p>If your employer deducted TDS under one regime and you choose the other in your return, the difference becomes a refund or an extra tax payment. See the <a href="/calculators/tds/">TDS calculator</a>.</p>
+  </section>
+
+  <section id="act2025">
+    <h2>The Income Tax Act, 2025</h2>
+    <p>Parliament passed a new Income Tax Act in 2025 to replace the Income Tax Act, 1961, effective from 1 April 2026. It rewrites the law in simpler language and renumbers sections. It also uses the term "tax year" in place of "previous year" and "assessment year". The government stated that the aim is simplification and that tax rates and the broad regime choice continue.</p>
+    <p>Older section names such as 80C, 80D and 87A are still widely used, including in this guide. In forms and the e-filing portal from tax year 2026-27, look for the new section numbers. Always check current rates and rules at incometax.gov.in.</p>
+  </section>
+
+  <section id="checklist">
+    <h2>A yearly checklist</h2>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li><strong>April:</strong> estimate your salary, rent, home loan interest and planned 80C, 80D and NPS amounts for the year. Compare both regimes and declare a choice to your employer.</li>
+      <li><strong>During the year:</strong> keep rent receipts, premium receipts, loan interest certificates and investment proofs, even if you plan to use the new regime. You may switch at filing time.</li>
+      <li><strong>January to March:</strong> submit proofs to your employer if you chose the old regime, or TDS in the last months may jump.</li>
+      <li><strong>June to July:</strong> download Form 16, Form 26AS and the Annual Information Statement (AIS). Check that TDS and interest income match.</li>
+      <li><strong>Before the due date:</strong> compare both regimes once more with final numbers, then file. A late return can lose the option to pick the old regime.</li>
+    </ol>
+    <p>Capital gains, rental income and interest income are taxed in either regime, so include them when you compare. FD interest is taxed at your slab rate; see <a href="/guides/fd-vs-debt-funds/">FD vs debt funds</a>.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li><strong>Assuming the old regime is always better</strong> because you have deductions.</li>
+      <li><strong>Forgetting the regime is default new.</strong> If you want the old regime, choose it in the return before the due date.</li>
+      <li><strong>Buying products only for tax.</strong> A poor investment with a tax deduction is still a poor investment.</li>
+      <li><strong>Ignoring employer NPS.</strong> It is one of the few deductions that work in the new regime. Ask whether your employer offers it. See the <a href="/calculators/nps/">NPS calculator</a>.</li>
+      <li><strong>Not rechecking each year.</strong> Your salary, rent and loans change, and so do budgets.</li>
+      <li><strong>Missing exempt income in the return.</strong> Report PPF interest and similar items in the exempt income schedule.</li>
+    </ul>
+    <p>Lower tax under the new regime means more in hand pay. Put the difference to work through your <a href="/guides/budgeting-50-30-20/">budget</a> and a <a href="/guides/sip-basics/">SIP</a>.</p>
+  </section>
+</GuidePage>

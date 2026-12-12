@@ -1,0 +1,165 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'what', label: 'What a credit score is' },
+  { id: 'bureaus', label: 'The four bureaus in India' },
+  { id: 'ranges', label: 'Score ranges and what they mean' },
+  { id: 'factors', label: 'What drives your score' },
+  { id: 'check', label: 'How to check your report for free' },
+  { id: 'build', label: 'How to build a score from scratch' },
+  { id: 'improve', label: 'How to improve a low score' },
+  { id: 'errors', label: 'Fixing errors and disputes' },
+  { id: 'myths', label: 'Common myths' },
+  { id: 'mistakes', label: 'Mistakes to avoid' },
+  { id: 'report', label: 'Reading your report' },
+  { id: 'loans', label: 'Score and loan pricing' },
+]
+---
+<GuidePage
+  slug="credit-score"
+  title="Credit score guide for India | Oriz Finance"
+  description="How credit scores work in India (CIBIL, Experian, Equifax, CRIF High Mark): score ranges, what affects your score, free annual reports, building credit, fixing errors and myths."
+  h1="Credit scores in India: how they work and how to improve yours"
+  lede="Why a three digit number decides your loan approval and interest rate, and the plain habits that keep it strong."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'Reserve Bank of India: credit information companies and consumer directions', url: 'https://www.rbi.org.in/' },
+    { label: 'TransUnion CIBIL', url: 'https://www.cibil.com/' },
+    { label: 'Experian India', url: 'https://www.experian.in/' },
+    { label: 'Equifax India', url: 'https://www.equifax.co.in/' },
+    { label: 'CRIF High Mark', url: 'https://www.crifhighmark.com/' },
+  ]}
+>
+  <section id="what">
+    <h2>What a credit score is</h2>
+    <p>A credit score is a three digit number, from 300 to 900, that summarises how reliably you have repaid loans and credit cards in the past. Banks and NBFCs check it whenever you apply for a home loan, car loan, personal loan or credit card.</p>
+    <p>A strong score does two things. It raises your chance of approval, and it often gets you a lower interest rate. On a ₹50 lakh <a href="/guides/home-loan-emi-india/">home loan</a> over 20 years, even a 0.50 percent difference in interest rate saves several lakh rupees. You can see that gap directly in the <a href="/calculators/home-loan-emi/">home loan EMI calculator</a> and check how lenders size your limit in the <a href="/calculators/eligibility-foir/">loan eligibility (FOIR) calculator</a>.</p>
+  </section>
+
+  <section id="bureaus">
+    <h2>The four bureaus in India</h2>
+    <p>India has four RBI licensed credit information companies (CICs):</p>
+    <ul class="dots">
+      <li><strong>TransUnion CIBIL</strong> — the oldest and most widely used by Indian banks. Many people say "CIBIL score" to mean any credit score.</li>
+      <li><strong>Experian India</strong></li>
+      <li><strong>Equifax India</strong></li>
+      <li><strong>CRIF High Mark</strong></li>
+    </ul>
+    <p>Lenders report your loan and card activity to all four bureaus, now on a fortnightly cycle under RBI directions. Your score can still differ slightly across bureaus because each uses its own scoring model. That is normal.</p>
+  </section>
+
+  <section id="ranges">
+    <h2>Score ranges and what they mean</h2>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Score band</th><th>Typical meaning</th></tr></thead>
+        <tbody>
+          <tr><td>750 to 900</td><td>Strong. Usually qualifies for the best interest rates and fast approvals.</td></tr>
+          <tr><td>700 to 749</td><td>Good. Most loans approved, though top rate discounts may go to 750+.</td></tr>
+          <tr><td>650 to 699</td><td>Fair. Approval possible, often at higher rates or with stricter checks.</td></tr>
+          <tr><td>Below 650</td><td>Poor. High chance of rejection for unsecured loans and cards.</td></tr>
+          <tr><td>NH or -1</td><td>No history. You have not used credit yet, or your history is too short.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each lender sets its own cut off. A score of 750 or above is a sensible target for most borrowers.</p>
+  </section>
+
+  <section id="factors">
+    <h2>What drives your score</h2>
+    <p>Bureaus do not publish their exact formulas, but five factors do almost all the work.</p>
+    <h3>1. Payment history (most important)</h3>
+    <p>Whether you pay every EMI and credit card bill on or before the due date. Even one missed payment by 30 days or more can pull a strong score down sharply and stay on your report for years. Paying only the "minimum amount due" on a credit card avoids a late mark, but it triggers very high interest (often 36 to 45 percent a year) and raises your balance.</p>
+    <h3>2. Credit utilisation</h3>
+    <p>How much of your total credit card limit you use. If your limit is ₹1 lakh and your statement balance is ₹70,000, your utilisation is 70 percent, which looks risky to lenders. Keeping utilisation below 30 percent is a widely used guideline, and under 10 to 20 percent is even better.</p>
+    <h3>3. Length of credit history</h3>
+    <p>Older accounts with clean payment records help your score. That is why closing your oldest no fee credit card can sometimes hurt your score, both by shortening your average account age and by reducing your total credit limit.</p>
+    <h3>4. Credit mix</h3>
+    <p>A mix of secured loans (like a home or car loan) and unsecured credit (like a credit card) is viewed slightly more favourably than only unsecured debt. Never take a loan you do not need just to improve your mix.</p>
+    <h3>5. Hard enquiries</h3>
+    <p>Every time you apply for a loan or card, the lender pulls your report. That is a hard enquiry. Several hard enquiries in a short period suggest credit hunger and can dip your score.</p>
+  </section>
+
+  <section id="check">
+    <h2>How to check your report for free</h2>
+    <p>Under RBI rules, every individual is entitled to <strong>one free full credit report every calendar year</strong> from each of the four bureaus. Visit the official website of CIBIL, Experian, Equifax or CRIF High Mark directly, complete PAN and OTP verification, and download your report.</p>
+    <p>Checking your own score is a <strong>soft enquiry</strong>. It has zero impact on your score. Check at least once a year, and always check two to three months before applying for a major loan so you have time to fix any mistakes.</p>
+  </section>
+
+  <section id="build">
+    <h2>How to build a score from scratch</h2>
+    <p>If your report shows NH or -1, lenders have no data on you. You can build a clean history in 6 to 12 months without paying a rupee of interest:</p>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li><strong>Get a secured credit card</strong> backed by a small fixed deposit (often ₹10,000 to ₹25,000) if you do not qualify for a regular card yet.</li>
+      <li><strong>Put one or two small regular bills on it</strong>, keeping utilisation under 20 to 30 percent.</li>
+      <li><strong>Set up auto pay for the full statement amount</strong> every month, never just the minimum due.</li>
+      <li><strong>Avoid applying for multiple cards at once.</strong> One card used well is enough to build a 750+ score.</li>
+    </ol>
+  </section>
+
+  <section id="improve">
+    <h2>How to improve a low score</h2>
+    <p>There is no overnight shortcut, and no paid "credit repair" agency can legally erase accurate late payments. Steady habits work:</p>
+    <ul class="dots">
+      <li><strong>Pay every EMI and card bill on time</strong> from today on. Recent history carries more weight than old history.</li>
+      <li><strong>Bring card balances down</strong> below 30 percent of your limit. If you spend heavily in a month, pay part of the balance before the statement date.</li>
+      <li><strong>Pause new applications</strong> for 6 to 12 months.</li>
+      <li><strong>Clear overdue accounts in full</strong> rather than "settling" them. A "settled" tag means the lender accepted less than what was owed, and it hurts your score heavily for years.</li>
+      <li><strong>Keep a buffer.</strong> An <a href="/guides/emergency-fund/">emergency fund</a> stops a bad month from causing a missed EMI.</li>
+    </ul>
+  </section>
+
+  <section id="errors">
+    <h2>Fixing errors and disputes</h2>
+    <p>Credit reports sometimes contain mistakes: a closed loan still showing as active, a wrong late payment, a duplicate account, or a loan you never took (possible identity theft).</p>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li>Raise a dispute online on the bureau's official portal with supporting documents such as a No Objection Certificate (NOC) or closure letter.</li>
+      <li>Also email the lender's grievance desk with the same proof.</li>
+      <li>Under RBI rules, the bureau and lender must resolve the complaint within 30 days. If they miss that deadline, they are liable to pay compensation of ₹100 per day of delay.</li>
+      <li>If the issue is still not resolved, escalate to the RBI Integrated Ombudsman at cms.rbi.org.in.</li>
+    </ol>
+  </section>
+
+  <section id="myths">
+    <h2>Common myths</h2>
+    <ul class="dots">
+      <li><strong>"Checking my own score lowers it."</strong> False. Only lender hard enquiries affect your score.</li>
+      <li><strong>"A high salary gives a high score."</strong> False. Income, savings and investments are not part of your credit report.</li>
+      <li><strong>"Debit cards and UPI build credit."</strong> False. They spend your own money, not borrowed credit.</li>
+      <li><strong>"Carrying a small card balance helps."</strong> False. Paying the full bill every month builds your score just as well with zero interest.</li>
+      <li><strong>"Closing a card erases its late payments."</strong> False. Payment history stays on the report for years even after closure.</li>
+    </ul>
+  </section>
+
+  <section id="mistakes">
+    <h2>Mistakes to avoid</h2>
+    <ul class="dots">
+      <li>Paying only the minimum amount due on a credit card.</li>
+      <li>Standing as a guarantor for a friend's loan without understanding that their default hits your credit report too.</li>
+      <li>Applying for five credit cards in one week to see which one approves.</li>
+      <li>Ignoring a "settled" or "written off" status when you have the money to pay the balance and convert it to "closed".</li>
+      <li>Taking a personal loan to fund lifestyle spending. Check the real cost in the <a href="/calculators/personal-loan/">personal loan calculator</a>.</li>
+    </ul>
+  </section>
+
+  <section id="report">
+    <h2>Reading your report</h2>
+    <p>The score is a summary. The report behind it is what lenders read closely. A full report usually has four parts.</p>
+    <ul class="dots">
+      <li><strong>Personal details.</strong> Name, date of birth, PAN, addresses and phone numbers. Check spellings and old addresses. Mismatches can slow loan processing.</li>
+      <li><strong>Accounts.</strong> Every loan and card, with the lender, open date, sanctioned amount or limit, current balance and status such as active, closed, settled or written off.</li>
+      <li><strong>Payment history.</strong> A month by month grid, often for 36 months. Values like 000 or STD mean paid on time. Numbers such as 030 or 060 mean days past due. SMA, SUB, DBT or LSS mean serious trouble.</li>
+      <li><strong>Enquiries.</strong> Every lender that pulled your report, the date and the purpose.</li>
+    </ul>
+    <p>Look for accounts you do not recognise, loans you closed that still show as active, and enquiries you did not make. Any of these can signal an error or identity misuse. Under RBI directions, lenders must also tell you when they report a default, and the bureau must alert you when your report is accessed.</p>
+  </section>
+
+  <section id="loans">
+    <h2>Score and loan pricing</h2>
+    <p>Many banks link home and personal loan rates to your score through risk based pricing. Borrowers with 750 or above may get the lowest published rate. Lower scores may pay 0.25 to 2 percent more, or face a lower loan amount. Home loans in India are usually floating rate loans linked to an external benchmark such as the RBI repo rate, plus a spread. Your score mainly affects that spread, which can stay fixed for the life of the loan.</p>
+    <p>That is why it pays to improve your score before a big loan, not after. Compare a few offers, and compare total cost, not only the rate. Use the <a href="/calculators/loan-comparison/">loan comparison calculator</a> and the <a href="/calculators/car-loan/">car loan calculator</a> to see the difference. Once you have a better score, you can also ask your existing lender to lower the spread, or move the loan through a balance transfer.</p>
+  </section>
+</GuidePage>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const updated = '2026-12-12'
+---
+<BaseLayout title={`Editorial policy — ${SITE_CONFIG.name}`} description={`How oriz finance writes, sources and reviews its calculators and guides.`}>
+  <header class="prose-spine page-head">
+    <p class="eyebrow"><a href="/">finance</a> / editorial policy</p>
+    <h1>Editorial policy</h1>
+    <p class="meta">Last updated: {updated}</p>
+  </header>
+  <article class="prose-spine prose">
+    <h2>Who writes the content</h2>
+    <p>Calculators and guides are written by Chirag Singhal, who builds oriz. He is not a chartered accountant, certified financial planner or SEBI-registered adviser.</p>
+    <h2>Sources</h2>
+    <p>Rates, slabs and limits come from primary sources only: the Income Tax Department, CBIC (GST), RBI, EPFO and the Ministry of Finance. Each data file records its source and date.</p>
+    <h2>Review status</h2>
+    <p>No CA or CFP has reviewed this site yet. Tax and salary pages are marked <strong>not reviewed by a professional</strong> until one does.</p>
+    <h2>Independence</h2>
+    <p>No affiliate links, sponsored rankings or lead forms. No product pays to appear here.</p>
+    <h2>Updates</h2>
+    <p>Pages show a last updated date. Rates are rechecked after each Union Budget, GST Council meeting and RBI policy change. See <a href="/methodology/">methodology</a> and <a href="/corrections/">corrections</a>.</p>
+  </article>
+</BaseLayout>

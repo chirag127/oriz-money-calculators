@@ -1,0 +1,64 @@
+---
+import GratuityCalculator from '~/components/calculators/GratuityCalculator.tsx'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { GRATUITY_DATA } from '~/lib/gratuity'
+
+const faq = [
+  [
+    'Who is eligible?',
+    'Employees with at least 5 years of continuous service, under Section 4 of the Payment of Gratuity Act 1972. Death or disablement waives the 5-year rule.',
+  ],
+  [
+    'How are part years counted?',
+    'If the employer is covered by the Act, more than 6 months in the last year counts as a full year. Otherwise only completed years count.',
+  ],
+  [
+    'Which salary is used?',
+    'Last drawn basic pay plus dearness allowance. For employers not covered by the Act, the average of the last 10 months.',
+  ],
+  [
+    'How much is tax-free?',
+    `For private employees, the least of the gratuity received, the formula amount and ₹${GRATUITY_DATA.tax_exempt_cap.toLocaleString('en-IN')} (Section 10(10)). Government employees are fully exempt.`,
+  ],
+]
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Gratuity calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+]
+---
+<BaseLayout title="Gratuity calculator — oriz finance" description="Gratuity under the Payment of Gratuity Act 1972, with tax-exempt and taxable parts." jsonLd={jsonLd}>
+  <article class="spine oriz-reading">
+    <h1>Gratuity calculator</h1>
+    <p>Rule as of {GRATUITY_DATA.as_of}{GRATUITY_DATA.seed ? ' (seed value, pending source check)' : ''}.</p>
+    <GratuityCalculator client:idle />
+    <h2>Formula</h2>
+    <p>Covered: gratuity = 15 × last basic+DA × years ÷ 26. Not covered: 15 × average basic+DA × completed years ÷ 30.</p>
+    <p>Sources: <a href="https://labour.gov.in/sites/default/files/ThePaymentofGratuityAct1972_0.pdf">Payment of Gratuity Act 1972, Section 4</a>; <a href="https://incometaxindia.gov.in/">Income-tax Act Section 10(10)</a>; <a href={GRATUITY_DATA.source_url}>{GRATUITY_DATA.source_url}</a>.</p>
+    <h2>How to use</h2>
+    <ol><li>Enter last monthly basic + DA.</li><li>Enter years and extra months of service.</li><li>Tick if your employer is covered by the Act (10+ employees).</li><li>Save scenarios to compare them below.</li></ol>
+    <h2>Worked examples</h2>
+    <ul>
+      <li>₹60,000, 20 years 7 months, covered: 21 years counted. 15 × 60,000 × 21 ÷ 26 = ₹7,26,923.</li>
+      <li>₹60,000, 20 years 11 months, not covered: 20 years. 15 × 60,000 × 20 ÷ 30 = ₹6,00,000.</li>
+    </ul>
+    <h2>FAQ</h2>
+    {faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}
+    <h2>Related tools</h2>
+    <ul><li><a href="/calculators/hra/">HRA</a></li><li><a href="/calculators/leave-encashment/">Leave encashment</a></li><li><a href="/calculators/income-tax/">Income tax</a></li><li><a href="/calculators/take-home/">Take-home salary</a></li></ul>
+  </article>
+</BaseLayout>

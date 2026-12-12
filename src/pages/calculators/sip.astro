@@ -1,0 +1,45 @@
+---
+import SIPCalculator from '~/components/calculators/SIPCalculator.tsx'
+import CalcPage from '~/layouts/CalcPage.astro'
+import { calculateSIP } from '~/lib/finmath'
+import { formatINR } from '~/lib/format'
+
+const r = calculateSIP(10000, 12, 10)
+const faqs: [string, string][] = [
+  [
+    'What is a SIP?',
+    'A systematic investment plan moves a fixed amount from your bank account into a mutual fund on a set date each month. You buy more units when prices are low and fewer when prices are high.',
+  ],
+  [
+    'Are SIP returns guaranteed?',
+    'No. Mutual fund returns depend on the market. The rate you enter here is an assumption, not a promise. Real results will differ from year to year.',
+  ],
+  [
+    'How much should I invest each month?',
+    'Start with an amount you can keep paying for the whole period, even in a bad month. Many people set it as a share of income and raise it when pay rises.',
+  ],
+  [
+    'What rate of return should I assume?',
+    'Use a cautious number. Long term equity funds have returned more in some periods and less in others. Try several rates, such as 8, 10 and 12 percent, and look at the spread.',
+  ],
+  [
+    'Does the calculator include tax and fund costs?',
+    'No. It shows the gross value. Expense ratio, exit load and capital gains tax will reduce what you finally receive.',
+  ],
+  [
+    'Is my data sent anywhere?',
+    'No. The calculation runs in your browser. Your inputs stay on your device.',
+  ],
+]
+---
+<CalcPage slug="sip" title="SIP Calculator: Monthly Investment Returns and Maturity Value" description="Free SIP calculator for India. Enter monthly amount, expected return and years to see invested amount, gains and maturity value, with formula, worked example and FAQs." h1="SIP calculator" lede="Find the future value of a monthly mutual fund SIP." asOf="Formula based, no rate table needed." reviewed="12 December 2026"
+  intro={['A SIP, or systematic investment plan, is a way to invest a fixed sum in a mutual fund every month. This calculator shows what that habit could grow to. You enter the monthly amount, the yearly return you expect and the number of years. It then shows how much you put in, how much the investment earned and the final value.', 'People use it to plan goals such as a house down payment, a child\'s education or retirement. It also helps you see how time changes the result. A small monthly amount left for a long period often ends up larger than a bigger amount invested for a short one.', 'The tool runs fully in your browser. Nothing you type is stored on a server.']}
+  how={['The calculator treats each monthly payment as invested at the start of the month. Each payment then grows at the monthly rate, which is the yearly rate divided by twelve. All payments are added together to give the maturity value.', 'The yearly table under the tool shows the amount invested, the value and the gain at the end of each year. This lets you see when growth from returns starts to exceed what you pay in.', 'Because the rate is fixed in the model, real funds will move up and down around it. Treat the result as a planning guide, not a forecast.']}
+  formulaIntro="The future value of a SIP with payments at the start of each month is:"
+  formula="FV = P × [((1 + i)^n − 1) / i] × (1 + i)"
+  formulaNotes={['P is the monthly amount. i is the monthly rate, which is the yearly rate divided by 12 and by 100. n is the number of months, which is years times 12. If the rate is zero, the value is simply P times n.']}
+  example={[`Take a monthly SIP of ₹10,000 at an assumed 12 percent a year for 10 years. The monthly rate is 1 percent and there are 120 payments. You invest ₹${formatINR(r.investedAmount)} in total.`, `Using the formula, the maturity value is ₹${formatINR(r.totalValue)}. The gain from returns is ₹${formatINR(r.wealthGained)}. The same calculation is what you see in the tool when you enter these numbers.`, 'Now change the rate to 8 percent and compare. The gap between the two results shows how sensitive long term plans are to the return you assume.']}
+  faqs={faqs} related={['step-up-sip', 'lumpsum', 'cagr', 'goal-planner']}
+  sources={[{ label: 'SEBI: investor education on mutual funds', url: 'https://investor.sebi.gov.in/' }, { label: 'AMFI: Association of Mutual Funds in India', url: 'https://www.amfiindia.com/' }]}>
+  <SIPCalculator client:idle />
+</CalcPage>

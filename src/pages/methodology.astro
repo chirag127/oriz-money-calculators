@@ -1,0 +1,25 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const updated = '2026-12-12'
+---
+<BaseLayout title={`Methodology — ${SITE_CONFIG.name}`} description={`The formulas and assumptions behind each oriz finance calculator.`}>
+  <header class="prose-spine page-head">
+    <p class="eyebrow"><a href="/">finance</a> / methodology</p>
+    <h1>Methodology</h1>
+    <p class="meta">Last updated: {updated}</p>
+  </header>
+  <article class="prose-spine prose">
+    <h2>EMI</h2>
+    <p>EMI = P x r x (1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r the monthly rate (annual rate / 12 / 100) and n the number of months. A zero rate gives P / n.</p>
+    <h2>SIP</h2>
+    <p>Future value = P x ((1 + i)^n - 1) / i x (1 + i), with i the monthly rate and n the number of monthly payments made at the start of each month. Returns are assumed constant; real returns vary.</p>
+    <h2>GST</h2>
+    <p>Adding GST: tax = amount x rate / 100. Removing GST from an inclusive price: base = amount x 100 / (100 + rate). Intra-state tax splits equally into CGST and SGST; inter-state tax is IGST.</p>
+    <h2>Rounding and testing</h2>
+    <p>Values are computed in full precision and rounded to the rupee only for display. Every formula has unit tests checked against published worked examples.</p>
+    <h2>Limits</h2>
+    <p>Results are projections from your inputs. They ignore fees, taxes and rate changes unless a page says otherwise. Not financial advice: see the <a href="/legal/disclaimer/">disclaimer</a>.</p>
+  </article>
+</BaseLayout>

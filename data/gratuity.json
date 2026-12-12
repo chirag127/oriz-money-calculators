@@ -1,0 +1,10 @@
+{
+  "source_url": "https://labour.gov.in/",
+  "curated": true,
+  "seed": true,
+  "seed_note": "SEED starting value, written by hand on 2026-12-12 without opening the source. Replace after the first Actions run or a manual check of source_url.",
+  "fetched_at": null,
+  "as_of": "2024-03-29",
+  "rule": "Payment of Gratuity Act 1972: covered = 15/26 x last drawn basic+DA x completed years (6+ months rounds up); min 5 years service",
+  "tax_exempt_cap": 2000000
+}

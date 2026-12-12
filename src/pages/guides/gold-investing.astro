@@ -1,0 +1,142 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'why', label: 'Why Indians buy gold' },
+  { id: 'role', label: 'What gold does in a portfolio' },
+  { id: 'physical', label: 'Physical gold' },
+  { id: 'etf', label: 'Gold ETFs and gold funds' },
+  { id: 'sgb', label: 'Sovereign Gold Bonds' },
+  { id: 'digital', label: 'Digital gold' },
+  { id: 'tax', label: 'Tax on gold' },
+  { id: 'table', label: 'Side by side' },
+  { id: 'howmuch', label: 'How much gold to hold' },
+  { id: 'mistakes', label: 'Common mistakes' },
+]
+---
+<GuidePage
+  slug="gold-investing"
+  title="Gold investing guide for India | Oriz Finance"
+  description="Ways to invest in gold in India compared: jewellery, coins, gold ETFs, gold mutual funds, Sovereign Gold Bonds and digital gold, with hallmarking, costs, tax rules and how much to hold."
+  h1="Investing in gold in India"
+  lede="Gold can steady a portfolio, but the form you buy it in changes the cost, safety and tax. Here is how the options compare."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'Reserve Bank of India: Sovereign Gold Bond scheme', url: 'https://www.rbi.org.in/' },
+    { label: 'Bureau of Indian Standards: hallmarking and HUID', url: 'https://www.bis.gov.in/' },
+    { label: 'SEBI: investor education portal', url: 'https://investor.sebi.gov.in/' },
+    { label: 'AMFI: Association of Mutual Funds in India', url: 'https://www.amfiindia.com/' },
+    { label: 'World Gold Council: gold market data', url: 'https://www.gold.org/' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+  ]}
+>
+  <section id="why">
+    <h2>Why Indians buy gold</h2>
+    <p>India is one of the largest consumers of gold in the world, according to the World Gold Council. Gold is part of weddings, festivals such as Akshaya Tritiya and Dhanteras, and family savings passed down through generations. For many households it is also a store of value that can be pledged quickly for a gold loan.</p>
+    <p>As an investment, gold behaves very differently from stocks or deposits. It pays no interest or dividend. Its return comes only from price change. In rupee terms, that price depends on the global gold price in US dollars, the rupee to dollar exchange rate, and Indian import duty. A weaker rupee usually makes gold more expensive in India.</p>
+  </section>
+
+  <section id="role">
+    <h2>What gold does in a portfolio</h2>
+    <p>Gold is best seen as insurance for a portfolio, not its engine.</p>
+    <ul class="dots">
+      <li><strong>Diversification.</strong> Gold often moves differently from equities. In some stock market crashes and crises it has held value or risen.</li>
+      <li><strong>Currency hedge.</strong> Because it is priced in dollars, gold in rupees tends to gain when the rupee weakens.</li>
+      <li><strong>Long periods of no gain.</strong> Gold can also fall or stay flat for years. Indian gold prices were broadly flat from about 2012 to 2018, for example.</li>
+      <li><strong>No income.</strong> Unlike a <a href="/guides/fd-vs-debt-funds/">fixed deposit</a> or equity fund, gold produces no cash flow. Over very long periods, diversified equity has generally grown more.</li>
+    </ul>
+    <p>Gold is volatile in the short term, so it is a poor home for an <a href="/guides/emergency-fund/">emergency fund</a> or money you need within a couple of years.</p>
+  </section>
+
+  <section id="physical">
+    <h2>Physical gold</h2>
+    <h3>Jewellery</h3>
+    <p>Jewellery is the most common form, and the least efficient as an investment. You pay making charges, often 8 to 25 percent of the gold value, plus GST at 3 percent on the gold and making value. When you sell or exchange, jewellers usually pay only for the gold content, sometimes with a further deduction. Buy jewellery to wear and enjoy, not to invest.</p>
+    <h3>Coins and bars</h3>
+    <p>Coins and bars have lower making charges than jewellery, but you still pay 3 percent GST and a premium over the market price. Banks sell coins but generally do not buy them back. Jewellers and refiners do buy them, at a discount.</p>
+    <h3>Hallmarking</h3>
+    <p>Since 2021, hallmarking of gold jewellery and artefacts is mandatory in most districts under Bureau of Indian Standards rules. Each hallmarked piece carries the BIS mark, the purity grade (for example 22K916 or 18K750), and a 6 digit alphanumeric HUID code. You can verify the HUID in the BIS Care app. Never buy unhallmarked jewellery.</p>
+    <h3>Storage and safety</h3>
+    <p>Physical gold must be stored safely. A bank locker costs a yearly rent, and the bank is not liable for the contents beyond limits set in RBI guidelines. Home storage carries theft risk. Consider home insurance that covers valuables.</p>
+  </section>
+
+  <section id="etf">
+    <h2>Gold ETFs and gold funds</h2>
+    <p>A <strong>gold ETF</strong> (exchange traded fund) holds physical gold of 99.5 percent purity in a vault on behalf of investors. Each unit usually represents about one gram or a fraction of a gram. ETFs are listed on the NSE and BSE and traded like shares through a demat and trading account.</p>
+    <ul class="dots">
+      <li>No making charges, no GST on purchase, no storage worries.</li>
+      <li>Expense ratios typically around 0.5 to 1 percent a year.</li>
+      <li>Brokerage and a small bid ask spread when you trade. Check that the ETF has good trading volume.</li>
+      <li>Regulated by SEBI, with the gold audited regularly.</li>
+    </ul>
+    <p>A <strong>gold fund of funds</strong> is a mutual fund that invests in a gold ETF. You do not need a demat account, and you can run a monthly <a href="/guides/sip-basics/">SIP</a> with small amounts. The total cost is slightly higher because you pay the fund's expense plus the underlying ETF's. Project a gold SIP cautiously in the <a href="/calculators/sip/">SIP calculator</a> or a lump sum in the <a href="/calculators/lumpsum/">lumpsum calculator</a>.</p>
+  </section>
+
+  <section id="sgb">
+    <h2>Sovereign Gold Bonds</h2>
+    <p>Sovereign Gold Bonds (SGBs) are government securities issued by the RBI on behalf of the Government of India, denominated in grams of gold.</p>
+    <ul class="dots">
+      <li>They pay <strong>2.5 percent a year interest</strong> on the initial investment amount, paid every six months. That interest is taxable at your slab rate.</li>
+      <li>The tenure is 8 years, with an exit option after the 5th year on interest dates.</li>
+      <li><strong>Capital gains on redemption at maturity are tax free</strong> for individuals.</li>
+      <li>No storage cost, no expense ratio, and backed by the government.</li>
+    </ul>
+    <p>The government has not issued new SGB tranches since early 2024, and there is no announced plan to resume as of this review. Existing bonds trade on the stock exchanges and can be bought through a demat account, often at a small premium or discount to the gold price. Liquidity can be thin, so check volumes. Gains on selling SGBs on the exchange before maturity are taxed as capital gains. Check the RBI site for redemption prices and any new issue.</p>
+  </section>
+
+  <section id="digital">
+    <h2>Digital gold</h2>
+    <p>Many apps and wallets sell "digital gold" in amounts as small as ₹1, backed by physical gold held by a private vault company. It is convenient, but it is <strong>not regulated by SEBI or the RBI</strong>. In 2021 SEBI told stock brokers to stop selling digital gold on their platforms, and in 2025 it again cautioned investors that such products fall outside its oversight and its investor protection framework.</p>
+    <p>You pay 3 percent GST on purchase, plus a spread between buy and sell prices that can be several percent. Some providers limit how long you can hold before you must take delivery or pay storage fees. If you want small regular purchases, a gold fund SIP gives you a regulated product without these issues.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax on gold</h2>
+    <p>Tax rules for gold changed with the Finance Act 2024. For sales on or after 23 July 2024, broadly:</p>
+    <ul class="dots">
+      <li><strong>Physical gold and digital gold:</strong> held more than 24 months, long term gain taxed at 12.5 percent without indexation. Held 24 months or less, short term gain added to income and taxed at slab rate.</li>
+      <li><strong>Gold ETFs:</strong> held more than 12 months, long term gain taxed at 12.5 percent. Held 12 months or less, slab rate.</li>
+      <li><strong>Gold mutual funds (fund of funds):</strong> for units bought on or after 1 April 2025, held more than 24 months, long term at 12.5 percent. Units bought between April 2023 and March 2025 have special rules. Check the current position.</li>
+      <li><strong>SGBs:</strong> interest taxed at slab rate. Gain on redemption at maturity exempt. Gain on sale on the exchange taxed like a listed security: over 12 months long term at 12.5 percent.</li>
+    </ul>
+    <p>The Income Tax Act, 2025 replaces the 1961 Act from 1 April 2026 with new section numbers. Rates were not intended to change, but confirm on the Income Tax Department site. See also <a href="/guides/old-vs-new-tax-regime/">old vs new tax regime basics</a>.</p>
+  </section>
+
+  <section id="table">
+    <h2>Side by side</h2>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Form</th><th>Extra cost</th><th>Regulation</th><th>Income</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>Jewellery</td><td>Making 8–25% + 3% GST</td><td>BIS hallmark</td><td>None</td><td>Wearing</td></tr>
+          <tr><td>Coins, bars</td><td>Premium + 3% GST</td><td>BIS hallmark</td><td>None</td><td>Gifting, small holdings</td></tr>
+          <tr><td>Gold ETF</td><td>~0.5–1% a year + brokerage</td><td>SEBI</td><td>None</td><td>Investors with demat</td></tr>
+          <tr><td>Gold fund</td><td>Fund + ETF expenses</td><td>SEBI</td><td>None</td><td>Monthly SIP, no demat</td></tr>
+          <tr><td>SGB (secondary market)</td><td>Premium or discount</td><td>RBI / Govt</td><td>2.5% a year</td><td>Long holding to maturity</td></tr>
+          <tr><td>Digital gold</td><td>3% GST + spread</td><td>Not SEBI or RBI</td><td>None</td><td>Generally avoid</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="howmuch">
+    <h2>How much gold to hold</h2>
+    <p>Many financial planners suggest keeping gold at about <strong>5 to 15 percent</strong> of your investment portfolio. That is enough to cushion a stock market fall without dragging down long term growth. Count gold jewellery you own as part of it only if you would truly sell it.</p>
+    <p>Rebalance once a year. If gold has risen sharply and now makes up 20 percent, trim it back and add to equity or debt. If it has fallen, top it up. This makes you buy low and sell high in a disciplined way. Track the growth of each part with the <a href="/calculators/cagr/">CAGR calculator</a>.</p>
+    <p>If you are saving for a specific purchase of jewellery, such as for a wedding in a few years, a gold fund or ETF lets you track the price until you buy. Plan the amount with the <a href="/calculators/goal-planner/">goal planner</a>.</p>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li><strong>Treating jewellery as investment</strong> and losing the making charges on resale.</li>
+      <li><strong>Buying unhallmarked gold</strong> without checking the HUID.</li>
+      <li><strong>Putting too much in gold</strong> because it rose last year.</li>
+      <li><strong>Buying digital gold</strong> on an app without knowing who holds the metal and what protection you have.</li>
+      <li><strong>Selling SGBs early at a discount</strong> when holding to maturity would be tax free.</li>
+      <li><strong>Ignoring gold loan costs.</strong> Pledging gold is useful in a crisis, but missed payments lead to auction of your gold.</li>
+    </ul>
+  </section>
+</GuidePage>

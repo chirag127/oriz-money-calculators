@@ -1,34 +1,48 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-  "files": {
-    "includes": [
-      "app/**/*.ts",
-      "app/**/*.tsx",
-      "components/**/*.ts",
-      "components/**/*.tsx",
-      "lib/**/*.ts",
-      "lib/**/*.tsx",
-      "scripts/**/*.ts",
-      "tests/**/*.ts",
-      "!components/ui"
-    ]
+  "$schema": "https://biomejs.dev/schemas/2.4.8/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "ignoreUnknown": true, "includes": ["**", "!dist", "!.astro", "!node_modules"] },
+  "css": {
+    "parser": { "cssModules": false }
   },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 110
-  },
+  "overrides": [
+    {
+      "includes": ["src/styles/**/*.css"],
+      "css": {
+        "parser": { "tailwindDirectives": true },
+        "linter": { "enabled": false },
+        "formatter": { "enabled": false }
+      }
+    },
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ],
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "semicolons": "always"
+      "jsxQuoteStyle": "double",
+      "semicolons": "asNeeded",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
     }
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "recommended": true,
+      "suspicious": { "noConsole": { "level": "warn", "options": { "allow": ["warn", "error"] } } },
+      "style": { "useImportType": "error" },
+      "correctness": { "noUnusedImports": "error" }
     }
   }
 }

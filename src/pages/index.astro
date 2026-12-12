@@ -1,0 +1,82 @@
+---
+import { Input } from '@chirag127/oriz-shell/ui/input'
+import { Label } from '@chirag127/oriz-shell/ui/label'
+import CalcSidebar from '~/components/CalcSidebar.astro'
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { CALCULATORS, LEDGERS } from '~/lib/catalogue'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `Oriz ${SITE_CONFIG.name}`,
+  url: SITE_CONFIG.origin,
+  description: SITE_CONFIG.description,
+}
+const live = CALCULATORS.filter((c) => c.live)
+const soon = CALCULATORS.filter((c) => !c.live)
+const toc = [
+  { id: 'live', label: 'Ready now' },
+  { id: 'soon', label: 'Coming soon' },
+]
+const label = (k: string) => LEDGERS.find((l) => l.key === k)?.label ?? ''
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+  <CalcSidebar toc={toc} />
+  <article class="min-w-0 flex-1">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Finance calculators for India</h1>
+    <p class="text-lg text-muted-foreground">{live.length} free calculators. They run in your browser and send no data anywhere.</p>
+  </div>
+  <div class="mt-6">
+    <Label htmlFor="calc-filter" className="sr-only">Filter calculators</Label>
+    <Input id="calc-filter" type="search" placeholder="Filter calculators, for example SIP or tax" className="h-11" />
+  </div>
+  <h2 id="live" class="mt-6 scroll-mt-4 text-xl font-semibold">Ready now</h2>
+  <ul id="calc-grid" class="calc-list mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+    {live.map((c) => (
+      <li data-q={`${c.name} ${c.brief} ${label(c.ledger)}`.toLowerCase()}>
+        <a href={`/calculators/${c.slug}/`} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
+          <p class="text-sm text-muted-foreground">{label(c.ledger)}</p>
+          <h2 class="mt-1 text-lg font-semibold">{c.name}</h2>
+          <p class="mt-1 text-sm text-muted-foreground">{c.brief}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {soon.length > 0 && (<section id="soon" class="mt-10 scroll-mt-4">
+  <h2 class="text-xl font-semibold text-muted-foreground">Coming soon</h2>
+  <ul class="calc-list mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
+    {soon.map((c) => (
+      <li data-q={`${c.name} ${c.brief} ${label(c.ledger)}`.toLowerCase()}>
+        <a href={`/calculators/${c.slug}/`} class="block h-full rounded-lg border bg-muted/40 p-4 opacity-75 hover:opacity-100">
+          <p class="text-sm text-muted-foreground">{label(c.ledger)} (coming soon)</p>
+          <h2 class="mt-1 text-lg font-semibold">{c.name}</h2>
+          <p class="mt-1 text-sm text-muted-foreground">{c.brief}</p>
+        </a>
+      </li>
+    ))}
+  </ul></section>)}
+  <p id="calc-empty" hidden class="mt-6 text-muted-foreground">No calculators match.</p>
+  <p class="mt-10 text-sm text-muted-foreground">Results are estimates, not investment advice. <a class="underline" href="/legal/disclaimer/">Read the disclaimer</a>.</p>
+  </article>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('calc-filter') as HTMLInputElement
+  const items = [...document.querySelectorAll<HTMLElement>('.calc-list li')]
+  const empty = document.getElementById('calc-empty') as HTMLElement
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+    let shown = 0
+    for (const li of items) {
+      const ok = words.every((w) => (li.dataset.q ?? '').includes(w))
+      li.hidden = !ok
+      if (ok) shown++
+    }
+    empty.hidden = shown > 0
+  })
+</script>

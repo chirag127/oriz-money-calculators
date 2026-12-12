@@ -1,0 +1,21 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const updated = '2026-12-12'
+---
+<BaseLayout title={`Corrections — ${SITE_CONFIG.name}`} description={`How to report an error on oriz finance and how fixes are logged.`}>
+  <header class="prose-spine page-head">
+    <p class="eyebrow"><a href="/">finance</a> / corrections</p>
+    <h1>Corrections</h1>
+    <p class="meta">Last updated: {updated}</p>
+  </header>
+  <article class="prose-spine prose">
+    <h2>Report an error</h2>
+    <p>If a result, rate or formula looks wrong, use the <a href="/contact/">contact form</a>. Include the page, your inputs and the result you expected.</p>
+    <h2>What happens next</h2>
+    <p>Reports are checked against the primary source. Confirmed errors are fixed, a test is added, and the fix is listed below with its date.</p>
+    <h2>Corrections log</h2>
+    <p>No corrections yet.</p>
+  </article>
+</BaseLayout>

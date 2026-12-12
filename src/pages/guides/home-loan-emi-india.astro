@@ -1,0 +1,190 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+import { calculateEMIFull } from '~/lib/finmath'
+import { formatINR } from '~/lib/format'
+import rbi from '../../../data/rbi-rates.json'
+
+const P = 3000000
+const base = calculateEMIFull(P, 8.5, 20)
+const rates = [8, 8.5, 9, 9.5].map((rate) => ({ rate, r: calculateEMIFull(P, rate, 20) }))
+const tenures = [10, 15, 20, 25, 30].map((y) => ({ y, r: calculateEMIFull(P, 8.5, y) }))
+const m1 = base.amortization[0]
+const yearSums = [1, 5, 10, 15, 20].map((y) => {
+  const rows = base.amortization.slice((y - 1) * 12, y * 12)
+  return {
+    y,
+    principal: rows.reduce((s, x) => s + x.principal, 0),
+    interest: rows.reduce((s, x) => s + x.interest, 0),
+    closing: rows[rows.length - 1].closing,
+  }
+})
+const toc = [
+  { id: 'what', label: 'What an EMI is' },
+  { id: 'formula', label: 'The EMI formula' },
+  { id: 'example', label: 'Worked example' },
+  { id: 'split', label: 'Interest and principal split' },
+  { id: 'rate', label: 'How the rate changes EMI' },
+  { id: 'tenure', label: 'How tenure changes cost' },
+  { id: 'floating', label: 'Floating rates and the repo rate' },
+  { id: 'prepay', label: 'Prepayment' },
+  { id: 'costs', label: 'Costs the EMI leaves out' },
+  { id: 'tax', label: 'Tax points to check' },
+  { id: 'checklist', label: 'Checklist' },
+  { id: 'sources', label: 'Sources' },
+]
+---
+<GuidePage
+  slug="home-loan-emi-india"
+  title="How a home loan EMI works in India | Oriz Finance"
+  description="A plain guide to home loan EMIs in India: the formula, a worked example, the interest and principal split, floating rates, tenure, prepayment and hidden costs."
+  h1="How a home loan EMI works in India"
+  lede="What your monthly instalment pays for, why the early years feel slow, and which levers actually cut the total cost."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'Reserve Bank of India: current policy rates', url: rbi.source_url },
+    { label: 'RBI: Sachet portal for borrower awareness and complaints', url: 'https://sachet.rbi.org.in/' },
+    { label: 'RBI: Complaint Management System (Ombudsman)', url: 'https://cms.rbi.org.in/' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+    { label: 'National Housing Bank', url: 'https://nhb.org.in/' },
+  ]}
+>
+  <section id="what">
+    <h2>What an EMI is</h2>
+    <p>EMI stands for equated monthly instalment. It is the fixed sum you pay your bank or housing finance company every month until the loan is closed. "Equated" means each payment is the same size, even though what it pays for changes every month.</p>
+    <p>Each EMI has two parts. One part is interest on the money you still owe. The other part repays the loan itself, which is called the principal. When you start, you owe the most, so interest takes most of the payment. As the balance falls, the interest part shrinks and the principal part grows. The total stays the same.</p>
+    <p>This is why a home loan can feel slow at the start. After several years of payments, the outstanding balance may still look large. Nothing is wrong. That is how a reducing balance loan with a fixed instalment works.</p>
+    <p>You can try every number in this guide in the <a href="/calculators/home-loan-emi/">home loan EMI calculator</a>. It shows the full month by month schedule.</p>
+  </section>
+
+  <section id="formula">
+    <h2>The EMI formula</h2>
+    <p>Banks in India use the standard annuity formula for reducing balance loans:</p>
+    <pre class="card whitespace-pre-wrap break-words">EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)</pre>
+    <ul class="dots">
+      <li><strong>P</strong> is the loan amount, the principal.</li>
+      <li><strong>r</strong> is the monthly interest rate. Divide the yearly rate by 12 and by 100. For 8.5 percent a year, r is 8.5 / 12 / 100, about 0.00708.</li>
+      <li><strong>n</strong> is the number of monthly payments. A 20 year loan has 240.</li>
+    </ul>
+    <p>The formula finds the one fixed payment that brings the balance to exactly zero after n months, given the rate. Interest for any month is the opening balance times r. Whatever is left of the EMI after interest reduces the balance.</p>
+    <p>Real loans can differ by a few rupees. Lenders round, they may count interest on actual days, and the first EMI is often adjusted for the days between disbursement and the EMI date. Some lenders also charge "pre-EMI" interest while a property under construction is disbursed in stages. The formula is still the right way to understand the loan.</p>
+  </section>
+
+  <section id="example">
+    <h2>Worked example</h2>
+    <p>Take a loan of {formatINR(P)} at 8.5 percent a year for 20 years. The rate is only an example, not a quote from any lender.</p>
+    <div class="card">
+      <table>
+        <tbody>
+          <tr><td>Monthly EMI</td><td>{formatINR(base.emi)}</td></tr>
+          <tr><td>Number of EMIs</td><td>240</td></tr>
+          <tr><td>Total interest</td><td>{formatINR(base.totalInterest)}</td></tr>
+          <tr><td>Total paid</td><td>{formatINR(base.totalPayment)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Over 20 years you pay back the {formatINR(P)} you borrowed plus {formatINR(base.totalInterest)} in interest. The interest is more than the loan itself. That surprises many first time borrowers, and it is the main reason tenure and prepayment matter so much.</p>
+    <p>Now look at the first month. The opening balance is {formatINR(m1.opening)}. Interest for that month is {formatINR(m1.interest)}. So only {formatINR(m1.principal)} of the first EMI reduces your loan.</p>
+  </section>
+
+  <section id="split">
+    <h2>Interest and principal split over time</h2>
+    <p>The table shows how much of a year's EMIs went to principal and to interest, for the same example.</p>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance at year end</th></tr></thead>
+        <tbody>
+          {yearSums.map((s) => (<tr><td>Year {s.y}</td><td>{formatINR(s.principal)}</td><td>{formatINR(s.interest)}</td><td>{formatINR(s.closing)}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p>In year 1 most of what you pay is interest. By the last few years the split has flipped and most of each EMI clears principal. The crossover, where principal first beats interest, comes well past the halfway point of a 20 year loan at this rate.</p>
+    <p>Two lessons follow. First, a prepayment made early saves far more interest than the same sum paid late, because it removes balance that would have earned interest for many years. Second, if you sell the house or refinance in the first few years, expect the outstanding balance to be close to the original loan.</p>
+  </section>
+
+  <section id="rate">
+    <h2>How the interest rate changes the EMI</h2>
+    <p>Small rate changes have a large effect on a long loan. Same {formatINR(P)} loan, same 20 years:</p>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Rate</th><th>EMI</th><th>Total interest</th></tr></thead>
+        <tbody>{rates.map((x) => (<tr><td>{x.rate}%</td><td>{formatINR(x.r.emi)}</td><td>{formatINR(x.r.totalInterest)}</td></tr>))}</tbody>
+      </table>
+    </div>
+    <p>Each half percent adds roughly a thousand rupees a month here and several lakh rupees over the loan. This is why comparing the rate, the spread and the reset terms between lenders is worth an afternoon of your time. It is also why a balance transfer to a cheaper lender can pay off, once you subtract its fees.</p>
+  </section>
+
+  <section id="tenure">
+    <h2>How tenure changes the total cost</h2>
+    <p>A longer tenure lowers the EMI but raises the total interest. Same {formatINR(P)} at 8.5 percent:</p>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>Tenure</th><th>EMI</th><th>Total interest</th></tr></thead>
+        <tbody>{tenures.map((x) => (<tr><td>{x.y} years</td><td>{formatINR(x.r.emi)}</td><td>{formatINR(x.r.totalInterest)}</td></tr>))}</tbody>
+      </table>
+    </div>
+    <p>Going from 20 to 30 years cuts the EMI only modestly but adds a large amount of interest. Going from 20 to 15 years raises the EMI and saves a lot. A sensible rule is to pick the shortest tenure whose EMI you can pay comfortably, with room left for an emergency fund, insurance and other goals.</p>
+    <p>Lenders also check affordability. They look at your fixed obligations as a share of income, often called FOIR, and at your age at the end of the loan. Many lenders cap tenure so the loan ends around retirement age. These limits vary by lender.</p>
+  </section>
+
+  <section id="floating">
+    <h2>Floating rates and the RBI repo rate</h2>
+    <p>Most home loans in India are floating rate loans. For new floating rate retail loans from banks, RBI rules require the rate to be linked to an external benchmark. Most banks use the RBI policy repo rate. Your rate is then the benchmark plus a spread that the bank sets when you borrow.</p>
+    <p>The policy repo rate was {rbi.rates.policy_repo_rate} percent as of {rbi.as_of}, per the RBI site. When the RBI changes it, banks reset linked loans on their reset schedule. Housing finance companies often use their own reference rate instead, which can move differently.</p>
+    <h3>What happens when the rate rises</h3>
+    <p>Many lenders first keep the EMI the same and stretch the tenure. That is painless at first but can add years and a lot of interest. You can usually ask to raise the EMI instead and keep the end date. RBI guidance asks lenders to tell borrowers about resets and give them options, such as a higher EMI, a longer tenure or a mix. Read every reset letter and ask which option has been applied.</p>
+    <h3>What happens when the rate falls</h3>
+    <p>The reverse happens. If you keep paying the old EMI, the loan closes earlier. Check your statement after any cut to make sure the new rate was applied.</p>
+    <h3>Fixed rates</h3>
+    <p>Some lenders offer fixed rates, often only for the first few years, and usually a little higher than floating rates. They give certainty but can cost more if rates fall. Read the fine print on when a "fixed" rate converts to floating.</p>
+  </section>
+
+  <section id="prepay">
+    <h2>Prepayment: the strongest lever you control</h2>
+    <p>A prepayment is any extra sum you pay on top of the EMI. It goes straight to principal. Less principal means less interest every month after that.</p>
+    <p>For floating rate loans taken by individuals for non-business use, RBI has told banks and NBFCs not to charge prepayment or foreclosure penalties. Fixed rate loans may still carry a charge. Confirm the terms in your sanction letter.</p>
+    <p>After a prepayment you can usually choose to cut the tenure and keep the EMI, or cut the EMI and keep the tenure. Cutting tenure saves more interest. Cutting the EMI gives more monthly breathing room. Both are valid, depending on how secure your income is.</p>
+    <ul class="dots">
+      <li>Prepay early in the loan where you can. That is when it saves the most.</li>
+      <li>Keep an emergency fund first. Money paid into a loan is hard to take back out.</li>
+      <li>Compare against your other uses of money. Clearing a loan at 8.5 percent is a guaranteed 8.5 percent saving before tax effects.</li>
+      <li>Ask for a written statement after each prepayment showing the new balance and tenure.</li>
+    </ul>
+    <p>Many borrowers also raise the EMI by a small amount each year as income grows. Even a modest annual step up can cut years off a 20 year loan. Use the <a href="/calculators/home-loan-emi/">EMI calculator</a> to see the schedule, then test a lower tenure to see the effect of paying more.</p>
+  </section>
+
+  <section id="costs">
+    <h2>Costs the EMI leaves out</h2>
+    <p>The EMI covers interest and principal only. The full cost of buying a home with a loan also includes:</p>
+    <ul class="dots">
+      <li><strong>Down payment.</strong> Lenders fund only part of the property value. The rest is yours. RBI sets maximum loan to value ratios, which are lower for bigger loans.</li>
+      <li><strong>Processing and legal fees.</strong> Usually a percentage of the loan or a flat fee, plus GST.</li>
+      <li><strong>Stamp duty and registration.</strong> Set by each state. Lenders generally do not fund these.</li>
+      <li><strong>Insurance.</strong> Property insurance is common. Loan protection cover is often offered but is not always compulsory. Ask before you sign.</li>
+      <li><strong>Pre-EMI interest.</strong> On under-construction property, you may pay interest on disbursed amounts before full EMIs begin.</li>
+    </ul>
+    <p>Ask each lender for a key fact statement listing every charge. Compare the full cost, not just the headline rate.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax points to check</h2>
+    <p class="card"><strong>Not reviewed by a tax professional.</strong> This section is a short pointer only. Tax rules change and depend on the regime you choose. Check the Income Tax Department site or a chartered accountant.</p>
+    <p>Under the old tax regime, interest on a loan for a self-occupied home and principal repayment have historically been eligible for deductions under separate sections, within limits. Under the new regime most of these deductions are not available for a self-occupied home. If the home is let out, interest rules differ again. Work out both regimes before you count on a tax benefit, and use the <a href="/calculators/income-tax/">income tax calculator</a> for a rough comparison.</p>
+  </section>
+
+  <section id="checklist">
+    <h2>A short borrower checklist</h2>
+    <ol class="steps">
+      <li>Work out an EMI you can pay comfortably, then pick the shortest tenure that fits it.</li>
+      <li>Compare at least three lenders on rate, spread, benchmark, reset dates and all fees.</li>
+      <li>Ask whether the rate is floating or fixed, and for how long.</li>
+      <li>Read the sanction letter and key fact statement before signing.</li>
+      <li>Keep an emergency fund of several months of EMIs and expenses.</li>
+      <li>After each rate change, check whether your EMI or tenure moved.</li>
+      <li>Prepay early when you have spare money, and choose tenure reduction if you can.</li>
+      <li>If a lender does not answer a complaint, escalate to the RBI Ombudsman through the RBI complaint system.</li>
+    </ol>
+    <p>Ready to try your own numbers? Open the <a href="/calculators/home-loan-emi/">home loan EMI calculator</a>. If you are weighing a home loan against investing, the <a href="/calculators/sip/">SIP calculator</a> and the <a href="/guides/sip-basics/">SIP basics guide</a> cover the other side.</p>
+  </section>
+</GuidePage>

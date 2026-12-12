@@ -1,0 +1,139 @@
+---
+import GuidePage from '~/layouts/GuidePage.astro'
+
+const toc = [
+  { id: 'why', label: 'Why health insurance matters' },
+  { id: 'types', label: 'Types of health policies' },
+  { id: 'cover', label: 'How much cover to buy' },
+  { id: 'features', label: 'Policy features that matter most' },
+  { id: 'waiting', label: 'Waiting periods and exclusions' },
+  { id: 'cashless', label: 'Cashless vs reimbursement claims' },
+  { id: 'parents', label: 'Buying for parents and seniors' },
+  { id: 'tax', label: 'Tax benefits' },
+  { id: 'compare', label: 'How to choose a policy' },
+  { id: 'mistakes', label: 'Common mistakes' },
+]
+---
+<GuidePage
+  slug="health-insurance"
+  title="Health insurance guide for India | Oriz Finance"
+  description="A practical guide to health insurance in India: family floater vs individual, cover size, room rent limits, co pay, waiting periods, super top ups, cashless claims and Section 80D."
+  h1="Health insurance in India: what to check before you buy"
+  lede="Medical costs in India rise faster than general inflation. Here is how to pick a policy that actually pays when you are in hospital."
+  published="2026-12-12"
+  reviewed="2026-12-12"
+  toc={toc}
+  sources={[
+    { label: 'IRDAI: health insurance regulations and policyholder handbook', url: 'https://irdai.gov.in/' },
+    { label: 'IRDAI Bima Bharosa: grievance portal', url: 'https://bimabharosa.irdai.gov.in/' },
+    { label: 'Council for Insurance Ombudsmen (CIO)', url: 'https://www.cioins.co.in/' },
+    { label: 'National Health Authority: Ayushman Bharat PM-JAY', url: 'https://nha.gov.in/' },
+    { label: 'Income Tax Department, Government of India', url: 'https://www.incometax.gov.in/' },
+  ]}
+>
+  <section id="why">
+    <h2>Why health insurance matters</h2>
+    <p>A single stay in a private hospital in an Indian city for a surgery, cardiac procedure or ICU care can easily cost ₹3 lakh to ₹10 lakh or more. Medical inflation in India has run well above general consumer inflation for years. Without health insurance, one serious illness can wipe out years of savings or force you into high interest debt.</p>
+    <p>Employer group health cover is helpful, because it usually covers pre existing illnesses from day one and costs you nothing. However, it is not enough on its own. The cover is often ₹3 lakh to ₹5 lakh, it may have room rent caps or co pays, and it ends the day you change jobs, take a break, or retire. Buying a personal policy while you are young and healthy locks in insurability before health issues appear.</p>
+    <p>Health insurance works alongside your <a href="/guides/emergency-fund/">emergency fund</a>. The policy handles the large hospital bill; the emergency fund covers deductibles, non payable items and outpatient costs.</p>
+  </section>
+
+  <section id="types">
+    <h2>Types of health policies</h2>
+    <ul class="dots">
+      <li><strong>Individual policy.</strong> Each person has their own separate sum insured. Best for single adults, older parents, or anyone with a chronic condition.</li>
+      <li><strong>Family floater.</strong> One shared sum insured covers you, your spouse and dependent children. It is cheaper than buying separate policies for a young family because it is unlikely everyone will be hospitalised in the same year.</li>
+      <li><strong>Super top up.</strong> A low cost policy that kicks in only after your total medical bills in a policy year cross a chosen deductible, say ₹5 lakh. For example, a ₹5 lakh base policy plus a ₹20 lakh super top up with a ₹5 lakh deductible gives ₹25 lakh of total cover for much less than a ₹25 lakh base policy. Do not confuse this with a plain "top up", which applies the deductible to each single hospitalisation rather than the whole year.</li>
+      <li><strong>Critical illness plan.</strong> Pays a fixed lump sum on diagnosis of listed serious illnesses, which can replace lost income during recovery. It complements, rather than replaces, a hospitalisation policy.</li>
+    </ul>
+  </section>
+
+  <section id="cover">
+    <h2>How much cover to buy</h2>
+    <p>The right sum insured depends on your city, family size and age.</p>
+    <ul class="dots">
+      <li><strong>Metro and tier 1 cities:</strong> at least ₹10 lakh for an individual or ₹15 lakh to ₹20 lakh for a young family floater.</li>
+      <li><strong>Tier 2 and tier 3 cities:</strong> ₹5 lakh to ₹10 lakh as a base, ideally paired with a super top up.</li>
+      <li><strong>Parents aged 60+:</strong> ₹10 lakh each if affordable, or a ₹5 lakh base plus a ₹10 lakh to ₹15 lakh super top up.</li>
+    </ul>
+    <p>Review your cover every few years. A ₹5 lakh policy that felt generous ten years ago does not stretch nearly as far today. Factor the yearly premium into your essential spending in the <a href="/guides/budgeting-50-30-20/">50-30-20 budget</a>.</p>
+  </section>
+
+  <section id="features">
+    <h2>Policy features that matter most</h2>
+    <p>Two policies with the same ₹10 lakh sum insured can behave very differently at claim time. Check these clauses before you look at the price.</p>
+    <h3>1. Room rent limit</h3>
+    <p>This is the single most important trap in Indian health insurance. If your policy caps room rent at 1 percent of sum insured (₹5,000 a day on a ₹5 lakh policy) and you choose a ₹10,000 room, you do not just pay the extra ₹5,000. Most insurers apply <strong>proportionate deduction</strong>: because the room was twice the limit, they cut almost every other bill item (doctor fees, surgery charges, diagnostics) by half. Always look for a policy with <strong>no room rent limit</strong>, or at least "single private AC room" with no sub limit.</p>
+    <h3>2. Disease wise sub limits</h3>
+    <p>Some policies cap how much they will pay for specific treatments such as cataract, knee replacement or maternity. Fewer sub limits mean fewer surprises.</p>
+    <h3>3. Co payment</h3>
+    <p>A co pay means you pay a fixed percentage of every claim, say 10 or 20 percent, out of your own pocket. Avoid mandatory co pay for young and healthy buyers. For senior citizens, a small co pay may be unavoidable to keep premiums manageable.</p>
+    <h3>4. Pre and post hospitalisation</h3>
+    <p>Tests before admission and follow up medicines after discharge add up. Look for at least 30 to 60 days of pre hospitalisation and 60 to 180 days of post hospitalisation cover.</p>
+    <h3>5. Day care procedures</h3>
+    <p>Many modern treatments, such as cataract surgery, dialysis or chemotherapy, take less than 24 hours. Make sure the policy covers all day care procedures, not just a short list.</p>
+    <h3>6. Restoration benefit and no claim bonus</h3>
+    <p>Restoration refills your sum insured if it is used up during the year; check whether it works for the same illness and same person or only for a different one. No claim bonus (NCB) increases your cover for every claim free year, often up to 50 or 100 percent.</p>
+    <h3>7. Consumables</h3>
+    <p>Gloves, PPE kits, syringes and similar items can be 5 to 15 percent of a hospital bill and are normally excluded. A consumables add on covers them and is often worth the small extra cost.</p>
+  </section>
+
+  <section id="waiting">
+    <h2>Waiting periods and exclusions</h2>
+    <p>Health policies do not cover everything from day one.</p>
+    <ul class="dots">
+      <li><strong>Initial waiting period:</strong> usually 30 days for all illnesses except accidents.</li>
+      <li><strong>Specific diseases:</strong> typically 24 months for listed slow developing conditions such as hernia, piles, sinusitis, cataract or joint replacement.</li>
+      <li><strong>Pre existing diseases (PED):</strong> conditions diagnosed or treated before you bought the policy. Under IRDAI rules, the maximum PED waiting period is 36 months (3 years). Always disclose every existing condition honestly.</li>
+      <li><strong>Permanent exclusions:</strong> cosmetic surgery, self inflicted injury, war, and experimental treatments are generally excluded.</li>
+    </ul>
+    <p>After five continuous years of holding a policy without fraud, IRDAI's moratorium rule restricts insurers from rejecting claims on the ground of non disclosure of pre existing conditions. Even so, full honesty at the time of purchase is always the safest path.</p>
+  </section>
+
+  <section id="cashless">
+    <h2>Cashless vs reimbursement claims</h2>
+    <p>In a <strong>cashless claim</strong>, you go to a hospital in the insurer's network, show your health card and ID, and the hospital sends a pre authorisation request to the insurer or its third party administrator (TPA). The insurer settles the approved bill directly with the hospital. You pay only for non covered items and any co pay or deductible.</p>
+    <p>In a <strong>reimbursement claim</strong>, you pay the hospital yourself and submit the original bills, discharge summary and prescriptions to the insurer afterwards. Keep every original paper and diagnostic report.</p>
+    <p>Before buying, check the insurer's network hospital list in your city and near your parents' home. Also check whether the insurer handles claims in house or through an external TPA; in house claim teams are often faster.</p>
+  </section>
+
+  <section id="parents">
+    <h2>Buying for parents and seniors</h2>
+    <p>Never add senior citizen parents to your own family floater. Floater premiums are priced on the age of the oldest member, so adding a 65 year old parent can double or triple the premium for the whole family, and one claim by a parent can exhaust the cover for your spouse and children. Buy a separate policy for your parents.</p>
+    <p>If your parents already have diabetes, hypertension or heart disease, compare several insurers on PED waiting periods, co pay and room rent caps. If a base policy is very expensive, combine a smaller base policy with a super top up. Also check whether your parents are eligible for Ayushman Bharat PM-JAY senior citizen cover (for citizens aged 70 and above) as an additional layer.</p>
+  </section>
+
+  <section id="tax">
+    <h2>Tax benefits</h2>
+    <p>Under the old tax regime, health insurance premiums qualify for a deduction under Section 80D:</p>
+    <ul class="dots">
+      <li>Up to ₹25,000 a year for self, spouse and dependent children (₹50,000 if you are 60 or above).</li>
+      <li>An additional ₹25,000 a year for parents under 60, or ₹50,000 if either parent is 60 or above.</li>
+      <li>Preventive health check ups up to ₹5,000 are included within these limits.</li>
+    </ul>
+    <p>Under the new tax regime, Section 80D deductions are not available. Do not buy health insurance just for tax; buy it for protection. Compare regimes in <a href="/guides/old-vs-new-tax-regime/">old vs new tax regime basics</a> and the <a href="/calculators/income-tax/">income tax calculator</a>.</p>
+  </section>
+
+  <section id="compare">
+    <h2>How to choose a policy</h2>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li>Decide your cover size and whether you will pair a base plan with a super top up.</li>
+      <li>Shortlist three to five plans with no room rent limit, no disease sub limits and no mandatory co pay.</li>
+      <li>Check each insurer's incurred claim ratio (ICR), claim settlement record and complaint ratio in the IRDAI Annual Report. An ICR between roughly 60 and 85 percent is generally healthy: too low can mean stingy payouts, too high can signal pricing stress.</li>
+      <li>Verify that good hospitals near your home are in the cashless network.</li>
+      <li>Read the policy wording, disclose your full health history, and use the 30 day free look period to verify every detail on the issued policy.</li>
+    </ol>
+  </section>
+
+  <section id="mistakes">
+    <h2>Common mistakes</h2>
+    <ul class="dots">
+      <li>Relying solely on employer group health insurance.</li>
+      <li>Ignoring room rent caps and getting hit by proportionate deductions.</li>
+      <li>Putting elderly parents on the same floater as a young family.</li>
+      <li>Hiding pre existing conditions like high blood pressure or thyroid issues.</li>
+      <li>Waiting until age 45 or after a diagnosis to buy a personal policy.</li>
+      <li>Choosing a plain top up when you meant to buy a super top up.</li>
+    </ul>
+  </section>
+</GuidePage>

@@ -1,14 +1,43 @@
+# oriz-finance — Astro on Cloudflare Pages.
+
+# Dependencies
 node_modules/
-.next/
-out/
+
+# Build output
+dist/
+
+# Astro
+.astro/
+
+# Cloudflare Wrangler
 .wrangler/
-*.log
-.DS_Store
+
+# Local env
 .env
-.env.*
-!.env.example
-test-results/
+.env.local
+.env.*.local
+.env.example.lock
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# TypeScript caches
+*.tsbuildinfo
+
+# env (synced via sops + age)
+.sops-age-key.txt
+
+# Test output
 playwright-report/
-next-env.d.ts
-tsconfig.tsbuildinfo
+test-results/
 .playwright-cli/

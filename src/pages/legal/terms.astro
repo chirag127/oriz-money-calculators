@@ -1,0 +1,68 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+const updated = '2026-06-19'
+---
+
+<BaseLayout
+  title={`Terms of use — ${SITE_CONFIG.name}`}
+  description={`The rules for using ${SITE_CONFIG.origin}.`}
+>
+  <header class="prose-spine page-head">
+    <p class="eyebrow">
+      <a href="/">finance</a> / <a href="/legal/">legal</a> / terms
+    </p>
+    <h1>Terms of use</h1>
+    <p class="meta">Last updated: {updated}</p>
+  </header>
+
+  <article class="prose-spine prose">
+    <p>
+      By using {SITE_CONFIG.origin} or any other <code>*.oriz.in</code> site,
+      you agree to these terms. They are short on purpose.
+    </p>
+
+    <h2>Use the sites lawfully</h2>
+    <p>
+      Don't try to break the sites, scrape them at abusive rates, or use them
+      to harass others. Account takeover, copyright infringement, and any
+      activity prohibited under Indian law are forbidden.
+    </p>
+
+    <h2>Calculators are provided as-is</h2>
+    <p>
+      The calculators and reference data on {SITE_CONFIG.name} are provided
+      for information and convenience only. They are not investment, tax, or
+      insurance advice. Verify any output before acting on it. See the full
+      <a href="/legal/disclaimer/">disclaimer</a>, including the SEBI section.
+    </p>
+
+    <h2>Your content</h2>
+    <p>
+      Calculator inputs you type stay on your device. Anything you save
+      (scenarios, bookmarks) under a signed-in account stays yours; you grant
+      oriz a limited licence to store and serve that content back to you.
+    </p>
+
+    <h2>Termination</h2>
+    <p>
+      You can delete your account at any time from the
+      <a href="/account/">account page</a>. We can suspend accounts engaged in
+      abuse without notice.
+    </p>
+
+    <h2>Limitation of liability</h2>
+    <p>
+      To the maximum extent permitted by law, oriz and its operator are not
+      liable for any indirect or consequential damages, including financial
+      losses, arising from use of the sites or reliance on calculator outputs.
+    </p>
+
+    <h2>Governing law</h2>
+    <p>
+      These terms are governed by the laws of India. Disputes will be settled
+      in the courts of Bhubaneswar, Odisha.
+    </p>
+  </article>
+</BaseLayout>

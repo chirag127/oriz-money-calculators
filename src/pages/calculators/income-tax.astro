@@ -1,0 +1,48 @@
+---
+import IncomeTaxCalculator from '~/components/calculators/IncomeTaxCalculator.tsx'
+import CalcPage from '~/layouts/CalcPage.astro'
+import { formatINR } from '~/lib/format'
+import { compareRegimes, TAX_DATA } from '~/lib/incomeTax'
+
+const c = compareRegimes(1500000, 150000)
+const c2 = compareRegimes(1275000, 0)
+const sl = (s: typeof TAX_DATA.new_regime.slabs) =>
+  s.map(([lo, hi, r]) => `${lo / 1e5} to ${hi ? hi / 1e5 : 'above'} lakh at ${r}%`).join('; ')
+const faqs: [string, string][] = [
+  [
+    'Which regime is the default?',
+    'The new regime under Section 115BAC is the default. Salaried people can choose the old regime when they file.',
+  ],
+  [
+    'What is the Section 87A rebate?',
+    `It cuts your tax to nil if taxable income is within the limit. In the new regime the limit is ₹${formatINR(TAX_DATA.new_regime.rebate_87a.income_limit)} and the maximum rebate is ₹${formatINR(TAX_DATA.new_regime.rebate_87a.max)}.`,
+  ],
+  [
+    'What is marginal relief?',
+    'Just above the rebate limit, your tax after rebate cannot exceed the income above that limit. This stops a small rise in income from causing a large jump in tax.',
+  ],
+  [
+    'Is the standard deduction included?',
+    `Yes. It is ₹${formatINR(TAX_DATA.new_regime.standard_deduction)} in the new regime and ₹${formatINR(TAX_DATA.old_regime.standard_deduction)} in the old regime.`,
+  ],
+  [
+    'Is surcharge included?',
+    'No. Surcharge applies at higher incomes, above 50 lakh, and is not modelled here.',
+  ],
+  [
+    'Which regime should I choose?',
+    'Enter your gross pay and your old regime deductions. The tool shows both totals and which is lower. Choose the lower one, and check it again each year.',
+  ],
+]
+---
+<CalcPage slug="income-tax" title="Income Tax Calculator: New vs Old Regime Tax Comparison" description={`Free income tax calculator for India, FY ${TAX_DATA.fy}. Compare new and old regime tax with standard deduction, 87A rebate, marginal relief and cess, plus formula and FAQs.`} h1="Income tax calculator" lede="Compare tax under the new and old regimes for a salaried person." asOf={`FY ${TAX_DATA.fy}, rates as of ${TAX_DATA.as_of}${TAX_DATA.seed ? ' (seed value, pending source check)' : ''}.`} reviewed="12 December 2026"
+  intro={['This calculator estimates your income tax under both the new and old regimes in India, so you can see which costs less. You enter your gross yearly salary and the deductions you claim in the old regime, such as Section 80C and home loan interest.', 'It applies the standard deduction, the slab rates, the Section 87A rebate with marginal relief in the new regime, and the four percent health and education cess. The result shows tax under each regime and the difference.', 'All figures come from a data file with a stated date, shown at the top of the page. The sums run in your browser and nothing is sent to a server.']}
+  how={['First, the standard deduction and any other deductions are subtracted from gross income to give taxable income. Old regime deductions apply only to the old regime.', 'Second, tax is worked out slab by slab. Each slice of income is taxed at the rate for that slice. Third, the rebate under Section 87A is subtracted if taxable income is within the limit, or marginal relief is applied just above it in the new regime. Last, cess is added.', `New regime slabs: ${sl(TAX_DATA.new_regime.slabs)}. Old regime slabs: ${sl(TAX_DATA.old_regime.slabs)}.`]}
+  formulaIntro="The tax payable is:"
+  formula="Tax = (slab tax − rebate) × (1 + cess%)"
+  formulaNotes={[`Taxable income is gross income minus the standard deduction and, in the old regime only, other deductions. Cess is ${TAX_DATA.cess_pct} percent. Surcharge is not included.`]}
+  example={[`Take a gross salary of ₹15,00,000 with ₹1,50,000 of old regime deductions. Under the old regime, taxable income is ₹${formatINR(c.old.taxable)} and the total tax with cess is ₹${formatINR(c.old.total)}.`, `Under the new regime, taxable income is ₹${formatINR(c.new.taxable)} and the total tax with cess is ₹${formatINR(c.new.total)}. The better choice here is the ${c.better} regime, which saves ₹${formatINR(c.savings)}.`, `As a second case, a salary of ₹12,75,000 in the new regime gives taxable income of ₹${formatINR(c2.new.taxable)}. Slab tax is ₹${formatINR(c2.new.slabTax)} and the rebate is ₹${formatINR(c2.new.rebate)}, so tax is ₹${formatINR(c2.new.total)}.`]}
+  faqs={faqs} related={['take-home', 'hra', 'tds', 'gratuity']}
+  sources={[{ label: 'Income Tax Department of India', url: TAX_DATA.source_url }, { label: 'Union Budget, Government of India', url: 'https://www.indiabudget.gov.in/' }]}>
+  <IncomeTaxCalculator client:idle />
+</CalcPage>
