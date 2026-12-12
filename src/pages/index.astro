@@ -1,4 +1,5 @@
 ---
+import { Button } from '@chirag127/oriz-shell'
 import FrontierPlot from '~/components/FrontierPlot.astro'
 import marketData from '~/data/market.json'
 import BaseLayout from '~/layouts/BaseLayout.astro'
@@ -72,8 +73,8 @@ const strips = [
           Every assumption shows its forward return, volatility, and honest downside.
         </p>
         <div class="hero-cta">
-          <a href="/questionnaire/" class="btn-primary">Plot my portfolio</a>
-          <a href="/portfolio/" class="btn-secondary">Skip to the studio</a>
+          <Button asChild size="lg"><a href="/questionnaire/">Plot my portfolio</a></Button>
+          <Button asChild size="lg" variant="outline"><a href="/portfolio/">Skip to the studio</a></Button>
         </div>
       </div>
       <div class="hero-plot panel">
@@ -194,41 +195,6 @@ const strips = [
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .hero-plot { padding: clamp(0.75rem, 2vw, 1.25rem); }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    height: 48px;
-    padding-inline: 1.6rem;
-    background: var(--frontier);
-    color: #fff;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    border: 1px solid var(--frontier);
-    border-radius: var(--radius);
-    transition: background 0.12s, box-shadow 0.12s, transform 0.12s;
-  }
-  .btn-primary:hover {
-    background: var(--frontier-deep);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--frontier) 18%, transparent);
-  }
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    height: 48px;
-    padding-inline: 1.4rem;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    transition: border-color 0.12s, color 0.12s;
-  }
-  .btn-secondary:hover { border-color: var(--frontier); color: var(--frontier); }
 
   /* Market readout */
   .strip-section { padding-block: 1.5rem; border-bottom: 1px solid var(--rule); }

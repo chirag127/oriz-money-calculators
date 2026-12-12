@@ -101,7 +101,6 @@ export default function ProjectionChart({ scenarios, mc, showMC = true }: Props)
 
   // Frontier teal + amber plot + coral flag palette (hardcoded hex as fallback since CSS vars aren't available in SVG attributes)
   const COBALT = '#34E0C4'
-  const GAIN = '#34E0C4'
   const LOSS = '#FF6B6B'
   const MUTED = '#8B98AD'
   const PLOT = '#F5B841'

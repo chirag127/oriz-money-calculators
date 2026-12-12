@@ -6,6 +6,7 @@
  * ProjectionChart with scenario bands + Monte Carlo cone.
  * HonestyPanel for below-floor assets.
  */
+import { Alert, Badge, Button, Card, Input, Label } from '@chirag127/oriz-shell'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import assetsData from '~/data/assets.json'
 import { portfolioReturn, portfolioVolatility, RISK_FREE_RATE, sharpe } from '~/lib/finmath'
@@ -292,53 +293,63 @@ export default function AllocationStudio() {
                 <fieldset className="seg-ctrl" aria-label="Objective">
                   <legend className="sr-only">Objective</legend>
                   {(Object.keys(OBJ_LABELS) as Objective[]).map((obj) => (
-                    <button
+                    <Button
                       key={obj}
                       type="button"
-                      className={`seg-btn${objective === obj ? ' seg-active' : ''}`}
+                      size="sm"
+                      variant={objective === obj ? 'default' : 'outline'}
+                      className="seg-btn"
                       onClick={() => setObjective(obj)}
                       aria-pressed={objective === obj}
                     >
                       {OBJ_LABELS[obj]}
-                    </button>
+                    </Button>
                   ))}
                 </fieldset>
               </div>
 
               <div className="ctrl-field">
-                <label className="ctrl-toggle">
-                  <input
+                <Label className="ctrl-toggle">
+                  <Input
                     type="checkbox"
+                    className="size-4 w-4 p-0 accent-[var(--frontier)]"
                     checked={includeBelowFloor}
                     onChange={(e) => setIncludeBelowFloor(e.target.checked)}
                   />
                   <span className="toggle-label">Include below-12% assets</span>
-                </label>
+                </Label>
                 <p className="ctrl-hint mono">
                   Off = optimizer excludes intl-equity, gold, REITs, P2P, arbitrage, corp-bond
                 </p>
               </div>
 
-              <button type="button" className="btn-reopt mono" onClick={runOptimizer}>
+              <Button
+                type="button"
+                variant="outline"
+                className="btn-reopt"
+                onClick={runOptimizer}
+              >
                 Re-run optimizer
-              </button>
+              </Button>
 
               {/* Sleeve caps panel */}
               <div className="caps-panel">
-                <button
+                <Button
                   type="button"
-                  className="caps-toggle mono"
+                  variant="ghost"
+                  size="sm"
+                  className="caps-toggle"
                   onClick={() => setCapsOpen((o) => !o)}
                   aria-expanded={capsOpen}
                 >
                   {capsOpen ? '▾' : '▸'} Advanced: sleeve caps
-                </button>
+                </Button>
                 {capsOpen && (
                   <div className="caps-grid">
                     {(Object.keys(DEFAULT_SLEEVE_CAPS) as Sleeve[]).map((sleeve) => (
-                      <label key={sleeve} className="cap-field">
+                      <Label key={sleeve} className="cap-field">
                         <span className="cap-label mono">{SLEEVE_CAP_LABELS[sleeve]}</span>
-                        <input
+                        <Input
                           type="number"
                           className="num cap-input"
                           min={0}
@@ -352,15 +363,17 @@ export default function AllocationStudio() {
                             }
                           }}
                         />
-                      </label>
+                      </Label>
                     ))}
-                    <button
+                    <Button
                       type="button"
-                      className="btn-reopt mono caps-reset"
+                      variant="outline"
+                      size="sm"
+                      className="caps-reset"
                       onClick={() => setSleeveCaps(DEFAULT_SLEEVE_CAPS)}
                     >
                       Reset defaults
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -371,14 +384,14 @@ export default function AllocationStudio() {
 
       {/* Max Return warning */}
       {objective === 'maxReturn' && (
-        <div className="maxret-warning" role="alert">
+        <Alert variant="destructive" className="maxret-warning">
           <p className="maxret-warn-text mono loss">
             Max Return ignores risk entirely — it does not reward diversification or penalise
             volatility. This is the aggressive preset. Never fund an aggressive portfolio with
             borrowed money — a 50-60% drawdown plus a fixed loan EMI forces you to sell at the
             bottom.
           </p>
-        </div>
+        </Alert>
       )}
 
       {/* Stats hero */}
@@ -442,9 +455,15 @@ export default function AllocationStudio() {
                       <a href={`/assets/${a.id}/`} className="asset-link">
                         {a.name}
                       </a>
-                      {a.belowFloor && <span className="below-badge mono loss">below 12%</span>}
+                      {a.belowFloor && (
+                        <Badge variant="destructive" className="below-badge">
+                          below 12%
+                        </Badge>
+                      )}
                       {a.id === 'p2p-lending' && (
-                        <span className="p2p-badge mono loss">P2P risk</span>
+                        <Badge variant="destructive" className="p2p-badge">
+                          P2P risk
+                        </Badge>
                       )}
                     </td>
                     <td className="mono sleeve-cell">{a.sleeve}</td>
@@ -453,7 +472,7 @@ export default function AllocationStudio() {
                     </td>
                     <td className="num weight-cell">{pct(w, 1)}</td>
                     <td className="slider-cell">
-                      <input
+                      <Input
                         type="range"
                         min={0}
                         max={100}
@@ -473,24 +492,24 @@ export default function AllocationStudio() {
 
         {/* P2P warning */}
         {hasP2P && (
-          <div className="p2p-warning" role="alert">
+          <Alert variant="destructive" className="p2p-warning">
             <p className="p2p-warn-text mono loss">
               P2P lending included at{' '}
               <span className="num">{pct(weights['p2p-lending'] ?? 0, 1)}</span>. Advertised 10-18%
               is gross/pre-default. RBI (Aug-2024) banned assured returns. Realistic net ~6-10%.
               Lender bears 100% default loss. No deposit guarantee.
             </p>
-          </div>
+          </Alert>
         )}
 
         {/* Manual weights caveat */}
         {hasBelowFloor && (
-          <div className="below-warning" role="alert">
+          <Alert className="below-warning">
             <p className="mono">
               Below-floor assets included. Optimizer is not optimised for these — consider their
               drag on Sharpe.
             </p>
-          </div>
+          </Alert>
         )}
       </section>
 
@@ -499,14 +518,15 @@ export default function AllocationStudio() {
         <section className="studio-proj spine">
           <div className="proj-header">
             <h2 className="section-h mono">Wealth projection</h2>
-            <label className="ctrl-toggle mc-toggle">
-              <input
+            <Label className="ctrl-toggle mc-toggle">
+              <Input
                 type="checkbox"
+                className="size-4 w-4 p-0 accent-[var(--frontier)]"
                 checked={showMC}
                 onChange={(e) => setShowMC(e.target.checked)}
               />
               <span className="toggle-label mono">Show Monte Carlo</span>
-            </label>
+            </Label>
           </div>
           <div className="proj-meta mono">
             Start: <span className="num">{inr(startAmount)}</span>
@@ -543,10 +563,10 @@ export default function AllocationStudio() {
 
 function StatCard({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="stat-card">
+    <Card className="stat-card">
       <span className="stat-label mono">{label}</span>
       <span className={`stat-val num${accent ? ' stat-accent' : ''}`}>{value}</span>
-    </div>
+    </Card>
   )
 }
 
@@ -562,9 +582,9 @@ interface FieldNumProps {
 
 function FieldNum({ label, value, min = 0, max, step = 1, onChange }: FieldNumProps) {
   return (
-    <label className="ctrl-field">
+    <Label className="ctrl-field">
       <span className="ctrl-label mono">{label}</span>
-      <input
+      <Input
         type="number"
         className="num ctrl-input"
         value={value}
@@ -576,7 +596,7 @@ function FieldNum({ label, value, min = 0, max, step = 1, onChange }: FieldNumPr
           if (Number.isFinite(v) && v >= (min ?? 0)) onChange(v)
         }}
       />
-    </label>
+    </Label>
   )
 }
 
@@ -674,28 +694,7 @@ const studioStyles = `
   white-space: nowrap;
   border: 0;
 }
-.seg-btn {
-  flex: 1;
-  height: 36px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid var(--rule);
-  color: var(--ink-mute);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: background 0.1s, color 0.1s;
-}
-.seg-btn:last-child { border-right: none; }
-.seg-active {
-  background: var(--frontier);
-  color: var(--paper);
-}
-.seg-btn:hover:not(.seg-active) {
-  background: color-mix(in oklab, var(--frontier) 8%, transparent);
-  color: var(--frontier);
-}
+.seg-btn { flex: 1; border-radius: 0; }
 
 /* Toggle */
 .ctrl-toggle {
@@ -709,20 +708,7 @@ const studioStyles = `
   color: var(--ink);
 }
 
-.btn-reopt {
-  align-self: flex-start;
-  height: 40px;
-  padding-inline: 1.25rem;
-  background: transparent;
-  border: 1px solid var(--rule);
-  color: var(--ink-mute);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: border-color 0.1s, color 0.1s;
-}
-.btn-reopt:hover { border-color: var(--frontier); color: var(--frontier); }
+.btn-reopt { align-self: flex-start; }
 
 /* Stats */
 .studio-stats {
@@ -830,16 +816,7 @@ const studioStyles = `
   text-decoration-color: color-mix(in oklab, var(--rule) 80%, transparent);
 }
 .asset-link:hover { color: var(--frontier); text-decoration-color: var(--frontier); }
-.below-badge, .p2p-badge {
-  display: inline-block;
-  margin-left: 0.5rem;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.1em 0.375em;
-  border: 1px solid currentColor;
-  vertical-align: middle;
-}
+.below-badge, .p2p-badge { margin-left: 0.5rem; }
 .sleeve-cell {
   font-size: 11px;
   color: var(--ink-mute);
@@ -923,18 +900,7 @@ const studioStyles = `
   flex-direction: column;
   gap: 0.625rem;
 }
-.caps-toggle {
-  align-self: flex-start;
-  background: transparent;
-  border: none;
-  color: var(--ink-mute);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  padding: 0;
-}
-.caps-toggle:hover { color: var(--frontier); }
+.caps-toggle { align-self: flex-start; }
 .caps-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

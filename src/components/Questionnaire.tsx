@@ -3,6 +3,7 @@
  * Calls scoreAnswers() + seedAllocationFor() from questionnaire.ts.
  * Persists answers + profile to localStorage for the studio to read.
  */
+import { Button, Card, CardContent, Progress } from '@chirag127/oriz-shell'
 import { useEffect, useState } from 'react'
 import type { RiskProfile } from '~/lib/questionnaire'
 import { QUESTIONS, scoreAnswers } from '~/lib/questionnaire'
@@ -95,7 +96,8 @@ export default function Questionnaire() {
   if (done && result) {
     return (
       <div className="q-done">
-        <div className="q-profile-card">
+        <Card className="q-profile-card">
+          <CardContent>
           <span className="q-label mono">Risk profile</span>
           <h2 className="q-profile-name">{PROFILE_LABEL[result.profile]}</h2>
           <p className="q-profile-desc">{PROFILE_DESC[result.profile]}</p>
@@ -104,18 +106,17 @@ export default function Questionnaire() {
             <span className="q-score num">{result.riskScore.toFixed(0)}</span>
             <span className="q-score-max mono">/ 100</span>
           </div>
-          <div className="q-score-bar" aria-hidden="true">
-            <div className="q-score-fill" style={{ width: `${result.riskScore}%` }} />
-          </div>
-        </div>
+          <Progress value={result.riskScore} aria-label="Risk score" />
+          </CardContent>
+        </Card>
 
         <div className="q-actions">
-          <a href={`/portfolio/?profile=${result.profile}`} className="btn-primary">
-            See my portfolio &rarr;
-          </a>
-          <button type="button" className="btn-ghost" onClick={restart}>
+          <Button asChild size="lg">
+            <a href={`/portfolio/?profile=${result.profile}`}>See my portfolio &rarr;</a>
+          </Button>
+          <Button type="button" variant="outline" size="lg" onClick={restart}>
             Retake questionnaire
-          </button>
+          </Button>
         </div>
 
         <p className="q-caveat mono">
@@ -132,15 +133,14 @@ export default function Questionnaire() {
   return (
     <div className="q-wrap">
       {/* Progress */}
-      <div className="q-progress-bar" aria-hidden="true">
-        <div className="q-progress-fill" style={{ width: `${progress}%` }} />
-      </div>
+      <Progress value={progress} aria-label="Questionnaire progress" />
       <p className="q-progress-label mono">
         {step + 1} / {total}
       </p>
 
       {/* Question */}
-      <div className="q-card">
+      <Card className="q-card">
+        <CardContent>
         <span className="q-label mono">{question.id.replace(/_/g, ' ')}</span>
         <h2 className="q-prompt">{question.prompt}</h2>
         {question.help && <p className="q-help">{question.help}</p>}
@@ -150,27 +150,29 @@ export default function Questionnaire() {
             const selected = answers[question.id] === opt.score
             return (
               <li key={opt.value}>
-                <button
+                <Button
                   type="button"
-                  className={`q-option${selected ? ' q-option-selected' : ''}`}
+                  variant={selected ? 'secondary' : 'outline'}
+                  className="q-option"
                   onClick={() => select(opt.score)}
                   aria-pressed={selected}
                 >
                   <span className="q-option-label">{opt.label}</span>
                   <span className="q-option-score num">{opt.score}</span>
-                </button>
+                </Button>
               </li>
             )
           })}
         </ul>
-      </div>
+        </CardContent>
+      </Card>
 
       {/* Nav */}
       <div className="q-nav">
         {step > 0 && (
-          <button type="button" className="btn-ghost" onClick={() => setStep(step - 1)}>
+          <Button type="button" variant="ghost" onClick={() => setStep(step - 1)}>
             &larr; Back
-          </button>
+          </Button>
         )}
       </div>
 
@@ -181,26 +183,12 @@ export default function Questionnaire() {
 
 const qStyles = `
 .q-wrap { display: flex; flex-direction: column; gap: 1.5rem; max-width: 600px; }
-.q-progress-bar {
-  height: 3px;
-  background: var(--rule);
-}
-.q-progress-fill {
-  height: 100%;
-  background: var(--frontier);
-  transition: width 0.3s ease;
-}
 .q-progress-label {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
   margin: 0;
-}
-.q-card {
-  padding: 1.75rem;
-  border: 1px solid var(--rule);
-  background: var(--paper);
 }
 .q-label {
   display: block;
@@ -234,27 +222,13 @@ const qStyles = `
 }
 .q-option {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   width: 100%;
+  height: auto;
+  justify-content: space-between;
   padding: 0.875rem 1rem;
-  background: transparent;
-  border: 1px solid var(--rule);
-  color: var(--ink);
-  font-family: inherit;
   font-size: 0.9375rem;
   text-align: left;
-  cursor: pointer;
-  transition: border-color 0.1s, background 0.1s;
-}
-.q-option:hover, .q-option:focus-visible {
-  border-color: var(--frontier);
-  outline: none;
-}
-.q-option-selected {
-  border-color: var(--frontier);
-  background: color-mix(in oklab, var(--frontier) 8%, transparent);
-  color: var(--frontier);
+  white-space: normal;
 }
 .q-option-label { flex: 1; }
 .q-option-score {
@@ -264,7 +238,6 @@ const qStyles = `
   font-feature-settings: 'tnum' 1;
   margin-left: 0.75rem;
 }
-.q-option-selected .q-option-score { color: var(--frontier); }
 
 .q-nav {
   display: flex;
@@ -309,15 +282,6 @@ const qStyles = `
   font-size: 14px;
   color: var(--ink-mute);
 }
-.q-score-bar {
-  height: 4px;
-  background: var(--rule);
-}
-.q-score-fill {
-  height: 100%;
-  background: var(--frontier);
-  transition: width 0.5s ease;
-}
 
 .q-actions {
   display: flex;
@@ -331,38 +295,4 @@ const qStyles = `
   margin: 0;
 }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  padding-inline: 1.75rem;
-  background: var(--frontier);
-  color: var(--paper);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid var(--frontier);
-  cursor: pointer;
-}
-.btn-primary:hover { background: var(--ink); border-color: var(--ink); }
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding-inline: 1.25rem;
-  background: transparent;
-  color: var(--ink-mute);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid var(--rule);
-  cursor: pointer;
-}
-.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
 `

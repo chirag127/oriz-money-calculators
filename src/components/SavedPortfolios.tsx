@@ -6,6 +6,7 @@
  *
  * Rendered inside its own ClerkProvider so the studio island stays auth-free.
  */
+import { Button } from '@chirag127/oriz-shell'
 import { ClerkProvider, SignInButton, SignedIn, SignedOut, useAuth, useUser } from '@clerk/clerk-react'
 import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query, serverTimestamp } from 'firebase/firestore'
 import { useCallback, useEffect, useState } from 'react'
@@ -109,7 +110,7 @@ function Inner({ snapshot, onLoad }: Props) {
           <span className="sp-label mono">Optional</span>
           <p className="sp-note">Sign in to save this allocation and reload it on any device.</p>
           <SignInButton mode="modal">
-            <button type="button" className="sp-btn sp-btn-primary">Sign in to save</button>
+            <Button type="button">Sign in to save</Button>
           </SignInButton>
         </div>
       </SignedOut>
@@ -117,14 +118,9 @@ function Inner({ snapshot, onLoad }: Props) {
       <SignedIn>
         <div className="sp-actions">
           <span className="sp-label mono">Your portfolios</span>
-          <button
-            type="button"
-            className="sp-btn sp-btn-primary"
-            onClick={save}
-            disabled={busy || !snapshot}
-          >
+          <Button type="button" onClick={save} disabled={busy || !snapshot}>
             {busy ? 'Saving…' : 'Save current allocation'}
-          </button>
+          </Button>
         </div>
 
         {saved.length === 0 ? (
@@ -141,16 +137,19 @@ function Inner({ snapshot, onLoad }: Props) {
                 </div>
                 <div className="sp-item-actions">
                   {onLoad && (
-                    <button type="button" className="sp-btn" onClick={() => onLoad(s)}>Load</button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => onLoad(s)}>
+                      Load
+                    </Button>
                   )}
-                  <button
+                  <Button
                     type="button"
-                    className="sp-btn sp-btn-ghost"
+                    variant="destructive"
+                    size="sm"
                     onClick={() => remove(s.id)}
                     aria-label={`Delete ${s.label}`}
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </li>
             ))}
@@ -185,24 +184,6 @@ const styles = `
 .sp-note { color: var(--ink-mute); font-size: 0.9rem; line-height: 1.55; margin: 0; }
 .sp-prompt { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
 .sp-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.sp-btn {
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: border-color 0.12s, color 0.12s, background 0.12s;
-}
-.sp-btn:hover:not(:disabled) { border-color: var(--frontier); color: var(--frontier); }
-.sp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.sp-btn-primary { background: var(--frontier); color: var(--plane); border-color: var(--frontier); font-weight: 600; }
-.sp-btn-primary:hover:not(:disabled) { background: var(--frontier-deep); border-color: var(--frontier-deep); color: var(--plane); }
-.sp-btn-ghost:hover { border-color: var(--flag); color: var(--flag); }
 .sp-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .sp-item {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;

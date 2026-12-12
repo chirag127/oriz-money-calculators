@@ -2,6 +2,7 @@
  * HonestyPanel — reusable block listing below-floor assets + P2P red caveat.
  */
 
+import { Alert } from '@chirag127/oriz-shell'
 import { pct } from '~/lib/format'
 import type { Asset } from '~/lib/types'
 
@@ -14,9 +15,9 @@ export default function HonestyPanel({ belowFloor, compact = false }: Props) {
   if (belowFloor.length === 0) return null
 
   return (
-    <div
+    <Alert
+      variant="destructive"
       className={`hp-wrap${compact ? ' hp-compact' : ''}`}
-      role="alert"
       aria-label="Below-floor assets"
     >
       <p className="hp-title mono">These assets don't clear the 12% forward-return floor</p>
@@ -105,6 +106,6 @@ export default function HonestyPanel({ belowFloor, compact = false }: Props) {
         .hp-notes.loss { color: var(--loss); }
         .loss { color: var(--loss); }
       `}</style>
-    </div>
+    </Alert>
   )
 }
