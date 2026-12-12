@@ -1,0 +1,87 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+/* Legacy aliases so existing components use the shared kit tokens. */
+:root {
+  --paper: var(--background);
+  --paper-deep: var(--muted);
+  --plane: var(--background);
+  --plane-2: var(--muted);
+  --panel: var(--card);
+  --ink: var(--foreground);
+  --ink-mute: var(--muted-foreground);
+  --rule: var(--border);
+  --grid: var(--border);
+  --frontier: #3d3ae0;
+  --frontier-deep: #2b28b8;
+  --plot: #d8412f;
+  --flag: #b42318;
+  --spec-1: #3d3ae0;
+  --spec-2: #7b3ad0;
+  --spec-3: #c1348f;
+  --spec-4: #d8412f;
+  --gain: var(--frontier-deep);
+  --loss: var(--flag);
+  --debit: var(--flag);
+  --negative: var(--flag);
+  --positive: var(--frontier-deep);
+  --font-display: var(--font-sans);
+}
+.dark {
+  --frontier: #8f8dff;
+  --frontier-deep: #a9a7ff;
+  --plot: #ff6a52;
+  --flag: #f97066;
+  --spec-1: #8f8dff;
+  --spec-2: #a97bff;
+  --spec-3: #ff6ec4;
+  --spec-4: #ff6a52;
+}
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+code, kbd, samp { font-family: var(--font-mono); }
+.mono, .num, pre { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums slashed-zero; }
+
+.spine, .prose-spine { max-width: none; margin-inline: 0; padding-inline: 0; }
+.hairline { height: 1px; background: var(--rule); border: 0; margin: 0; }
+
+.axis-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--frontier);
+  margin: 0 0 0.75rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.page-head { padding-block: 1.5rem 1.25rem; border-bottom: 1px solid var(--rule); }
+.page-head .eyebrow { font-size: 0.875rem; color: var(--ink-mute); margin: 0 0 0.75rem; }
+.page-head .eyebrow a { color: var(--ink-mute); }
+.page-head .eyebrow a:hover { color: var(--foreground); }
+.page-head h1 { font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 0; color: var(--ink); }
+.page-head .lede { margin: 1rem 0 0; color: var(--ink-mute); font-size: 1.0625rem; }
+.page-head .meta { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--ink-mute); }
+
+.prose { padding-block: 2rem 3rem; color: var(--ink); line-height: 1.75; font-size: 1.0625rem; }
+.prose .lede { font-size: 1.1875rem; margin: 0 0 2rem; }
+.prose h2 { font-weight: 700; font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+.prose h3 { font-weight: 600; font-size: 1.125rem; margin: 1.75rem 0 0.6rem; }
+.prose p { margin: 0 0 1.25rem; }
+.prose a { color: var(--frontier); text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { font-weight: 700; }
+.prose ul, .prose ol { padding-left: 1.5rem; margin: 0 0 1.25rem; list-style: revert; }
+.prose li { margin-bottom: 0.5rem; }
+.prose code { font-size: 0.875em; padding: 0.125em 0.375em; background: var(--muted); border-radius: 4px; }
+.prose blockquote { border-left: 2px solid var(--frontier); padding-left: 1rem; margin-left: 0; color: var(--ink-mute); }
+.prose hr { height: 1px; background: var(--rule); border: 0; margin: 2.5rem 0; }
+.prose p, .prose li, .lede { max-width: 70ch; }
+
+.gain { color: var(--frontier-deep); font-variant-numeric: tabular-nums slashed-zero; }
+.loss { color: var(--flag); font-variant-numeric: tabular-nums slashed-zero; }
+.rupee { font-size: 0.9em; margin-right: 0.12em; color: inherit; }

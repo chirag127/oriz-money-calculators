@@ -1,0 +1,35 @@
+---
+import '~/styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+import { nav, sidebar, trust } from '~/data/nav'
+import { SITE_CONFIG } from '~/lib/siteConfig'
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]
+}
+const {
+  title = `${SITE_CONFIG.name}: ${SITE_CONFIG.tagline}`,
+  description = SITE_CONFIG.description,
+  noindex = false,
+  jsonLd,
+} = Astro.props
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN
+const cfAnalyticsEnabled = import.meta.env.PUBLIC_ENABLE_CF_ANALYTICS === 'true'
+---
+<Base title={title} description={description} siteName="Oriz Portfolio Lab" siteUrl={SITE_CONFIG.origin} jsonLd={ld} noindex={noindex}>
+  <link slot="head" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {cfAnalyticsEnabled && beaconToken && (
+    <script slot="head" is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${beaconToken}"}`}></script>
+  )}
+  <Header slot="header" name="Oriz Portfolio Lab" homeHref="/" badge="PL" section="Portfolio" nav={nav} />
+  <Sidebar slot="sidebar" items={sidebar} label="Portfolio Lab" />
+  <slot />
+  <Footer slot="footer" name="Oriz Portfolio Lab" blurb={SITE_CONFIG.description} sectionTitle="Portfolio Lab" links={nav} more={trust} credit="Not investment advice." />
+</Base>
