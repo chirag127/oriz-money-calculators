@@ -1,6 +1,6 @@
 {
   "source_url": "https://www.rbi.org.in/",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "as_of_note": "RBI home page Current Rates box on the fetch date",
   "rates": {
     "policy_repo_rate": 6,
@@ -11,7 +11,5 @@
     "crr": 3,
     "slr": 18
   },
-  "fetched_at": "2026-12-12T06:29:57.089Z",
-  "seed": true,
-  "seed_note": "SEED starting value, written by hand on 2026-12-12 without opening the source. Replace after the first Actions run or a manual check of source_url."
+  "fetched_at": "2026-12-13T14:39:25.678Z"
 }
