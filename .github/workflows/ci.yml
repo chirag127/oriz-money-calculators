@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+defaults:
+  run:
+    working-directory: site
+
 jobs:
   lint:
     name: Lint & Type Check
@@ -19,6 +23,7 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: site/package-lock.json
 
       - run: npm install --legacy-peer-deps
 
@@ -43,6 +48,7 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+          cache-dependency-path: site/package-lock.json
 
       - run: npm install --legacy-peer-deps
 
