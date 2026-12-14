@@ -51,7 +51,7 @@ const label = (k: string) => LEDGERS.find((l) => l.key === k)?.label ?? ''
   <ul class="calc-list mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
     {soon.map((c) => (
       <li data-q={`${c.name} ${c.brief} ${label(c.ledger)}`.toLowerCase()}>
-        <a href={`/calculators/${c.slug}/`} class="block h-full rounded-lg border bg-muted/40 p-4 opacity-75 hover:opacity-100">
+        <a href={`/calculators/${c.slug}/`} class="block h-full rounded-lg border bg-muted/40 p-4 hover:bg-muted">
           <p class="text-sm text-muted-foreground">{label(c.ledger)} (coming soon)</p>
           <h2 class="mt-1 text-lg font-semibold">{c.name}</h2>
           <p class="mt-1 text-sm text-muted-foreground">{c.brief}</p>
