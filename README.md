@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-finance)](https://github.com/chirag127/oriz-finance/commits)
 [![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 
-**Live app:** https://finance.oriz.in · **About:** https://chirag127.github.io/oriz-finance/ · **Repo:** https://github.com/chirag127/oriz-finance
+**Live app:** https://oriz.in/money/ · **About:** https://chirag127.github.io/oriz-finance/ · **Repo:** https://github.com/chirag127/oriz-finance
 
 > **Disclaimer:** General information, not investment advice.
 
@@ -76,7 +76,7 @@ oriz-finance/
 
 ## Screenshots
 
-See the live app in action at **https://finance.oriz.in**.
+See the live app in action at **https://oriz.in/money/**.
 
 ## Quick start
 
@@ -111,7 +111,7 @@ Names only — never commit values. Secrets (e.g. `ALPHA_VANTAGE_API_KEY`, Clerk
 
 One of ~80 sites in the [oriz](https://blog.oriz.in) family — a fleet of small, fast, client-side tools that run **$0 on the Cloudflare free tier**.
 
-> **Hosting:** the canonical live app is served from **Cloudflare** at [finance.oriz.in](https://finance.oriz.in). GitHub Pages serves a separate info/landing page at [chirag127.github.io/oriz-finance](https://chirag127.github.io/oriz-finance/).
+> **Hosting:** the canonical live app is served from **Cloudflare** at [oriz.in/money/](https://oriz.in/money/). GitHub Pages serves a separate info/landing page at [chirag127.github.io/oriz-finance](https://chirag127.github.io/oriz-finance/).
 
 ## Related projects
 

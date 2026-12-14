@@ -20,7 +20,7 @@ This is the per-app OKF-light bundle for **oriz-paisa-finance-tools-app**. App-s
 
 ## App snapshot
 
-- **Subdomain**: https://finance.oriz.in
+- **Subdomain**: https://oriz.in/money/
 - **Category**: tools
 - **Family role**: Finance — SIP, EMI, FIRE, tax — calculators that show the math.
 

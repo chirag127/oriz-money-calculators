@@ -2,10 +2,10 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>oriz · finance</title>
-    <link>https://finance.oriz.in</link>
+    <link>https://oriz.in/money/tools/</link>
     <description>SIP, EMI, FIRE, tax — calculators that show the math.</description>
     <language>en</language>
-    <atom:link href="https://finance.oriz.in/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://oriz.in/money/tools/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://oriz.in/rss.xml" rel="alternate" type="application/rss+xml" />
     <lastBuildDate>Sat, 20 Jun 2026 00:00:00 GMT</lastBuildDate>
 
@@ -14,8 +14,8 @@
          see knowledge/decisions/architecture/feeds-rss-atom-json.md. -->
     <item>
       <title>oriz-finance launches: free, browser-only calculators</title>
-      <link>https://finance.oriz.in</link>
-      <guid isPermaLink="true">https://finance.oriz.in</guid>
+      <link>https://oriz.in/money/tools/</link>
+      <guid isPermaLink="true">https://oriz.in/money/tools/</guid>
       <description>SIP, lumpsum, step-up SIP, SWP, FIRE, EMI, FD, RD, PPF, NPS, take-home, HRA, GST — all in your browser, nothing leaves the device.</description>
       <pubDate>Sat, 20 Jun 2026 00:00:00 GMT</pubDate>
     </item>
