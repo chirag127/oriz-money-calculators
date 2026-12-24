@@ -10,7 +10,7 @@ const { current = '', toc } = Astro.props
 ---
 <Button type="button" id="calc-drawer-open" variant="outline" className="mb-4 lg:hidden" aria-controls="calc-side" aria-expanded="false">Calculators and contents</Button>
 <div id="calc-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="calc-side" aria-label="Calculator navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="calc-side" aria-label="Calculator navigation" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-1rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform motion-reduce:transition-none lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-lg lg:border lg:bg-card">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button type="button" id="calc-drawer-close" variant="outline" size="sm">Close</Button>
@@ -18,7 +18,7 @@ const { current = '', toc } = Astro.props
   <nav aria-label="On this page" class="mb-5">
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
     <ul class="grid gap-1">
-      {toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}
+      {toc.map((t) => (<li><a href={`#${t.id}`} class="block min-h-11 rounded-md px-3 py-2 text-sm hover:bg-muted lg:min-h-9">{t.label}</a></li>))}
     </ul>
   </nav>
   <nav aria-label="Calculator categories">
@@ -28,10 +28,10 @@ const { current = '', toc } = Astro.props
       const open = items.some((c) => c.slug === current)
       return (
         <details class="group mb-1" open={open}>
-          <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{l.label}</summary>
+          <summary class="min-h-11 cursor-pointer rounded-md px-3 py-2 text-sm font-medium hover:bg-muted lg:min-h-9">{l.label}</summary>
           <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
             {items.map((c) => (
-              <li><a href={`/calculators/${c.slug}/`} aria-current={c.slug === current ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', c.slug === current && 'bg-primary text-primary-foreground hover:bg-primary']}>{c.name}</a></li>
+              <li><a href={`/calculators/${c.slug}/`} aria-current={c.slug === current ? 'page' : undefined} class:list={['block min-h-11 rounded-md px-3 py-2 text-sm hover:bg-muted lg:min-h-9', c.slug === current && 'bg-muted font-medium']}>{c.name}</a></li>
             ))}
           </ul>
         </details>

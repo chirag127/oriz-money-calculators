@@ -43,17 +43,17 @@ const jsonLd = [
 ---
 <BaseLayout title={p.title} description={p.description} jsonLd={jsonLd}>
   <div class="flex w-full flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row-reverse lg:gap-10">
-    <aside class="lg:sticky lg:top-6 lg:w-64 lg:shrink-0 lg:self-start" aria-label="Table of contents">
-      <details class="rounded-xl border bg-card p-4 lg:hidden">
+    <aside class="min-w-0 lg:w-64 lg:shrink-0 lg:self-start" aria-label="Table of contents">
+      <details class="rounded-lg border bg-card p-4 lg:hidden">
         <summary class="cursor-pointer font-semibold">On this page</summary>
-        <ul class="mt-3 grid gap-1">{p.toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}</ul>
+        <ul class="mt-3 grid gap-1">{p.toc.map((t) => (<li><a href={`#${t.id}`} class="block min-h-11 rounded-md px-3 py-2 text-sm hover:bg-muted lg:min-h-9">{t.label}</a></li>))}</ul>
       </details>
-      <nav aria-label="On this page" class="hidden rounded-xl border bg-card p-4 lg:block" data-guide-toc>
+      <nav aria-label="On this page" class="hidden rounded-lg border bg-card p-4 lg:block" data-guide-toc>
         <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
-        <ul class="grid gap-1">{p.toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}</ul>
+        <ul class="grid gap-1">{p.toc.map((t) => (<li><a href={`#${t.id}`} class="block min-h-11 rounded-md px-3 py-2 text-sm hover:bg-muted lg:min-h-9">{t.label}</a></li>))}</ul>
       </nav>
     </aside>
-    <article class="guide min-w-0 flex-1">
+    <article class="guide oriz-reading min-w-0 flex-1">
       <nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted-foreground">
         <a href="/" class="hover:underline">Home</a> / <span>Guides</span>
       </nav>
@@ -81,5 +81,5 @@ const jsonLd = [
   .guide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .guide th, .guide td { border-bottom: 1px solid var(--border); padding: 0.45rem 0.6rem; text-align: right; }
   .guide th:first-child, .guide td:first-child { text-align: left; }
-  .guide .card { border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); padding: 1rem 1.25rem; }
+  .guide .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 1rem 1.25rem; }
 </style>

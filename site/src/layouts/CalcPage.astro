@@ -90,7 +90,7 @@ const jsonLd = [
       <p class="mt-1 text-sm text-muted-foreground" data-as-of>{p.asOf} Last reviewed {p.reviewed}.</p>
       {["income-tax","take-home","hra","tds","gratuity"].includes(p.slug) && <p class="mt-1 text-sm text-muted-foreground" data-ca-note>Not reviewed by a chartered accountant.</p>}
       <section id="tool" aria-label={`${p.h1} tool`} class="mt-5 scroll-mt-4 overflow-x-auto rounded-xl border bg-card p-4 shadow-xs sm:p-6"><slot /></section>
-      <div class="mt-10 space-y-10">
+      <div class="oriz-reading mt-10 space-y-10">
         <section id="about" class="scroll-mt-4 space-y-3"><h2 class="text-2xl font-semibold">About this calculator</h2>{p.intro.map((t) => <p>{t}</p>)}</section>
         <section id="how" class="scroll-mt-4 space-y-3"><h2 class="text-2xl font-semibold">How it works</h2>{p.how.map((t) => <p>{t}</p>)}</section>
         <section id="formula" class="scroll-mt-4 space-y-3"><h2 class="text-2xl font-semibold">Formula</h2><p>{p.formulaIntro}</p><pre class="whitespace-pre-wrap break-words rounded-lg border bg-muted p-4 text-base">{p.formula}</pre>{p.formulaNotes.map((t) => <p>{t}</p>)}</section>

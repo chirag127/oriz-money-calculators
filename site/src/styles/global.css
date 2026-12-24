@@ -1,31 +1,37 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
 
 /* Legacy variable aliases so existing pages use the shared kit tokens. */
 :root {
   --paper: var(--background); --paper-deep: var(--muted); --tape: var(--card);
   --ink: var(--foreground); --ink-mute: var(--muted-foreground); --rule: var(--border);
-  --grid: var(--border); --credit: var(--primary); --accent: var(--primary);
-  --debit: #b42318;
+  --grid: var(--border); --credit: var(--primary);
+  --debit: var(--destructive);
   --font-display: var(--font-sans);
   --container-spine: none; --container-prose: none;
 }
-.dark { --debit: #f97066; }
-html { font-size: 18px; }
+/* Older calculator charts use accent as ink, not the kit's accent surface. */
+:where(.sipfull, .emifull, .calc-page, .legal-section) { --accent: var(--primary); }
 body { font-family: var(--font-sans); line-height: 1.6; }
-code, kbd, samp { font-family: var(--font-mono); }
-.mono, .num, pre { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+code, kbd, samp, pre, .mono { font-family: var(--font-mono); }
+.mono, .num, pre { font-variant-numeric: tabular-nums; }
+:where(main h1, main h2, main h3) { text-wrap: balance; }
+:where(main p, main li, main h1, main h2, main h3, main pre) { overflow-wrap: anywhere; }
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
 
 
 .spine {
   max-width: var(--container-spine);
   margin-inline: auto;
-  padding-inline: clamp(1.5rem, 4vw, 2.5rem);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 .prose-spine {
   max-width: var(--container-prose);
   margin-inline: auto;
-  padding-inline: clamp(1.5rem, 4vw, 2rem);
+  padding-inline: clamp(1rem, 4vw, 2rem);
 }
 .hairline { height: 1px; background: var(--rule); border: 0; margin: 0; }
 
@@ -131,7 +137,7 @@ code, kbd, samp { font-family: var(--font-mono); }
   padding-block: 2.5rem 4rem;
   color: var(--ink);
   line-height: 1.7;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-family: var(--font-sans);
 }
 .prose .lede { font-size: 1.1875rem; color: var(--ink); margin: 0 0 2rem; }

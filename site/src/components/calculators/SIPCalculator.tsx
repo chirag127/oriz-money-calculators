@@ -113,10 +113,16 @@ function loadSaved(): Saved {
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return DEFAULTS
     const p = JSON.parse(raw) as Partial<Saved>
+    const restore = (value: unknown, fallback: number, min: number, max: number) => {
+      if (typeof value !== 'number' && typeof value !== 'string') return fallback
+      if (typeof value === 'string' && value.trim() === '') return fallback
+      const n = Number(value)
+      return Number.isFinite(n) && n >= min && n <= max ? n : fallback
+    }
     return {
-      monthly: Number(p.monthly) || DEFAULTS.monthly,
-      rate: Number(p.rate) || DEFAULTS.rate,
-      years: Number(p.years) || DEFAULTS.years,
+      monthly: restore(p.monthly, DEFAULTS.monthly, 0, 1_000_000),
+      rate: restore(p.rate, DEFAULTS.rate, 0, 40),
+      years: restore(p.years, DEFAULTS.years, 1, 50),
     }
   } catch {
     return DEFAULTS
