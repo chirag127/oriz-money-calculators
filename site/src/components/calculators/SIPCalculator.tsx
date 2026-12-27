@@ -148,6 +148,18 @@ export default function SIPCalculator() {
   }, [hydrated, monthly, rate, years])
 
   const result = useMemo(() => calculateSIP(monthly, rate, years), [monthly, rate, years])
+  const rangeId = useId()
+  const [from, setFrom] = useState(0)
+  const [through, setThrough] = useState<number | null>(null)
+  const last = result.yearlyBreakdown.length - 1
+  const rangeStart = Math.min(from, Math.max(0, last))
+  const rangeEnd = Math.max(rangeStart, Math.min(through ?? last, last))
+  const visibleRows = useMemo(
+    () => rangeStart === 0 && rangeEnd === last
+      ? result.yearlyBreakdown
+      : result.yearlyBreakdown.slice(rangeStart, rangeEnd + 1),
+    [result.yearlyBreakdown, rangeStart, rangeEnd, last],
+  )
 
   const onNum =
     (k: 'monthly' | 'rate' | 'years', floor: number) => (e: ChangeEvent<HTMLInputElement>) => {
@@ -156,7 +168,7 @@ export default function SIPCalculator() {
     }
 
   return (
-    <div className="sipfull">
+    <fieldset className="sipfull" disabled={!hydrated} aria-label="SIP calculator">
       <div className="sipfull-slab">
         {/* ── Left: inputs ── */}
         <section className="sipfull-col sipfull-inputs" aria-label="Inputs">
@@ -208,8 +220,31 @@ export default function SIPCalculator() {
           <p className="sipfull-caption">
             {years} y &middot; {rate.toFixed(1)}% p.a. &middot; monthly compounding
           </p>
-          <LazyOnView>
-            <SIPChart data={result.yearlyBreakdown} />
+          {result.yearlyBreakdown.length > 0 && (
+            <fieldset className="sipfull-range">
+              <legend>Displayed projection range</legend>
+              <div className="sipfull-range-control">
+                <label htmlFor={`${rangeId}-from`}>Chart from year</label>
+                <select id={`${rangeId}-from`} name="sip-chart-from" value={rangeStart} onChange={(event) => setFrom(Number(event.target.value))}>
+                  {result.yearlyBreakdown.map((row, index) => <option key={row.year} value={index}>Year {row.year}</option>)}
+                </select>
+              </div>
+              <div className="sipfull-range-control">
+                <label htmlFor={`${rangeId}-through`}>Chart through year</label>
+                <select id={`${rangeId}-through`} name="sip-chart-through" value={rangeEnd} onChange={(event) => setThrough(Number(event.target.value))}>
+                  {result.yearlyBreakdown.map((row, index) => <option key={row.year} value={index} disabled={index < rangeStart}>Year {row.year}</option>)}
+                </select>
+              </div>
+              <Button type="button" variant="outline" onClick={() => { setFrom(0); setThrough(null) }}>Reset range</Button>
+            </fieldset>
+          )}
+          <p className="sipfull-caption" aria-live="polite">
+            {visibleRows.length > 0
+              ? `Showing years ${visibleRows[0]?.year} to ${visibleRows[visibleRows.length - 1]?.year}. The chart and ledger show the same years; the final corpus remains the entire plan.`
+              : 'No complete years to display. Increase the tenure to see the projection.'}
+          </p>
+          <LazyOnView height={300}>
+            <SIPChart data={visibleRows} tableId={`${rangeId}-ledger`} />
           </LazyOnView>
           <Scenarios current={{ monthly, rate, years }} onLoad={setState} />
         </section>
@@ -246,46 +281,53 @@ export default function SIPCalculator() {
       {/* ── Year-by-year ledger table ── */}
       <section className="sipfull-table-wrap" aria-label="Year-by-year ledger">
         <h2 className="sipfull-h sipfull-h-table">Year-by-year ledger</h2>
-        <div className="sipfull-table-scroll">
-          <table className="sipfull-table">
+        <div className="sipfull-table-scroll" role="region" aria-label="SIP projection data" tabIndex={0}>
+          <table id={`${rangeId}-ledger`} className="sipfull-table">
+            <caption className="sipfull-caption">Year-by-year ledger — Indian rupees. Closing and cumulative invested match the chart.</caption>
             <thead>
               <tr>
-                <th>Year</th>
-                <th>Opening</th>
-                <th>Invested</th>
-                <th>Interest</th>
-                <th>Closing</th>
+                <th scope="col">Year</th>
+                <th scope="col">Opening</th>
+                <th scope="col">Invested this year</th>
+                <th scope="col">Cumulative invested</th>
+                <th scope="col">Interest this year</th>
+                <th scope="col">Closing</th>
               </tr>
             </thead>
             <tbody>
-              {result.yearlyBreakdown.map((row, i) => {
-                const opening = i === 0 ? 0 : (result.yearlyBreakdown[i - 1]?.value ?? 0)
-                const investedThisYear = monthly * 12
+              {visibleRows.map((row, i) => {
+                const previous = result.yearlyBreakdown[rangeStart + i - 1]
+                const opening = previous?.value ?? 0
+                const investedThisYear = row.invested - (previous?.invested ?? 0)
                 const interest = row.value - opening - investedThisYear
                 return (
                   <tr key={row.year}>
-                    <td className="num">{row.year}</td>
+                    <th scope="row" className="num">{row.year}</th>
                     <td className="num">{formatINR(opening)}</td>
                     <td className="num">{formatINR(investedThisYear)}</td>
-                    <td className="num">{formatINR(Math.max(0, Math.round(interest)))}</td>
+                    <td className="num">{formatINR(row.invested)}</td>
+                    <td className="num">{formatINR(interest)}</td>
                     <td className="num">{formatINR(row.value)}</td>
                   </tr>
                 )
               })}
+            </tbody>
+            <tfoot>
               <tr className="totals">
-                <td>Total</td>
+                <th scope="row">Total (entire plan)</th>
                 <td className="num" />
+                <td className="num">{formatINR(result.investedAmount)}</td>
                 <td className="num">{formatINR(result.investedAmount)}</td>
                 <td className="num">{formatINR(result.wealthGained)}</td>
                 <td className="num">{formatINR(result.totalValue)}</td>
               </tr>
-            </tbody>
+            </tfoot>
           </table>
         </div>
       </section>
 
       <style>{`
-        .sipfull { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+        .sipfull { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
         .sipfull-slab {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
@@ -399,9 +441,17 @@ export default function SIPCalculator() {
         .sipfull-h-table {
           margin-bottom: 0.75rem;
         }
-        .sipfull-table-scroll {
-          overflow-x: auto;
-        }
+        .sipfull-range { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; border: 0; padding: 0; margin: 0 0 1rem; font-size: 0.875rem; }
+        .sipfull-range legend { font-weight: 600; margin-bottom: 0.5rem; }
+        .sipfull-range-control { display: grid; gap: 0.25rem; }
+        .sipfull-range select { min-height: 44px; padding: 0.5rem; border: 1px solid var(--input); border-radius: var(--radius); background: var(--background); color: var(--foreground); }
+        .sipfull-range select:focus-visible, .sipfull-table-scroll:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+        .sipfull-table-scroll { overflow-x: auto; }
+        .sipfull-table caption { text-align: left; padding-block: 0.75rem; color: var(--muted-foreground); }
+        .sipfull-table tbody th, .sipfull-table tfoot th { padding: 0.5rem 0.75rem; text-align: left; font-weight: 500; color: var(--foreground); }
+        .sipfull-table tbody tr:nth-child(odd) th { background: color-mix(in oklab, var(--rule) 8%, transparent); }
+        .sipfull-table tfoot td { padding: 0.5rem 0.75rem; text-align: right; }
+        .sipfull-table th, .sipfull-table td { white-space: nowrap; }
         .sipfull-table {
           width: 100%;
           border-collapse: collapse;
@@ -433,7 +483,7 @@ export default function SIPCalculator() {
           background: color-mix(in oklab, var(--rule) 8%, transparent);
         }
       `}</style>
-    </div>
+    </fieldset>
   )
 }
 
@@ -466,6 +516,8 @@ function Field({
       <Label htmlFor={id}>{label}</Label>
       <Input
         id={id}
+        name={label}
+        autoComplete="off"
         className="num sipf-input"
         type="number"
         inputMode="decimal"
