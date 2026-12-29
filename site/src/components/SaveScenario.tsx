@@ -1,4 +1,4 @@
-import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Button } from '@chirag127/oriz-ui/button'
 import { SignedIn, SignedOut, SignInButton, useAuth } from '@clerk/clerk-react'
 import { useState } from 'react'
 import { saveScenario } from '~/lib/scenarios'

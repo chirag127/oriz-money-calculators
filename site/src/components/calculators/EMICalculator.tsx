@@ -2,9 +2,9 @@
  * EMI Calculator — /calculators/home-loan-emi/ /calculators/car-loan/ /calculators/personal-loan/
  * Principal + rate + tenure → EMI + amortization table (first 12 rows shown, expandable)
  */
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
 import { type ChangeEvent, useId, useMemo, useState } from 'react'
 import { calculateEMIFull } from '~/lib/finmath'
 import { formatINR, formatINRCompact } from '~/lib/format'

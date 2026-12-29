@@ -1,4 +1,4 @@
-import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Button } from '@chirag127/oriz-ui/button'
 import { type ComponentType, useState } from 'react'
 
 /* Defers Clerk and Firebase (about 160 KB gzip) until the user asks to sign in. */

@@ -11,9 +11,9 @@
  * the rupee glyph is rendered as a separate <span class="rupee"> 0.9em in
  * Source Sans 3 so the seam is invisible.
  */
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
 import { type ChangeEvent, lazy, useEffect, useId, useMemo, useState } from 'react'
 import { calculateSIP } from '~/lib/finmath'
 import { formatINR } from '~/lib/format'

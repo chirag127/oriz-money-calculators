@@ -11,8 +11,8 @@
  * All figures in IBM Plex Mono with tabular slashed-zero numerals; the rupee
  * glyph stays in the body face so the seam vanishes.
  */
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
 import { type ChangeEvent, useId, useMemo, useState } from 'react'
 import { calculateSIP } from '~/lib/finmath'
 import { formatINR, formatINRCompact } from '~/lib/format'

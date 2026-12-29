@@ -6,9 +6,9 @@
  * validator. The hook contract (the data attributes) is identical so the
  * shared CSS in oriz-ui-overrides.css applies unchanged.
  */
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Input } from '@chirag127/oriz-shell/ui/input'
-import { Label } from '@chirag127/oriz-shell/ui/label'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Input } from '@chirag127/oriz-ui/input'
+import { Label } from '@chirag127/oriz-ui/label'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 
 interface Props {
