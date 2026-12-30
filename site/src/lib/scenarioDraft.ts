@@ -4,6 +4,7 @@ import type { Scenario } from './scenarios'
 export function restoreScenarioDraft(
   scenario: Pick<Scenario, 'slug' | 'inputs'>,
   storage: Pick<Storage, 'setItem'>,
+  base = import.meta.env.BASE_URL,
 ): string {
   if (scenario.slug !== 'sip') {
     throw new Error('Restoring this calculator is not supported. Your draft was not changed.')
@@ -30,5 +31,5 @@ export function restoreScenarioDraft(
   } catch {
     throw new Error('Could not save restored inputs on this device. Your draft was not changed.')
   }
-  return '/calculators/sip/'
+  return `${base.replace(/\/+$/, '')}/calculators/sip/`
 }

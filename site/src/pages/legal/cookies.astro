@@ -2,7 +2,7 @@
 import BaseLayout from '~/layouts/BaseLayout.astro'
 import { SITE_CONFIG } from '~/lib/siteConfig'
 
-const updated = '2026-06-19'
+const updated = '2026-12-30'
 ---
 
 <BaseLayout
@@ -11,7 +11,7 @@ const updated = '2026-06-19'
 >
   <header class="prose-spine page-head">
     <p class="eyebrow">
-      <a href="/">finance</a> / <a href="/legal/">legal</a> / cookies
+      <a href={import.meta.env.BASE_URL}>finance</a> / <a href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/legal/`}>legal</a> / cookies
     </p>
     <h1>Cookie policy</h1>
     <p class="meta">Last updated: {updated}</p>
@@ -26,14 +26,15 @@ const updated = '2026-06-19'
     <h2>What we set</h2>
     <ul>
       <li>
-        <strong>Auth session</strong> — when you sign in, Firebase Authentication
-        sets cookies on <code>auth.oriz.in</code> so you stay logged in across
-        every <code>*.oriz.in</code> site. These are first-party and essential.
+        <strong>Optional account session</strong> — opening account or cloud-save
+        features loads Clerk, which may use cookies and browser storage for
+        authentication. Firebase Authentication is not used by these features.
       </li>
       <li>
         <strong>Calculator drafts</strong> — calculators may use
         <code>localStorage</code> to remember your last inputs so a refresh
-        does not lose work. These never leave your device.
+        does not lose work. Calculations and drafts are local; explicitly saving
+        a scenario sends its inputs to Firestore under your Clerk user ID.
       </li>
     </ul>
 
@@ -44,8 +45,13 @@ const updated = '2026-06-19'
         management). These are essential for site availability.
       </li>
       <li>
-        <strong>Google AdSense</strong> (once approved) may set advertising
-        cookies. The consent banner lets you opt out per-purpose.
+        <strong>Advertising</strong> — this release does not enable an advertising
+        provider through its shared layout; it does not promise an ad-consent banner.
+      </li>
+      <li>
+        <strong>Contact submissions</strong> — submitting the configured contact
+        form sends the entered message through Web3Forms. Its privacy policy
+        governs that service's processing.
       </li>
     </ul>
 
@@ -53,8 +59,8 @@ const updated = '2026-06-19'
     <p>
       You can clear localStorage and cookies for
       <code>{SITE_CONFIG.origin.replace('https://', '')}</code> from your
-      browser's site-data settings. Auth and any calculator drafts will reset
-      to defaults.
+      browser's site-data settings. Local drafts and session preferences may be
+      removed; this does not delete scenarios already saved in Firestore.
     </p>
   </article>
 </BaseLayout>

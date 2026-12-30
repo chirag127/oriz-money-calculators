@@ -58,13 +58,13 @@ function SaveInner({ slug, name, storageKey }: Props) {
       </SignedOut>
       <SignedIn>
         <Button type="button" onClick={save} disabled={state === 'saving'}>
-          {state === 'done' ? 'Saved ✓' : state === 'saving' ? 'Saving…' : 'Save scenario'}
+          {state === 'done' ? 'Saved to account ✓' : state === 'saving' ? 'Saving to account…' : 'Save scenario to account'}
         </Button>
         {state === 'error' && (
           <span className="text-xs text-destructive">Save failed — retry.</span>
         )}
         {state === 'done' && (
-          <a className="text-xs text-primary underline underline-offset-4" href="/account/">
+          <a className="text-xs text-primary underline underline-offset-4" href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/account/`}>
             See saved →
           </a>
         )}

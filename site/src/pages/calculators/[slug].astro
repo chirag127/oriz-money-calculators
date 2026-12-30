@@ -4,8 +4,6 @@ import { Label } from '@chirag127/oriz-ui/label'
 import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui/native-select'
 import CalcEngine from '~/components/calculators/CalcEngine.tsx'
 import FDCalculator from '~/components/calculators/FDCalculator.tsx'
-import SIPCalculator from '~/components/calculators/SIPCalculator.tsx'
-import SaveScenario from '~/components/SaveScenarioLazy.tsx'
 /*
  * /calculators/[slug] — calculator detail page.
  *
@@ -658,15 +656,6 @@ const runBody = spec ? spec.run : ''
 
     <hr class="hairline" />
 
-    {calc.live && calc.slug === 'sip' && (
-      <section class="calc-body" aria-label="SIP calculator">
-        <SIPCalculator client:idle />
-        <div class="calc-save">
-          <SaveScenario client:only="react" slug="sip" name="SIP" storageKey="oriz:finance:sip" />
-        </div>
-      </section>
-    )}
-
     {calc.slug === 'fd' && (
       <section class="calc-body oriz-reading" aria-label="FD calculator">
         <FDCalculator client:idle />
@@ -882,12 +871,6 @@ const runBody = spec ? spec.run : ''
   .calc-body {
     padding-top: 2rem;
   }
-  .calc-save {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px dotted var(--rule);
-  }
-
   .calc-generic .calc-form {
     display: grid;
     grid-template-columns: 1fr;

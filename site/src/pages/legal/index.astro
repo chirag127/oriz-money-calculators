@@ -19,7 +19,7 @@ const sections = [
   description="Privacy, terms, and grievance contact for oriz.in/money/."
 >
   <header class="prose-spine page-head">
-    <p class="eyebrow"><a href="/">finance</a> / legal</p>
+    <p class="eyebrow"><a href={import.meta.env.BASE_URL}>finance</a> / legal</p>
     <h1>Legal</h1>
   </header>
 
@@ -27,7 +27,7 @@ const sections = [
     <ul class="legal-list">
       {sections.map((s) => (
         <li>
-          <a class="toc-row legal-row" href={`/legal/${s.slug}/`}>
+          <a class="toc-row legal-row" href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/legal/${s.slug}/`}>
             <span class="toc-name legal-name">{s.label}</span>
             <span class="toc-value legal-desc">{s.desc}</span>
           </a>

@@ -20,7 +20,7 @@ export default function SaveScenarioLazy(props: Props) {
         import('./SaveScenario').then((m) => setInner(() => m.default)).catch(() => setFailed(true))
       }}
     >
-      {failed ? 'Could not load. Retry save scenario' : 'Save scenario'}
+      {failed ? 'Could not load. Retry saving to account' : 'Save scenario to account'}
     </Button>
   )
 }

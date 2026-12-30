@@ -36,7 +36,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? ''
 
     <p class="meta">
       For privacy questions or DMCA notices, see the
-      <a href="/legal/grievance/">grievance officer</a> page (mandatory under
+      <a href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/legal/grievance/`}>grievance officer</a> page (mandatory under
       IT Rules 2021).
     </p>
   </section>

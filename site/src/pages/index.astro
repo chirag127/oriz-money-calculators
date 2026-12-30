@@ -28,7 +28,7 @@ const label = (k: string) => LEDGERS.find((l) => l.key === k)?.label ?? ''
   <article class="min-w-0 flex-1">
   <div class="space-y-2">
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Finance calculators for India</h1>
-    <p class="text-lg text-muted-foreground">{live.length} free calculators. They run in your browser and send no data anywhere.</p>
+    <p class="text-lg text-muted-foreground">{live.length} free calculators. Calculations run in your browser; optional account saving sends inputs to the cloud.</p>
   </div>
   <div class="mt-6">
     <Label htmlFor="calc-filter" className="sr-only">Filter calculators</Label>
@@ -60,7 +60,7 @@ const label = (k: string) => LEDGERS.find((l) => l.key === k)?.label ?? ''
     ))}
   </ul></section>)}
   <p id="calc-empty" hidden class="mt-6 text-muted-foreground">No calculators match.</p>
-  <p class="mt-10 text-sm text-muted-foreground">Results are estimates, not investment advice. <a class="underline" href="/legal/disclaimer/">Read the disclaimer</a>.</p>
+  <p class="mt-10 text-sm text-muted-foreground">Results are estimates, not investment advice. <a class="underline" href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/legal/disclaimer/`}>Read the disclaimer</a>.</p>
   </article>
   </div>
 </BaseLayout>

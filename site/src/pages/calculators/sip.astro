@@ -1,5 +1,6 @@
 ---
 import SIPCalculator from '~/components/calculators/SIPCalculator.tsx'
+import SaveScenario from '~/components/SaveScenarioLazy.tsx'
 import CalcPage from '~/layouts/CalcPage.astro'
 import { calculateSIP } from '~/lib/finmath'
 import { formatINR } from '~/lib/format'
@@ -28,12 +29,12 @@ const faqs: [string, string][] = [
   ],
   [
     'Is my data sent anywhere?',
-    'No. The calculation runs in your browser. Your inputs stay on your device.',
+    'The calculation and comparison scenarios stay in your browser. If you explicitly save to your account, the saved inputs are sent to Firestore.',
   ],
 ]
 ---
 <CalcPage slug="sip" title="SIP Calculator: Monthly Investment Returns and Maturity Value" description="Free SIP calculator for India. Enter monthly amount, expected return and years to see invested amount, gains and maturity value, with formula, worked example and FAQs." h1="SIP calculator" lede="Find the future value of a monthly mutual fund SIP." asOf="Formula based, no rate table needed." reviewed="12 December 2026"
-  intro={['A SIP, or systematic investment plan, is a way to invest a fixed sum in a mutual fund every month. This calculator shows what that habit could grow to. You enter the monthly amount, the yearly return you expect and the number of years. It then shows how much you put in, how much the investment earned and the final value.', 'People use it to plan goals such as a house down payment, a child\'s education or retirement. It also helps you see how time changes the result. A small monthly amount left for a long period often ends up larger than a bigger amount invested for a short one.', 'The tool runs fully in your browser. Nothing you type is stored on a server.']}
+  intro={['A SIP, or systematic investment plan, is a way to invest a fixed sum in a mutual fund every month. This calculator shows what that habit could grow to. You enter the monthly amount, the yearly return you expect and the number of years. It then shows how much you put in, how much the investment earned and the final value.', 'People use it to plan goals such as a house down payment, a child\'s education or retirement. It also helps you see how time changes the result. A small monthly amount left for a long period often ends up larger than a bigger amount invested for a short one.', 'Calculations and comparison scenarios stay in your browser. Saving a scenario to your account is optional and sends its inputs to Firestore.']}
   how={['The calculator treats each monthly payment as invested at the start of the month. Each payment then grows at the monthly rate, which is the yearly rate divided by twelve. All payments are added together to give the maturity value.', 'The yearly table under the tool shows the amount invested, the value and the gain at the end of each year. This lets you see when growth from returns starts to exceed what you pay in.', 'Because the rate is fixed in the model, real funds will move up and down around it. Treat the result as a planning guide, not a forecast.']}
   formulaIntro="The future value of a SIP with payments at the start of each month is:"
   formula="FV = P × [((1 + i)^n − 1) / i] × (1 + i)"
@@ -42,4 +43,8 @@ const faqs: [string, string][] = [
   faqs={faqs} related={['step-up-sip', 'lumpsum', 'cagr', 'goal-planner']}
   sources={[{ label: 'SEBI: investor education on mutual funds', url: 'https://investor.sebi.gov.in/' }, { label: 'AMFI: Association of Mutual Funds in India', url: 'https://www.amfiindia.com/' }]}>
   <SIPCalculator client:idle />
+  <div class="mt-6 border-t pt-5">
+    <p class="mb-2 text-sm text-muted-foreground">Save this scenario to your account for access on another device.</p>
+    <SaveScenario client:only="react" slug="sip" name="SIP" storageKey="oriz:finance:sip" />
+  </div>
 </CalcPage>

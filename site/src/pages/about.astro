@@ -41,17 +41,17 @@ import { SITE_CONFIG } from '~/lib/siteConfig'
     <h2>What it is not</h2>
     <p>
       Not investment advice. Not a SEBI-registered advisor. Not a place to
-      open an account, take a loan, or buy insurance. Outputs are
+      open a financial account, take a loan, or buy insurance. Outputs are
       mathematical projections from your inputs, nothing more — see the
-      <a href="/legal/disclaimer/">SEBI/IRDAI/RBI disclaimer</a>.
+      <a href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/legal/disclaimer/`}>SEBI/IRDAI/RBI disclaimer</a>.
     </p>
 
     <h2>Part of oriz</h2>
     <p>
       Finance is one of <span class="num">11</span> static sites under
       <a href="https://oriz.in">oriz.in</a> — built by Chirag Singhal,
-      deployed to Cloudflare's edge, sharing one Firebase sign-in across
-      the family. See the <a href="https://oriz.in">oriz hub</a> for the
+      deployed to Cloudflare's edge. An optional Clerk account supports saved
+      scenarios. See the <a href="https://oriz.in">oriz hub</a> for the
       full lineup, or the <a href="/contact/">contact page</a> if you spot
       a calculation that looks off.
     </p>

@@ -5,10 +5,25 @@ test('SIP page computes, saves a scenario and passes axe', async ({ page }) => {
   await page.goto('/calculators/sip/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('img', { name: /corpus value by year/ })).toBeVisible()
-  await page.getByLabel('Result').getByRole('button', { name: 'Save scenario' }).click()
+  await expect(page.getByRole('button', { name: 'Save scenario to account', exact: true })).toBeVisible()
+  await page.getByLabel('Result').getByRole('button', { name: 'Save scenario', exact: true }).click()
   await expect(page.getByRole('table', { name: 'Saved scenarios' })).toBeVisible()
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
   expect(violations.map((v) => v.id)).toEqual([])
+})
+
+test('legal links and account-save action stay within the current site base', async ({ page }) => {
+  const base = (process.env.PLAYWRIGHT_SITE_BASE ?? '').replace(/\/+$/, '')
+  await page.goto(`${base}/calculators/sip/`)
+  await expect(page.getByRole('button', { name: 'Save scenario to account', exact: true })).toBeVisible()
+  const footer = page.getByRole('navigation', { name: 'Footer: Legal' })
+  await expect(footer.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', `${base}/legal/privacy/`)
+  await expect(footer.getByRole('link', { name: 'Cookies' })).toHaveAttribute('href', `${base}/legal/cookies/`)
+  await footer.getByRole('link', { name: 'Privacy policy' }).click()
+  await expect(page.getByRole('heading', { name: 'Privacy policy', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'legal', exact: true }).click()
+  await page.getByRole('link', { name: /Cookie policy/ }).click()
+  await expect(page.getByRole('heading', { name: 'Cookie policy', exact: true })).toBeVisible()
 })
 
 test('SIP range keeps the ledger aligned without changing the full-plan result', async ({ page }) => {

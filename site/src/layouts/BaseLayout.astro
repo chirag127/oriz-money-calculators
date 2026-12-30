@@ -19,26 +19,28 @@ const {
   jsonLd,
 } = Astro.props
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '')
 const tools = CALCULATORS.filter((c) => c.live).map((c) => ({
   label: c.name,
-  href: `/calculators/${c.slug}/`,
+  href: `${base}/calculators/${c.slug}/`,
 }))
 const nav = [
-  { label: 'Calculators', href: '/calculators/' },
-  { label: 'About', href: '/about/' },
+  { label: 'Calculators', href: `${base}/calculators/` },
+  { label: 'About', href: `${base}/about/` },
 ]
 const trust = [
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
-  { label: 'Privacy', href: '/legal/privacy/' },
-  { label: 'Editorial policy', href: '/editorial-policy/' },
-  { label: 'Methodology', href: '/methodology/' },
-  { label: 'Corrections', href: '/corrections/' },
-  { label: 'Disclaimer', href: '/legal/disclaimer/' },
+  { label: 'Software notices', href: `${base}/THIRD_PARTY_NOTICES.txt` },
+  { label: 'About', href: `${base}/about/` },
+  { label: 'Contact', href: `${base}/contact/` },
+  { label: 'Privacy', href: `${base}/legal/privacy/` },
+  { label: 'Editorial policy', href: `${base}/editorial-policy/` },
+  { label: 'Methodology', href: `${base}/methodology/` },
+  { label: 'Corrections', href: `${base}/corrections/` },
+  { label: 'Disclaimer', href: `${base}/legal/disclaimer/` },
 ]
 ---
 <Base title={title} description={description} siteName="Oriz Finance" siteUrl={SITE_CONFIG.origin} jsonLd={ld} noindex={noindex}>
-  <Header slot="header" name="Oriz Finance" homeHref="/" badge="FIN" section="Money" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz Finance" homeHref={`${base}/`} badge="FIN" section="Money" nav={nav} tools={tools} />
   <slot />
-  <Footer slot="footer" name="Oriz Finance" blurb={SITE_CONFIG.description} sectionTitle="Finance" links={nav} toolsTitle="Calculators" tools={tools.slice(0, 8)} more={trust} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="Not investment advice." />
+  <Footer slot="footer" name="Oriz Finance" blurb={SITE_CONFIG.description} sectionTitle="Finance" links={nav} toolsTitle="Calculators" tools={tools.slice(0, 8)} more={trust} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: `${base}/legal/privacy/` }, { label: 'Terms of use', href: `${base}/legal/terms/` }, { label: 'Cookies', href: `${base}/legal/cookies/` }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="Not investment advice." />
 </Base>

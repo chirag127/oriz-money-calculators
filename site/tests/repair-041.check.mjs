@@ -34,7 +34,7 @@ try { restoreModule = await import(new URL('lib/scenarioDraft.ts', root).href) }
 function treeFor(row = scenario) {
   let stateIndex = 0
   const h = (tag, props, ...children) => ({tag,props:props??{},children})
-  const sandbox = { h, Badge:'Badge', Button:'Button', Card:'Card', CardContent:'CardContent', useAuth:()=>({userId:'synthetic'}), useEffect:()=>{}, useState:()=>{const i=stateIndex++;return [i===0?[row]:null, v=>{if(i!==0) error=v}]}, ...restoreModule,
+  const sandbox = { h, Badge:'Badge', Button:'Button', Card:'Card', CardContent:'CardContent', useAuth:()=>({userId:'synthetic'}), useEffect:()=>{}, useState:()=>{const i=stateIndex++;return [i===0?[row]:null, v=>{if(i!==0) error=v}]}, restoreScenarioDraft: (row, storage) => restoreModule.restoreScenarioDraft(row, storage, '/'),
     window:{confirm:msg=>{confirmed=msg;return allowConfirm},localStorage:{setItem:(key,value)=>{assert.equal(key,'oriz:finance:sip');if(failWrite)throw new Error('blocked');draft=value}},location:{assign:path=>{navigated=path}}} }
   const code = accountJS.replace(/^import[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm,'').replace('export default function ClerkAccountPanel', 'function ClerkAccountPanel')
   return vm.runInNewContext(`${code}\nScenarioList()`,sandbox)

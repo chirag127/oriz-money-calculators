@@ -11,7 +11,7 @@ const updated = '2026-06-19'
 >
   <header class="prose-spine page-head">
     <p class="eyebrow">
-      <a href="/">finance</a> / <a href="/legal/">legal</a> / disclaimer
+      <a href={import.meta.env.BASE_URL}>finance</a> / <a href={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/legal/`}>legal</a> / disclaimer
     </p>
     <h1>Disclaimer</h1>
     <p class="meta">Last updated: {updated}</p>
