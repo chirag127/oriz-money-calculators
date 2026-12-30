@@ -1,5 +1,5 @@
 # MegaLinter GitHub Action configuration
-# Auto-fixes formatting and linting issues on every push and PR
+# Reports formatting and linting issues without changing repository files
 name: MegaLinter
 
 on:
@@ -11,18 +11,15 @@ on:
 env:
   # Use cupcake flavor (most common languages, ~700MB vs 2GB full)
   MEGALINTER_FLAVOR: all
-  # Auto-fix all fixable issues
-  APPLY_FIXES: all
-  APPLY_FIXES_EVENT: push
-  APPLY_FIXES_MODE: commit
+  # Never publish automatic fixes from a review or push.
+  APPLY_FIXES_EVENT: none
   # Don't fail build on formatter issues (only real errors fail)
   FORMATTERS_DISABLE_ERRORS: true
-  # GitHub token for auto-fix commits
+  # GitHub token for status reporting
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
   statuses: write
 
 jobs:
@@ -34,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
       - name: MegaLinter
         id: ml

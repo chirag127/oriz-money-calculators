@@ -1,5 +1,4 @@
-# MegaLinter — everything enabled, everything auto-fixed, never blocks.
-APPLY_FIXES: all
+# MegaLinter — report enabled checks without automatic source fixes.
 DISABLE_ERRORS: true
 SHOW_ELAPSED_TIME: true
 FLAVOR_SUGGESTIONS: false
